@@ -1,0 +1,112 @@
+/* Falling leaves overlay + middle-left toggle.
+   Self-contained: the homepage does not load global.css.
+   The stage spans the whole document (height set in JS) so leaves can pile
+   in the footer. Only the leaves themselves take clicks. */
+.hn-leaves {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 900;
+}
+
+.hn-leaf {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  pointer-events: auto;
+  cursor: pointer;
+  will-change: transform;
+  -webkit-tap-highlight-color: transparent;
+  transition: filter 160ms ease;
+}
+
+/* Lift on hover, no hint of where it goes. */
+.hn-leaf:hover {
+  filter: drop-shadow(0 6px 10px rgba(20, 20, 19, 0.25)) brightness(1.06);
+  z-index: 1;
+}
+
+.hn-leaf.is-settled {
+  will-change: auto;
+  transition:
+    filter 160ms ease,
+    opacity 4s ease;
+}
+
+/* Settled leaves slowly fade out of the footer (length matches FADE_MS). */
+.hn-leaf.is-fading {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hn-leaf svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  overflow: visible;
+}
+
+/* Tab pinned to the left edge, vertically centered. Text reads bottom to top. */
+.hn-leaves-toggle {
+  position: fixed;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 901;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 7px;
+  border: 2px solid #111;
+  border-left: 0;
+  border-radius: 0 10px 10px 0;
+  background: #111;
+  color: #fff;
+  font:
+    700 11px/1 system-ui,
+    -apple-system,
+    'Helvetica Neue',
+    sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.hn-leaves-toggle svg {
+  width: 16px;
+  height: 20px;
+  color: #ea580c;
+}
+
+.hn-leaves-toggle__label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.hn-leaves-toggle:hover {
+  background: #fff;
+  color: #111;
+}
+
+.hn-leaves-toggle:focus-visible {
+  outline: 3px solid #bfff00;
+  outline-offset: 2px;
+}
+
+/* Leaves off: the icon goes grey so the state reads at a glance. */
+.hn-leaves-toggle[aria-pressed='false'] svg {
+  color: #888;
+}
+
+@media print {
+  .hn-leaves,
+  .hn-leaves-toggle {
+    display: none;
+  }
+}

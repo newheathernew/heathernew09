@@ -17,15 +17,18 @@ const NO_SHIP = [/-pre-bauhaus\.html$/, /^pages\/template\.html$/];
 // Tools > Security > Protected URLs) is tied to that exact path, and the CLI
 // can't create a new protected location. Move it only after re-protecting.
 const ROOT_PAGES = ['about.html', 'contact.html', 'privacy.html', 'pages/kanban.html'];
-const pages = [...globSync('{work,field-notes,tools}/**/*.html'), ...ROOT_PAGES].reduce((acc, file) => {
-  const relativePath = path.relative('.', file);
-  if (NO_SHIP.some((re) => re.test(relativePath))) return acc;
+const pages = [...globSync('{work,field-notes,tools}/**/*.html'), ...ROOT_PAGES].reduce(
+  (acc, file) => {
+    const relativePath = path.relative('.', file);
+    if (NO_SHIP.some((re) => re.test(relativePath))) return acc;
 
-  // Use the relative path as the key (e.g., 'work/parasite-hunter')
-  const name = relativePath.replace(/\.html$/, '');
-  acc[name] = path.resolve(__dirname, file);
-  return acc;
-}, {});
+    // Use the relative path as the key (e.g., 'work/parasite-hunter')
+    const name = relativePath.replace(/\.html$/, '');
+    acc[name] = path.resolve(__dirname, file);
+    return acc;
+  },
+  {}
+);
 
 // Google Analytics + the cookie notice, added to every page from one place.
 // Each page carries its own <head>, so doing this by hand means 29 edits and
@@ -160,8 +163,14 @@ function siteWideHead() {
           attrs: { type: 'module', src: '/src/js/cookie-notice.js' },
           injectTo: 'body' as const,
         };
+        // Seasonal leaves; the script itself only runs in November.
+        const leaves = {
+          tag: 'script',
+          attrs: { type: 'module', src: '/src/js/falling-leaves.js' },
+          injectTo: 'body' as const,
+        };
         // The Google tag only ships in the built site, so local dev sends no hits.
-        if (!isBuild) return [notice];
+        if (!isBuild) return [notice, leaves];
         const schema = SCHEMA_PAGES.includes(ctx.path)
           ? [
               {
@@ -181,6 +190,7 @@ function siteWideHead() {
           },
           { tag: 'script', children: GA_SNIPPET, injectTo: 'head-prepend' as const },
           notice,
+          leaves,
         ];
       },
     },
