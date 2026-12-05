@@ -169,8 +169,14 @@ function siteWideHead() {
           attrs: { type: 'module', src: '/src/js/falling-leaves.js' },
           injectTo: 'body' as const,
         };
+        // Seasonal snow; the script itself only runs in December.
+        const snow = {
+          tag: 'script',
+          attrs: { type: 'module', src: '/src/js/falling-snow.js' },
+          injectTo: 'body' as const,
+        };
         // The Google tag only ships in the built site, so local dev sends no hits.
-        if (!isBuild) return [notice, leaves];
+        if (!isBuild) return [notice, leaves, snow];
         const schema = SCHEMA_PAGES.includes(ctx.path)
           ? [
               {
@@ -191,6 +197,7 @@ function siteWideHead() {
           { tag: 'script', children: GA_SNIPPET, injectTo: 'head-prepend' as const },
           notice,
           leaves,
+          snow,
         ];
       },
     },
