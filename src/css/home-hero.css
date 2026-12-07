@@ -15,7 +15,7 @@
 }
 
 .hero-section h1 {
-  font-size: 3.815rem;
+  font-size: 3.8125rem;
   font-weight: 800;
   line-height: var(--line-height-tight);
   letter-spacing: -0.02em;
@@ -271,7 +271,7 @@ section[data-is-intersecting='true'] .logo-hero {
   }
 
   #home-intro-container h1 {
-    font-size: 1.35rem !important;
+    font-size: 1.375rem !important;
     color: var(--dark-gray) !important;
     mix-blend-mode: multiply !important; /* Restore the blend mode for better interaction with shapes */
     line-height: 1.5 !important;
@@ -416,7 +416,7 @@ section[data-is-intersecting='true'] .organic-shape {
   padding: 20px 30px;
   border-radius: 15px;
   text-align: center;
-  font-size: 1.1rem;
+  font-size: 1.125rem;
   line-height: 1.5;
   max-width: 350px;
   pointer-events: none;
@@ -469,7 +469,7 @@ section[data-is-intersecting='true'] .organic-shape {
   color: white;
   padding: 10px 15px;
   border-radius: 8px;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   font-weight: 600;
   z-index: 9999;
   pointer-events: none;

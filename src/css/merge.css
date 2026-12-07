@@ -936,7 +936,7 @@ body.galaxy-mode-active .blur-orb {
 
 .erg-popup h5 {
   margin: 0 0 0.5rem 0;
-  font-size: 1.4rem;
+  font-size: 1.375rem;
   font-weight: 700;
   color: var(--primary-teal);
   padding-right: 20px;
@@ -955,7 +955,7 @@ body.galaxy-mode-active .blur-orb {
   right: 12px;
   background: none;
   border: none;
-  font-size: 1.8rem;
+  font-size: 1.8125rem;
   font-weight: 300;
   color: var(--mid-gray);
   cursor: pointer;

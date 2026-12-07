@@ -73,7 +73,7 @@
 
 .year-marker span {
   display: block;
-  font-size: 0.8rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   color: #86868b;
   margin-top: 1rem;
@@ -149,7 +149,7 @@
   background: #fff;
   border-radius: 8px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   font-weight: 600;
   color: #1d1d1f;
   pointer-events: none;
@@ -273,7 +273,7 @@
 
 /* Testimonial specific to About */
 .about-testimonial {
-  background: #146068;
+  background: var(--dark-teal);
   color: #fff;
   padding: 4rem 0; /* Reduced padding */
 }
@@ -345,7 +345,7 @@
 }
 
 .pillar-item p {
-  font-size: 1.1rem;
+  font-size: 1.125rem;
   line-height: 1.6;
   color: #424245;
 }
@@ -393,7 +393,7 @@
 }
 
 .caps-group h3 {
-  font-size: 0.8rem;
+  font-size: 0.8125rem;
   color: var(--accent-orange);
   text-transform: uppercase;
   letter-spacing: 2px;
@@ -411,7 +411,7 @@
   background: #f5f5f7;
   border: 1px solid rgba(0, 0, 0, 0.05);
   border-radius: 20px;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   font-weight: 600;
   color: #1d1d1f;
 }
@@ -422,7 +422,7 @@
 }
 
 .career-item .role {
-  font-size: 1.2rem;
+  font-size: 1.1875rem;
   font-weight: 800;
   color: #1d1d1f;
   margin-bottom: 0.2rem;
@@ -436,7 +436,7 @@
 }
 
 .career-item .dates {
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   font-weight: 600;
   color: #86868b;
   margin-bottom: 1rem;
@@ -488,7 +488,7 @@
     font-size: 2.5rem;
   }
   .about-hero p {
-    font-size: 1.2rem;
+    font-size: 1.1875rem;
   }
 
   .pillars-grid {
@@ -517,7 +517,7 @@
 
   .about-testimonial .test-txt {
     padding: 1.5rem;
-    font-size: 1.2rem;
+    font-size: 1.1875rem;
   }
 
   .about-testimonial .test-auth {

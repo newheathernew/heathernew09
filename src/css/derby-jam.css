@@ -85,7 +85,7 @@
 .derby-jam__bar p {
   margin: 0;
   flex: 1 1 280px;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   line-height: 1.45;
   font-weight: 500;
   color: #111;
@@ -93,7 +93,7 @@
 
 .derby-jam__bar button {
   font: inherit;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   font-weight: 800;
   padding: 10px 16px;
   background: #111;

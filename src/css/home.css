@@ -86,7 +86,7 @@
 }
 
 .project-subtitle {
-  font-size: 1.1rem;
+  font-size: 1.125rem;
   font-weight: 700;
   color: var(--primary-teal);
   text-transform: uppercase;
@@ -134,7 +134,7 @@
   font-weight: 700;
   border-radius: 30px;
   transition: all 0.3s ease;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
 }
 
 .project-link:hover {
@@ -221,7 +221,7 @@
   }
 
   .project-title {
-    font-size: 1.953rem;
+    font-size: 1.9375rem;
   }
 }
 

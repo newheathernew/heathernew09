@@ -98,7 +98,7 @@ div#parasite-hunter-logo img {
   gap: 10px;
   font-family: 'Manrope', sans-serif;
   font-weight: 700;
-  font-size: 0.8rem;
+  font-size: 0.8125rem;
   border: 1px solid var(--accent-lime);
   transition: all 0.2s ease;
   user-select: none;

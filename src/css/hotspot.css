@@ -249,7 +249,7 @@
 
 /* 5. Dark Testimonial - Specific Dark Teal */
 .execution-context.bg-dark-testimonial {
-  background-color: #146068;
+  background-color: var(--dark-teal);
   color: #fff;
   padding: 8rem 0;
 }

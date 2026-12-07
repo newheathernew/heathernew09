@@ -160,7 +160,7 @@
 .list-clean {
   list-style: none;
   line-height: 2;
-  font-size: 0.95rem;
+  font-size: 0.9375rem;
 }
 
 @media (max-width: 900px) {

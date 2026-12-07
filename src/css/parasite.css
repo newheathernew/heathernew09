@@ -13,7 +13,7 @@
 }
 
 .hero-sub {
-  font-size: 1.953rem;
+  font-size: 1.9375rem;
   font-weight: 600;
   color: var(--mid-gray);
   margin-bottom: 0.5rem;
@@ -58,7 +58,7 @@
 
 .hook h2 {
   color: var(--white);
-  font-size: 2.441rem;
+  font-size: 2.4375rem;
   margin: 0 0 1rem 0;
 }
 
@@ -228,7 +228,7 @@ small {
 .char-tx {
   padding-top: 1rem;
   border-top: 1px solid #eee;
-  font-size: 0.95rem;
+  font-size: 0.9375rem;
 }
 
 .char-tx strong {
@@ -263,7 +263,7 @@ small {
 }
 
 .metric-val {
-  font-size: 3.815rem;
+  font-size: 3.8125rem;
   font-weight: 800;
   color: var(--primary-teal);
   line-height: 1;
@@ -391,7 +391,7 @@ blockquote {
 }
 
 .quote-large {
-  font-size: 1.953rem;
+  font-size: 1.9375rem;
   font-weight: 700;
   text-align: center;
   border: 4px solid var(--accent-lime);
@@ -535,7 +535,7 @@ blockquote {
 }
 
 .result-num {
-  font-size: 3.815rem;
+  font-size: 3.8125rem;
   font-weight: 800;
   color: var(--primary-teal);
   line-height: 1;
