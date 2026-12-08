@@ -207,11 +207,43 @@ function siteWideHead() {
   };
 }
 
+// Whole-pixel type. Many sizes are rem or clamp(rem, vw, rem), which land on
+// fractions (1.1rem = 17.6px, 8vw at 1440 = 115.2px). At build time every such
+// font-size gets a second declaration wrapped in CSS round(), so browsers that
+// support it snap to whole pixels and older ones keep the original line.
+// Plain px and var() values are left alone (a var() that isn't a length would
+// make round() invalid at computed time, which doesn't fall back).
+const ROUNDABLE = /(rem|em|vw|vh|cqi|clamp\(|min\(|max\()/;
+function roundFontSizes(code: string) {
+  return code.replace(
+    /font-size:\s*([^;}"'<>]+?)(\s*!important)?\s*(?=[;}"'])/g,
+    (match, value: string, important = '') => {
+      if (!ROUNDABLE.test(value) || /var\(|round\(/.test(value)) return match;
+      return `font-size: ${value}${important}; font-size: round(nearest, ${value}, 1px)${important}`;
+    }
+  );
+}
+
+function wholePixelType() {
+  return {
+    name: 'whole-pixel-type',
+    enforce: 'pre' as const,
+    transform(code: string, id: string) {
+      if (/\.css($|\?)/.test(id)) return { code: roundFontSizes(code), map: null };
+    },
+    transformIndexHtml: {
+      order: 'pre' as const,
+      handler: (html: string) => roundFontSizes(html),
+    },
+  };
+}
+
 export default defineConfig({
   root: '.',
   publicDir: 'public',
   plugins: [
     siteWideHead(),
+    wholePixelType(),
     injectHTML({
       tagName: 'load',
       sourceAttr: 'src',

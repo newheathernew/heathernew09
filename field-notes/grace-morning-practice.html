@@ -1187,7 +1187,8 @@
             // margin so sub-pixel rounding never tips a word back over.
             let size = (available / refWidth) * REF_SIZE * 0.95;
             size = Math.min(TIER_MAX[tier], Math.max(TIER_MIN[tier], size));
-            span.style.fontSize = size.toFixed(1) + 'px';
+            // Whole pixels; flooring only ever shrinks, so the fit still holds.
+            span.style.fontSize = Math.floor(size) + 'px';
           });
         }
 
