@@ -358,6 +358,18 @@ a.b-tile:focus-visible .tile-link-text {
   }
 }
 
+/* Phones: 10 links at 24px with 16px padding stretched past 700px. Keep each
+   link about 46px tall (still a comfortable touch target) so the list sits compact. */
+@media (max-width: 768px) {
+  #pages-overlay .pages-main-nav {
+    gap: 0;
+  }
+  #pages-overlay .pages-main-nav a {
+    font-size: 1.25rem;
+    padding: 0.6rem 0;
+  }
+}
+
 /* Mobile Adjustments for Structural Corner Block */
 @media (max-width: 768px) {
   .pages-nav-icon {
