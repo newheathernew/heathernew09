@@ -1542,24 +1542,8 @@
           });
         }
 
-        function animateTestimonials() {
-          const count = 1; // Swap 1 at a time
-          for (let i = 0; i < count; i++) {
-            const card = tCards[Math.floor(Math.random() * tCards.length)];
-            let nextIndex = Math.floor(Math.random() * testimonialThemes.length);
-            while (nextIndex == card.dataset.themeIndex) {
-              nextIndex = Math.floor(Math.random() * testimonialThemes.length);
-            }
-            const theme = testimonialThemes[nextIndex];
-            card.style.backgroundColor = theme.bg;
-            card.style.color = theme.text;
-            card.style.setProperty('--quote-color', theme.quote);
-            card.dataset.themeIndex = nextIndex;
-          }
-        }
-
+        // Static on purpose: colour cycling returns once there is a motion style guide.
         initTestimonials();
-        setInterval(animateTestimonials, 6000);
 
         // Idea block toggle. A button, so Enter/Space come free from the browser.
         const ideaCircle = document.querySelector('.idea-circle');
