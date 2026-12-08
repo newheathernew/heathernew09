@@ -1555,3 +1555,13 @@ video:focus-visible {
     scroll-behavior: auto !important;
   }
 }
+
+/* Phones: a tile that splits prose into two inline-styled columns (paragraph +
+   list) leaves each column ~150px wide, one word per line. Stack them. Label
+   pairs and image galleries have no p/ul and keep their two columns. */
+@media (max-width: 768px) {
+  .b-tile [style*='grid-template-columns: 1fr 1fr']:has(> p, > ul) {
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem !important;
+  }
+}

@@ -345,6 +345,16 @@
         transform: rotate(-12deg) scale(1.1);
         margin-top: 2rem;
       }
+      /* Phones: the tilted, scaled screenshot spilled 6px past the screen and
+         made the page scroll sideways. Keep the tilt, drop the upscale, clip it. */
+      @media (max-width: 768px) {
+        .web-thumb-tilted {
+          transform: rotate(-12deg) scale(0.92);
+        }
+        #tile-built-404-visual {
+          overflow: hidden !important;
+        }
+      }
       .tshirt-render {
         width: 100%;
         height: auto;
