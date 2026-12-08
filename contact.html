@@ -583,25 +583,8 @@
         }
       }
 
-      function animateColors() {
-        const count = 1; // Swap 1 at a time
-        for (let i = 0; i < count; i++) {
-          const card = cards[Math.floor(Math.random() * cards.length)];
-          let currentThemeIndex = parseInt(card.dataset.themeIndex);
-          let newThemeIndex = Math.floor(Math.random() * themes.length);
-          while (newThemeIndex === currentThemeIndex) {
-            newThemeIndex = Math.floor(Math.random() * themes.length);
-          }
-          const newTheme = themes[newThemeIndex];
-          card.style.backgroundColor = newTheme.bg;
-          card.style.color = newTheme.text;
-          card.style.setProperty('--quote-color', newTheme.quote);
-          card.dataset.themeIndex = newThemeIndex;
-        }
-      }
-
+      // Static on purpose: colour cycling returns once there is a motion style guide.
       initGrid();
-      setInterval(animateColors, 6000);
     </script>
     <script>
       // Submit the contact form without leaving the page. The form keeps its
