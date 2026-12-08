@@ -19,8 +19,8 @@ const SPRINT = 128;
 const JAM_SECONDS = 120; // a jam lasts up to two minutes
 
 const TEAMS = [
-  { name: 'Orange', color: '#f66c0f', square: false },
-  { name: 'Teal', color: '#247b82', square: true },
+  { name: 'Orange', color: '#ff7500', square: false },
+  { name: 'Teal', color: '#146068', square: true },
 ];
 
 // Where a skater at distance `p` along the lap, `lane` off its middle, stands.
