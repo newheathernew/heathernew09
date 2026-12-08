@@ -346,7 +346,7 @@
   display: inline-block;
 }
 .pages-nav-icon:focus-visible {
-  outline: 3px solid var(--accent-lime, #bfff00);
+  outline: 3px solid var(--accent-lime, #b2f81d);
   outline-offset: -6px;
 }
 

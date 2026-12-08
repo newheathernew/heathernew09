@@ -39,7 +39,7 @@
 .hn-cookie__card {
   background: #fff;
   border: 2px solid #111;
-  box-shadow: 6px 6px 0 #bfff00;
+  box-shadow: 6px 6px 0 #b2f81d;
   padding: 50px 18px 16px;
   transition: opacity 0.3s ease;
 }
@@ -82,7 +82,7 @@
 }
 
 .hn-cookie__accept:hover {
-  background: #bfff00;
+  background: #b2f81d;
   color: #111;
 }
 

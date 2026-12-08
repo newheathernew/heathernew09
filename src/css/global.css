@@ -5,10 +5,10 @@
 
 :root {
   /* Color palette */
-  --primary-teal: #2b8a92;
+  --primary-teal: #146068;
   --teal: #1bb1a5;
   --dark-teal: #146068;
-  --accent-lime: #bfff00;
+  --accent-lime: #b2f81d;
   --lime: #b2f81d;
   --orange: #ff7500;
   --accent-orange: #ff7500;
@@ -785,7 +785,7 @@ a.skip-to-content {
 }
 a.skip-to-content:focus {
   transform: none;
-  outline: 3px solid var(--accent-lime, #bfff00);
+  outline: 3px solid var(--accent-lime, #b2f81d);
   outline-offset: -3px;
 }
 
@@ -1460,7 +1460,7 @@ RESULTS SECTION
   display: inline-block;
 }
 .pages-nav-icon:focus-visible {
-  outline: 3px solid var(--accent-lime, #bfff00);
+  outline: 3px solid var(--accent-lime, #b2f81d);
   outline-offset: -6px;
 }
 
@@ -1524,7 +1524,7 @@ RESULTS SECTION
 
 /* Videos take keyboard focus, so they get the same ring as the menu button. */
 video:focus-visible {
-  outline: 3px solid var(--accent-lime, #bfff00);
+  outline: 3px solid var(--accent-lime, #b2f81d);
   outline-offset: -3px;
 }
 

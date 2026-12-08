@@ -49,7 +49,7 @@ const compositions = {
   },
 
   build(cols, rows, rand) {
-    const palette = ['#1bb1a5', '#146068', '#f6b352', '#ff7500', '#bfff00', '#111111'];
+    const palette = ['#1bb1a5', '#146068', '#f6b352', '#ff7500', '#b2f81d', '#111111'];
     const p1 = rand() * 6.28;
     const p2 = rand() * 6.28;
     // A skyline: stacks rise and fall across the block instead of sitting flat.
