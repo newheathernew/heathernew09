@@ -280,7 +280,8 @@
         object-fit: cover;
         transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
       }
-      a.img-tile:hover img.img-tile:has(a):hover img {
+      a.img-tile:hover img,
+      .img-tile:has(a):hover img {
         transform: scale(1.05);
       }
 
@@ -308,7 +309,8 @@
       }
       /* The arrow stays out of the underline: a parent's decoration does not
          span an atomic inline, so inline-block lets the glyph sit clear of it. */
-      .arrow-link span.tile-link-text span {
+      .arrow-link span,
+      .tile-link-text span {
         display: inline-block;
       }
       a.b-tile:focus-visible {
