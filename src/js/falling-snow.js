@@ -299,6 +299,26 @@ function save(on) {
   }
 }
 
+// The cursor (or a focused link) pushes snow aside so it never hides what the
+// reader is about to click. Page coordinates, so it lines up with the flakes.
+const REPEL_R = small ? 70 : 110;
+const pointer = { x: 0, y: 0, active: false };
+function aimAt(x, y) {
+  pointer.x = x;
+  pointer.y = y;
+  pointer.active = true;
+}
+function onPointerMove(e) {
+  aimAt(e.pageX, e.pageY);
+}
+function onPointerOut(e) {
+  if (!e.relatedTarget) pointer.active = false;
+}
+function onFocusIn(e) {
+  const r = e.target.getBoundingClientRect ? e.target.getBoundingClientRect() : null;
+  if (r && r.width) aimAt(r.left + r.width / 2 + window.scrollX, r.top + r.height / 2 + window.scrollY);
+}
+
 let stage = null;
 let defs = null;
 let airborne = [];
@@ -369,6 +389,17 @@ function step(f, dt) {
   f.vy += (GRAVITY - drag * f.vy * Math.abs(f.vy)) * dt;
   f.vx += (wind - f.vx) * f.grip * dt;
 
+  if (pointer.active) {
+    const dx = f.x + f.size / 2 - pointer.x;
+    const dy = f.y + f.size / 2 - pointer.y;
+    const d = Math.hypot(dx, dy);
+    if (d < REPEL_R && d > 0.1) {
+      const push = (1 - d / REPEL_R) * 1600;
+      f.vx += (dx / d) * push * dt;
+      f.vy += (dy / d) * push * dt * 0.6;
+    }
+  }
+
   f.phase += f.flutter * Math.PI * 2 * dt;
   const rock = Math.sin(f.phase);
   const slip = rock * (f.kind === 'glass' ? 26 : 10); // side-to-side glide
@@ -409,9 +440,38 @@ function pileTop(x, size) {
 const raiseBy = (f) => (f.kind === 'glass' ? f.size * 0.22 : f.size * 0.55);
 
 function placeSettled(s) {
-  const x = s.xFrac * window.innerWidth;
-  const y = docHeight - s.lift - s.size;
-  s.el.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${s.angle}deg)`;
+  const x = s.xFrac * window.innerWidth + (s.ox || 0);
+  const y = docHeight - s.lift - s.size + (s.oy || 0);
+  s.el.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0) rotate(${s.angle}deg)`;
+}
+
+// Settled flakes slide away from the cursor and drift back once it leaves.
+function nudgePile(dt) {
+  const w = window.innerWidth;
+  const ease = Math.min(1, dt * 9);
+  for (const s of pile) {
+    let tx = 0;
+    let ty = 0;
+    if (pointer.active) {
+      const dx = s.xFrac * w + s.size / 2 - pointer.x;
+      const dy = docHeight - s.lift - s.size / 2 - pointer.y;
+      const d = Math.hypot(dx, dy);
+      if (d < REPEL_R) {
+        const away = (REPEL_R - d) * 1.1;
+        const nx = d > 0.1 ? dx / d : 1;
+        const ny = d > 0.1 ? dy / d : 0;
+        tx = nx * away;
+        ty = Math.min(ny * away, s.lift); // never shove a flake below the page
+      }
+    }
+    const ox = (s.ox || 0) + (tx - (s.ox || 0)) * ease;
+    const oy = (s.oy || 0) + (ty - (s.oy || 0)) * ease;
+    if (Math.abs(ox - (s.ox || 0)) > 0.2 || Math.abs(oy - (s.oy || 0)) > 0.2) {
+      s.ox = ox;
+      s.oy = oy;
+      placeSettled(s);
+    }
+  }
 }
 
 function settle(f, x, meltAt = performance.now() + rand(...REST)) {
@@ -500,6 +560,7 @@ function tick(now) {
     f.el.style.transform = `translate3d(${Math.round(f.x)}px, ${Math.round(f.y)}px, 0) rotate(${f.angle.toFixed(1)}deg)`;
   }
   melt(now);
+  nudgePile(dt);
   frame = requestAnimationFrame(tick);
 }
 
@@ -539,12 +600,20 @@ function start() {
   frame = requestAnimationFrame(tick);
   window.addEventListener('resize', queueResize);
   window.addEventListener('load', queueResize);
+  document.addEventListener('pointermove', onPointerMove, { passive: true });
+  document.addEventListener('pointerdown', onPointerMove, { passive: true });
+  document.addEventListener('pointerout', onPointerOut);
+  document.addEventListener('focusin', onFocusIn);
 }
 
 function stop() {
   cancelAnimationFrame(frame);
   clearTimeout(dropTimer);
   window.removeEventListener('resize', queueResize);
+  document.removeEventListener('pointermove', onPointerMove);
+  document.removeEventListener('pointerdown', onPointerMove);
+  document.removeEventListener('pointerout', onPointerOut);
+  document.removeEventListener('focusin', onFocusIn);
   stage?.remove();
   defs?.remove();
   stage = defs = null;
