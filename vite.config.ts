@@ -109,7 +109,7 @@ const PERSON_SCHEMA = {
         addressRegion: 'IL',
         addressCountry: 'US',
       },
-      sameAs: ['https://linkedin.com/in/heathernew09', 'https://github.com/heathernew09'],
+      sameAs: ['https://linkedin.com/in/newheather', 'https://github.com/heathernew09'],
     },
     {
       '@type': 'WebSite',
