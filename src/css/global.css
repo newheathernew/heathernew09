@@ -586,6 +586,17 @@ a.b-tile:focus-visible .tile-link-text {
   padding: 0 40px;
 }
 
+/* Footer name uses the same custom wordmark as the header (tilted e's); alt text keeps "Heather New" readable */
+.footer-wordmark {
+  margin: 0 0 12px;
+  line-height: 0;
+}
+
+.footer-wordmark img {
+  height: 36px;
+  width: auto;
+}
+
 .footer-nav {
   height: 100px;
   width: 100%;
@@ -757,6 +768,10 @@ a.b-tile:focus-visible .tile-link-text {
   }
   .footer-content-bio h3 {
     font-size: 1.75rem;
+  }
+
+  .footer-wordmark img {
+    height: 28px;
   }
 
   /* Gallery Mobile */
