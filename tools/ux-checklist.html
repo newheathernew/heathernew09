@@ -476,11 +476,62 @@
           margin: 0.5,
           filename: 'UX-Checklist-Audit.pdf',
           image: { type: 'jpeg', quality: 0.98 },
-          html2canvas: { scale: 2, useCORS: true },
+          // html2canvas captures from the current scroll position, so a reader who
+          // scrolled down to the button got a blank first page and a cut-off rubric.
+          // Capture from the top of the element instead.
+          html2canvas: {
+            scale: 2,
+            useCORS: true,
+            scrollX: 0,
+            scrollY: 0,
+            windowWidth: document.documentElement.clientWidth,
+            onclone: (doc) => {
+              // The capture copy drops the buttons outright, so they leave no trailing page.
+              doc.querySelectorAll('.action-buttons, .skip-to-content, .hn-cookie').forEach((el) => el.remove());
+              const card = doc.getElementById('export-content');
+              if (card) card.style.paddingBottom = '0';
+              // html2canvas cannot follow the data-state rules or currentColor on the
+              // inline icons, so bake each chosen icon in as a plain, colored SVG.
+              const originals = document.querySelectorAll('.multi-checkbox');
+              doc.querySelectorAll('.multi-checkbox').forEach((box, i) => {
+                const state = box.getAttribute('data-state');
+                const keep = { 1: 'icon-check', 2: 'icon-yield', 3: 'icon-stop' }[state];
+                box.querySelectorAll('svg').forEach((svg) => {
+                  if (!keep || !svg.classList.contains(keep)) return svg.remove();
+                  const live = originals[i] && originals[i].querySelector('.' + keep);
+                  const color = live ? getComputedStyle(live).color : '#111';
+                  svg.innerHTML = svg.innerHTML.replace(/currentColor/g, color);
+                  ['fill', 'stroke'].forEach((attr) => {
+                    if (svg.getAttribute(attr) === 'currentColor') svg.setAttribute(attr, color);
+                  });
+                  svg.setAttribute('width', '18');
+                  svg.setAttribute('height', '18');
+                  svg.style.display = 'block';
+                });
+              });
+            },
+          },
+          pagebreak: { mode: ['css', 'legacy'], avoid: '.checklist-section' },
           jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' },
         };
+        // html2pdf sizes pages from the live element, so tuck the buttons and the
+        // card's bottom padding away for the capture, or they spill onto a third page.
+        const returnTo = window.scrollY;
+        const buttons = element.querySelector('.action-buttons');
+        const pad = element.style.paddingBottom;
+        if (buttons) buttons.style.display = 'none';
+        element.style.paddingBottom = '0';
+        window.scrollTo(0, 0);
         /* global html2pdf */
-        html2pdf().set(opt).from(element).save();
+        html2pdf()
+          .set(opt)
+          .from(element)
+          .save()
+          .then(() => {
+            if (buttons) buttons.style.display = '';
+            element.style.paddingBottom = pad;
+            window.scrollTo(0, returnTo);
+          });
 
         // Silently send a copy of the checklist state to the server
         const states = Array.from(document.querySelectorAll('.multi-checkbox')).map((el) =>

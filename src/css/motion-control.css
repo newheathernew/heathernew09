@@ -31,3 +31,9 @@
   outline: 3px solid #b2f81d;
   outline-offset: 2px;
 }
+
+@media print {
+  .motion-control {
+    display: none !important;
+  }
+}

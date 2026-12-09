@@ -190,3 +190,9 @@
     opacity: 0;
   }
 }
+
+@media print {
+  .hn-cookie {
+    display: none !important;
+  }
+}
