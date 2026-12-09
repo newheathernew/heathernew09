@@ -1565,3 +1565,12 @@ video:focus-visible {
     gap: 1.5rem !important;
   }
 }
+
+/* Printing: the skip link sits just above the page on screen, but print ignores
+   that offset and stamps it over the content. Floating controls go too. */
+@media print {
+  a.skip-to-content,
+  .motion-control {
+    display: none !important;
+  }
+}

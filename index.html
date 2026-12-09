@@ -688,7 +688,14 @@
           padding: 0 1.25rem;
         }
       }
-    </style>
+    
+      @media print {
+        a.skip-to-content,
+        .motion-control {
+          display: none !important;
+        }
+      }
+</style>
     <script type="module" src="/src/js/site-core.js"></script>
 
     <link rel="canonical" href="https://heathernew.com/" />
