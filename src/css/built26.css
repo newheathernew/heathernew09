@@ -215,3 +215,9 @@
 .story-play.is-playing .story-play-icon {
   width: 12px; height: 14px; border: 0; border-left: 4px solid currentColor; border-right: 4px solid currentColor;
 }
+/* Hovering a slice highlights its key row only; the count stays screen reader text so the row never grows into the next column */
+.donut-legend li.is-active .sr-count, .donut-legend li:focus-visible .sr-count { position: absolute; width: 1px; height: 1px; clip: rect(0 0 0 0); }
+.donut-legend { max-width: 440px; font-size: 0.875rem; column-gap: 1rem; }
+/* The global li indent (2em) and font size were squeezing each row so its percent spilled into the next column */
+.donut-legend li { margin-left: 0 !important; font-size: inherit; }
+@media (max-width: 1150px) { .donut-legend { font-size: 0.8125rem; } }
