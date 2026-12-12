@@ -59,7 +59,7 @@ for ($hop = 0; $hop <= 3; $hop++) {
     CURLOPT_PROTOCOLS => CURLPROTO_HTTP | CURLPROTO_HTTPS,
     CURLOPT_CONNECTTIMEOUT => 5,
     CURLOPT_TIMEOUT => 10,
-    CURLOPT_USERAGENT => 'HeatherNewScreenReaderSim/1.0 (+https://heathernew.com/tools/screen-reader-demo.html)',
+    CURLOPT_USERAGENT => 'HeatherNewScreenReaderSim/1.0 (+https://heathernew.com/tools/screen-reader-demo)',
     CURLOPT_HTTPHEADER => ['Accept: text/html,application/xhtml+xml'],
     CURLOPT_ENCODING => '',
     CURLOPT_HEADER => false,

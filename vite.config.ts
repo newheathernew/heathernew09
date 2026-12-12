@@ -133,8 +133,9 @@ function buildSitemap() {
     )
     .sort()
     .map((file) => {
-      // A folder's index.html is listed by its folder URL (field-notes/index.html -> /field-notes/).
-      const loc = `${SITE_URL}/${file.replace(/(^|\/)index\.html$/, '$1')}`;
+      // Pages are listed by their short address: a folder's index.html by its
+      // folder URL (field-notes/index.html -> /field-notes/), others without .html.
+      const loc = `${SITE_URL}/${file.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '')}`;
       let lastmod = '';
       try {
         const date = execSync(`git log -1 --format=%cs -- "${file}"`, { encoding: 'utf8' }).trim();

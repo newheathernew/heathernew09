@@ -103,7 +103,8 @@ h4 {
   margin-top: 2rem;
   margin-bottom: 0.875rem;
 }
-h5 {
+h5,
+.last-updated {
   font-size: 1.5rem; /* 24px */
   font-weight: 600;
   line-height: var(--line-height-normal);
@@ -1587,5 +1588,54 @@ video:focus-visible {
   a.skip-to-content,
   .motion-control {
     display: none !important;
+  }
+}
+
+/* Breadcrumb placeholder (2026-12-11). A full-width cell that sits directly
+   on top of the body grid and shares its borders, so it reads as the grid's
+   first row. Heather is picking the final design; only this block changes. */
+.portfolio-section:has(> .breadcrumb-cell) {
+  flex-direction: column;
+  align-items: center;
+}
+.breadcrumb-cell {
+  width: 100%;
+  max-width: 1400px;
+  box-sizing: border-box;
+  border: 1px solid var(--text-dark, #111);
+  border-bottom: 0;
+  padding: 0.875rem 2.5rem;
+  background: var(--bg-color, #f4f4f4);
+}
+.breadcrumb-cell ol {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.breadcrumb-cell li {
+  margin: 0;
+  font-size: inherit;
+}
+.breadcrumb-cell li + li::before {
+  content: '/';
+  margin-right: 0.5rem;
+  color: #ff7500;
+}
+.breadcrumb-cell a {
+  color: inherit;
+}
+.breadcrumb-cell [aria-current='page'] {
+  color: var(--dark-teal, #146068);
+}
+@media (max-width: 600px) {
+  .breadcrumb-cell {
+    padding: 0.75rem 1rem;
   }
 }

@@ -41,7 +41,7 @@
 
   window.markNavActiveLinks = function () {
     // 1. Get current path, lowercased, no extension
-    // Example: "/work/parasite-hunter.html" -> "/work/parasite-hunter"
+    // Example: "/work/parasite-hunter" -> "/work/parasite-hunter"
     const currentPath = window.location.pathname
       .replace(/\/$/, '')
       .replace('.html', '')
@@ -51,7 +51,7 @@
 
     navLinks.forEach((link) => {
       // 2. Get the link's href
-      // Example: "/work/parasite-hunter.html"
+      // Example: "/work/parasite-hunter"
       const href = link.getAttribute('href');
 
       // 3. Clean the href

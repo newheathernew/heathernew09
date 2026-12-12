@@ -20,21 +20,21 @@ const COLUMN = 12; // heightmap column width in px
 
 // Indexed pages only; noindex tools and drafts stay out of the rotation.
 const PAGES = [
-  '/work/biomarin.html',
-  '/work/built-26.html',
-  '/work/built-different.html',
-  '/work/decision-tree.html',
-  '/work/elanco.html',
-  '/work/generative-portrait-wall.html',
-  '/work/hotspot.html',
-  '/work/parasite-hunter.html',
-  '/work/roller-derby.html',
-  '/work/subway.html',
+  '/work/biomarin',
+  '/work/built-26',
+  '/work/built-different',
+  '/work/decision-tree',
+  '/work/elanco',
+  '/work/generative-portrait-wall',
+  '/work/hotspot',
+  '/work/parasite-hunter',
+  '/work/roller-derby',
+  '/work/subway',
   '/field-notes/',
-  '/field-notes/grace-morning-practice.html',
-  '/field-notes/skate-mouse.html',
-  '/about.html',
-].filter((url) => url !== location.pathname);
+  '/field-notes/grace-morning-practice',
+  '/field-notes/skate-mouse',
+  '/about',
+].filter((url) => url !== location.pathname.replace(/\.html$/, ''));
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

@@ -142,3 +142,11 @@
     text-align: center;
   }
 }
+
+/* The date line was an h5; it is a paragraph now but keeps the h5 look */
+.privacy-intro p.last-updated {
+  font-size: 1.5rem;
+  line-height: 1.5;
+  color: #333;
+  margin: 1.75rem 0 0.75rem;
+}

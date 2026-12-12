@@ -22,12 +22,14 @@ AddType application/manifest+json .webmanifest
   # rules forever; the query string carries over on its own.
   # /pages/kanban.html is NOT redirected: it is password protected by path in
   # SiteGround Site Tools, so it stays where the protection is.
-  RewriteRule ^pages/(parasite-hunter|built-different|decision-tree|generative-portrait-wall|hotspot|roller-derby|subway|biomarin|elanco|studio-roadshow|built-26)\.html$ https://heathernew.com/work/$1.html [R=301,L,NC]
+  RewriteRule ^pages/(parasite-hunter|built-different|decision-tree|generative-portrait-wall|hotspot|roller-derby|subway|biomarin|elanco|studio-roadshow|built-26)\.html$ https://heathernew.com/work/$1 [R=301,L,NC]
   RewriteRule ^pages/field-notes\.html$ https://heathernew.com/field-notes/ [R=301,L,NC]
-  RewriteRule ^pages/(skate-mouse|grace-morning-practice|comfyui-sd)\.html$ https://heathernew.com/field-notes/$1.html [R=301,L,NC]
-  RewriteRule ^pages/(about|contact|privacy)\.html$ https://heathernew.com/$1.html [R=301,L,NC]
-  RewriteRule ^pages/(breakout|links|ux-checklist|ux-survey|screen-reader-demo|heather)\.html$ https://heathernew.com/tools/$1.html [R=301,L,NC]
-  RewriteRule ^pages/bone-growth\.html$ https://heathernew.com/work/biomarin.html [R=301,L,NC]
+  RewriteRule ^pages/(skate-mouse|grace-morning-practice|comfyui-sd)\.html$ https://heathernew.com/field-notes/$1 [R=301,L,NC]
+  RewriteRule ^pages/(about|contact|privacy)\.html$ https://heathernew.com/$1 [R=301,L,NC]
+  RewriteRule ^pages/(breakout|links|ux-checklist|ux-survey|screen-reader-demo)\.html$ https://heathernew.com/tools/$1 [R=301,L,NC]
+  # tools/heather.html (an old copy of the homepage) was retired 2026-12-11.
+  RewriteRule ^(pages|tools)/heather(\.html)?$ https://heathernew.com/ [R=301,L,NC]
+  RewriteRule ^pages/bone-growth\.html$ https://heathernew.com/work/biomarin [R=301,L,NC]
 
   # AI training crawlers and bulk-download tools. Search engines, social link
   # previews (LinkedIn, Slack, facebookexternalhit) and user-initiated AI
@@ -44,10 +46,20 @@ AddType application/manifest+json .webmanifest
   RewriteCond %{HTTP_REFERER} !^https?://([a-z0-9-]+\.)?heathernew\.com(/|:|$) [NC]
   RewriteRule \.(gltf|glb|bin|webp)$ - [F,L,NC]
 
-  # Short addresses. Added 2026-12-11. /about serves about.html, so a typed or
-  # shared link without .html works. A trailing slash (/about/) redirects to
-  # /about first, because pages use relative paths that break one folder deep.
-  # Real files and folders (/field-notes/) are never touched.
+  # Short addresses. Added 2026-12-11; short addresses became the official ones
+  # the same day. An old link to /about.html redirects to /about, and /about
+  # serves about.html. THE_REQUEST is what the visitor actually asked for, so
+  # the internal rewrite below never loops back into the redirect. kanban keeps
+  # its .html address because SiteGround's password protection is set by path.
+  RewriteCond %{THE_REQUEST} \s/+([^?\s]*?)index\.html[\s?]
+  RewriteRule ^(.+/)?index\.html$ https://heathernew.com/$1 [R=301,L]
+  RewriteCond %{THE_REQUEST} \s/+[^?\s]+\.html[\s?]
+  RewriteCond %{REQUEST_URI} !^/pages/kanban\.html$ [NC]
+  RewriteCond %{REQUEST_URI} !^/404\.html$
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule ^(.+)\.html$ https://heathernew.com/$1 [R=301,L]
+  # A trailing slash (/about/) redirects to /about, because pages use relative
+  # paths that break one folder deep. Real folders (/field-notes/) are untouched.
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteCond %{DOCUMENT_ROOT}/$1.html -f
   RewriteRule ^(.+)/$ https://heathernew.com/$1 [R=301,L]

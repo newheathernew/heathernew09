@@ -80,8 +80,8 @@ Create reusable HTML snippets in `/partials/`:
 <header>
   <nav>
     <a href="/">Home</a>
-    <a href="/about.html">About</a>
-    <a href="/contact.html">Contact</a>
+    <a href="/about">About</a>
+    <a href="/contact">Contact</a>
   </nav>
 </header>
 ```

@@ -13,7 +13,7 @@
     "tech": ["WebXR", "Three.js", "Game Design"],
     "cta": {
       "text": "View Project",
-      "link": "/work/parasite-hunter.html"
+      "link": "/work/parasite-hunter"
     },
     "className": "bg-white"
   },
@@ -32,7 +32,7 @@
     "tech": ["Figma", "Design Systems", "Brand Ops"],
     "cta": {
       "text": "View Project",
-      "link": "/work/built-different.html"
+      "link": "/work/built-different"
     },
     "className": "merge-preview bg-light"
   },
@@ -50,7 +50,7 @@
     "tech": ["SVG", "Vanilla JS", "GSAP"],
     "cta": {
       "text": "View Project",
-      "link": "/work/decision-tree.html"
+      "link": "/work/decision-tree"
     },
     "className": "bg-white"
   },
@@ -70,7 +70,7 @@
     "tech": ["HTML5 Canvas", "Hardware API", "Physics"],
     "cta": {
       "text": "View Project",
-      "link": "/work/hotspot.html"
+      "link": "/work/hotspot"
     },
     "className": "bg-light"
   },
@@ -88,7 +88,7 @@
     "tech": ["Vanilla JS", "CSS Animation", "AI Workflow"],
     "cta": {
       "text": "View Project",
-      "link": "/work/studio-roadshow.html"
+      "link": "/work/studio-roadshow"
     },
     "className": "bg-white"
   },
@@ -106,7 +106,7 @@
     "tech": ["Asset Optimization", "Digital Signage", "Workflow Automation"],
     "cta": {
       "text": "View Project",
-      "link": "/work/subway.html"
+      "link": "/work/subway"
     },
     "className": "bg-white"
   }

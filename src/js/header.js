@@ -27,11 +27,9 @@ function markActiveLink() {
 
   navLinks.forEach((link) => {
     const linkPath = link.getAttribute('href');
-    // Clean paths for comparison
-    const normalizedLink = linkPath.endsWith('.html') ? linkPath : linkPath.replace(/\/$/, '');
-    const normalizedCurrent = currentPath.endsWith('.html')
-      ? currentPath
-      : currentPath.replace(/\/$/, '');
+    // Compare without .html or a trailing slash, so /about and /about.html both match
+    const normalizedLink = linkPath.replace(/\.html$/, '').replace(/\/$/, '');
+    const normalizedCurrent = currentPath.replace(/\.html$/, '').replace(/\/$/, '');
 
     if (normalizedCurrent === normalizedLink || (currentPath === '/' && linkPath === '/')) {
       link.classList.add('active');
