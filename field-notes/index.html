@@ -399,6 +399,51 @@
       }
       .fn-more-btn:hover { background: #111; color: #fff; }
       .fn-more-btn[hidden] { display: none; }
+      /* Full-screen note takeover. The close button sits exactly where the site's
+         Menu button does, in the same dark square, so it reads as part of the page. */
+      html.fn-tk-open { overflow: hidden; }
+      .fn-takeover {
+        position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none;
+        margin: 0; padding: 0; border: 0; background: #f4f4f4; color: #111; overflow-y: auto;
+      }
+      .fn-takeover::backdrop { background: #f4f4f4; }
+      .fn-tk-close {
+        position: fixed; top: 0; right: 0; z-index: 2; width: 95px; height: 80px;
+        border: 0; background: #333; color: #fff; cursor: pointer; font: inherit;
+        font-weight: 800; font-size: 0.875rem; letter-spacing: 0.12em; text-transform: uppercase;
+      }
+      .fn-tk-close:focus-visible { outline: 3px solid var(--lime, #b2f81d); outline-offset: -6px; }
+      .fn-tk-inner { max-width: 1100px; margin: 0 auto; padding: 6.5rem 2rem 4rem; }
+      .fn-tk-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0 0 0.75rem; }
+      .fn-tk-meta .status-tag { margin: 0; font-size: 0.6875rem; padding: 0.15rem 0.5rem; }
+      .fn-takeover .fn-tk-title {
+        font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em;
+        text-transform: none; margin: 0 0 0.75rem;
+      }
+      .fn-tk-teaser { font-size: 1.25rem; line-height: 1.5; color: #444; max-width: 50ch; margin: 0 0 2rem; }
+      .fn-tk-body { padding: 0; max-width: none; }
+      .fn-tk-body > p, .fn-tk-body > h3, .fn-tk-body > ul { max-width: 70ch; }
+      .fn-tk-body p { font-size: 1.0625rem; line-height: 1.65; margin: 0 0 1rem; }
+      .fn-tk-body h3 { font-size: 1.25rem; font-weight: 800; margin: 2rem 0 0.5rem; text-transform: none; }
+      .fn-tk-body > img, .fn-tk-hero { width: 100%; height: auto; display: block; margin: 0 0 1.5rem; border: 1px solid #111; }
+      .fn-tk-body .fn-pics { max-width: none; margin: 1rem 0 1.5rem; }
+      .fn-tk-body .fn-pen-frame iframe { height: min(72dvh, 760px); }
+      .fn-tk-nav {
+        display: flex; justify-content: space-between; gap: 1rem; margin-top: 3rem;
+        padding-top: 1.5rem; border-top: 1px solid #111;
+      }
+      .fn-tk-nav button {
+        font: inherit; font-weight: 800; font-size: 0.875rem; letter-spacing: 0.04em; text-transform: uppercase;
+        background: none; border: 0; padding: 0.5rem 0; cursor: pointer; color: #111; text-align: left;
+      }
+      .fn-tk-nav .fn-tk-next { text-align: right; margin-left: auto; }
+      .fn-tk-nav button:hover span { text-decoration: underline; text-underline-offset: 4px; }
+      .fn-tk-nav button[hidden] { display: none; }
+      @media (max-width: 768px) {
+        .fn-tk-close { width: 88px; height: 60px; }
+        .fn-tk-inner { padding: 5rem 1.25rem 3rem; }
+        .fn-tk-teaser { font-size: 1.0625rem; }
+      }
       @media (max-width: 1100px) { .fn-index { grid-template-columns: repeat(3, 1fr); } }
       @media (max-width: 800px) {
         .fn-index { grid-template-columns: repeat(2, 1fr); }
@@ -981,6 +1026,20 @@
             </li>
           </ul>
           <button type="button" class="fn-more-btn" hidden>Show more</button>
+          <!-- Full-screen takeover for a note. Filled from the card that was clicked. -->
+          <dialog class="fn-takeover" aria-labelledby="fn-tk-title">
+            <button type="button" class="fn-tk-close"><span>Close</span></button>
+            <article class="fn-tk-inner">
+              <p class="fn-tk-meta"></p>
+              <h2 id="fn-tk-title" class="fn-tk-title"></h2>
+              <p class="fn-tk-teaser"></p>
+              <div class="fn-tk-body"></div>
+              <nav class="fn-tk-nav" aria-label="More notes">
+                <button type="button" class="fn-tk-prev">← <span></span></button>
+                <button type="button" class="fn-tk-next"><span></span> →</button>
+              </nav>
+            </article>
+          </dialog>
           <a href="/contact" class="fn-connect">
             <span class="fn-connect-label">Want to nerd out?</span>
             <span class="fn-connect-line">These are my side experiments, they satisfy that curious itch.</span>
@@ -1166,6 +1225,126 @@
             });
           })
         );
+      })();
+    </script>
+
+    <script>
+      // Notes open as a full-screen takeover instead of expanding in the grid.
+      // Each note gets its own address (#mel) so it can be shared, and the back
+      // button, Esc and the Close button all close it. Without JavaScript the
+      // cards still open in place.
+      (() => {
+        const dlg = document.querySelector('.fn-takeover');
+        if (!dlg || typeof dlg.showModal !== 'function') return;
+        const $ = (sel) => dlg.querySelector(sel);
+        const notes = [...document.querySelectorAll('.fn-card > details')];
+        const slug = (d) =>
+          d.querySelector('.fn-card-title').textContent.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        let current = null;
+        let pushed = false;
+
+        const visibleNotes = () => notes.filter((d) => {
+          const f = document.querySelector('.fn-filters [aria-pressed="true"]')?.dataset.filter || 'all';
+          return f === 'all' || d.parentElement.dataset.type === f;
+        });
+
+        const fill = (d) => {
+          current = d;
+          $('.fn-tk-meta').innerHTML = d.querySelector('.fn-meta').innerHTML;
+          $('.fn-tk-title').textContent = d.querySelector('.fn-card-title').textContent;
+          $('.fn-tk-teaser').innerHTML = d.querySelector('.fn-teaser').innerHTML;
+          const body = $('.fn-tk-body');
+          body.innerHTML = d.querySelector('.fn-body').innerHTML;
+          // Notes whose text has no picture lead with the card's image.
+          const thumb = d.querySelector('.fn-thumb img');
+          if (thumb && !body.querySelector('img, .fn-pen-frame')) {
+            const hero = thumb.cloneNode();
+            hero.className = 'fn-tk-hero';
+            hero.removeAttribute('srcset');
+            hero.removeAttribute('sizes');
+            hero.loading = 'eager';
+            body.prepend(hero);
+          }
+          body.querySelectorAll('.fn-pen-frame').forEach((box) => {
+            const f = document.createElement('iframe');
+            f.src = box.dataset.src || d.dataset.penEmbed;
+            f.title = box.dataset.title || d.dataset.penTitle;
+            f.allow = ['fullscreen', d.dataset.allow].filter(Boolean).join('; ');
+            box.appendChild(f);
+          });
+          const list = visibleNotes();
+          const i = list.indexOf(d);
+          const prev = list[i - 1];
+          const next = list[i + 1];
+          $('.fn-tk-prev').hidden = !prev;
+          $('.fn-tk-next').hidden = !next;
+          if (prev) $('.fn-tk-prev span').textContent = prev.querySelector('.fn-card-title').textContent;
+          if (next) $('.fn-tk-next span').textContent = next.querySelector('.fn-card-title').textContent;
+          dlg.scrollTop = 0;
+        };
+
+        const open = (d, fromHistory) => {
+          fill(d);
+          if (!dlg.open) {
+            document.documentElement.classList.add('fn-tk-open');
+            dlg.showModal();
+          }
+          if (!fromHistory) {
+            history.pushState({ fn: slug(d) }, '', `#${slug(d)}`);
+            pushed = true;
+          }
+          $('.fn-tk-close').focus();
+        };
+
+        const shut = () => {
+          if (!dlg.open) return;
+          dlg.close();
+          document.documentElement.classList.remove('fn-tk-open');
+          $('.fn-tk-body').innerHTML = ''; // stops any CodePen that is playing
+          current?.querySelector('summary').focus();
+        };
+
+        // Close from the page: step back through history if we added an entry,
+        // so the back button never reopens a closed note.
+        const requestClose = () => {
+          if (pushed) history.back();
+          else {
+            history.replaceState(null, '', location.pathname + location.search);
+            shut();
+          }
+        };
+
+        notes.forEach((d) =>
+          d.querySelector('summary').addEventListener('click', (e) => {
+            e.preventDefault();
+            open(d, false);
+          })
+        );
+        $('.fn-tk-close').addEventListener('click', requestClose);
+        dlg.addEventListener('cancel', (e) => {
+          e.preventDefault();
+          requestClose();
+        });
+        const step = (dir) => {
+          const list = visibleNotes();
+          const d = list[list.indexOf(current) + dir];
+          if (!d) return;
+          fill(d);
+          history.replaceState({ fn: slug(d) }, '', `#${slug(d)}`);
+        };
+        $('.fn-tk-prev').addEventListener('click', () => step(-1));
+        $('.fn-tk-next').addEventListener('click', () => step(1));
+
+        const fromHash = () => {
+          const d = notes.find((n) => `#${slug(n)}` === location.hash);
+          if (d) open(d, true);
+          else {
+            pushed = false;
+            shut();
+          }
+        };
+        window.addEventListener('popstate', fromHash);
+        if (location.hash) fromHash();
       })();
     </script>
   </body>
