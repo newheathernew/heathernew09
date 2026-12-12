@@ -278,6 +278,22 @@
         .span-row-2 {
           grid-row: span 1;
         }
+        /* Phones: the 240px minimum moves from the grid rows onto the tiles,
+           so the one-line step labels can hug their text instead of standing
+           240px tall. */
+        .bauhaus-grid {
+          grid-auto-rows: auto;
+        }
+        .b-tile {
+          min-height: 240px;
+        }
+        .b-tile.step-label {
+          min-height: 0;
+          justify-content: center;
+        }
+        .b-tile.step-label p {
+          margin: 0;
+        }
       }
 
       .btn-accessible {
@@ -735,28 +751,28 @@
           </div>
 
           <!-- STEP TILES, ROW B: Labels -->
-          <div id="tile-para-label-scan" class="b-tile bg-dark-teal" style="padding: 1.5rem 2.5rem">
+          <div id="tile-para-label-scan" class="b-tile step-label bg-dark-teal" style="padding: 1.5rem 2.5rem">
             <p style="font-size: 0.875rem; color: var(--light-gray)">
               No app. Just a QR code and you're in.
             </p>
           </div>
           <div
             id="tile-para-label-hunt"
-            class="b-tile bg-light-gray"
+            class="b-tile step-label bg-light-gray"
             style="padding: 1.5rem 2.5rem"
           >
             <p style="font-size: 0.875rem; font-weight: 600">Tap parasites. Earn points.</p>
           </div>
           <div
             id="tile-para-label-learn"
-            class="b-tile bg-light-gray"
+            class="b-tile step-label bg-light-gray"
             style="padding: 1.5rem 2.5rem"
           >
             <p style="font-size: 0.875rem; font-weight: 600">
               Tap the icon. Discover how the med works.
             </p>
           </div>
-          <div id="tile-para-label-win" class="b-tile bg-lime" style="padding: 1.5rem 2.5rem">
+          <div id="tile-para-label-win" class="b-tile step-label bg-lime" style="padding: 1.5rem 2.5rem">
             <p style="font-size: 0.875rem; font-weight: 700">
               2,100+ sign-ups. One player caught 6,000.
             </p>
