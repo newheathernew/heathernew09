@@ -275,6 +275,13 @@
           aspect-ratio: 8 / 9;
         }
       }
+      /* The attendee photo is portrait; above phone width a landscape tile keeps the
+         row near the Zen Garden text's height and crops at the img's object-position. */
+      @media (min-width: 769px) {
+        #tile-home-tree-illustration {
+          aspect-ratio: 16 / 10;
+        }
+      }
       @media (max-width: 768px) {
         .home-cluster {
           display: flex;
@@ -838,8 +845,9 @@
             class="b-tile img-tile span-col-2"
           >
             <img
-              src="/assets/tree/framed-bonzai.jpg"
-              alt="The bonsai decision tree illustration, framed"
+              src="/images/decision-tree/attendee-interaction.jpg"
+              alt="Two attendees exploring the bonsai decision tree on the Zen Garden screen"
+              style="object-position: center 35%"
               class="img-responsive"
             />
           </a>
