@@ -11,7 +11,7 @@ const ICONS = {
   play: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>',
 };
 
-// A GIF has no pause, so pausing swaps in a still of the frame on screen.
+// A GIF or animated WebP has no pause, so pausing swaps in a still of the frame on screen.
 function gifPlayer(img) {
   const animated = img.src;
   return {
@@ -87,9 +87,12 @@ function attach(media, player, noun) {
 
 function init() {
   const skip = '[data-motion-control="off"]';
-  document.querySelectorAll(`img[src$=".gif"]:not(${skip})`).forEach((img) => {
-    attach(img, gifPlayer(img), 'animation');
-  });
+  // Animated WebP replaced most GIFs in 2026-12; those carry data-animated.
+  document
+    .querySelectorAll(`img[src$=".gif"]:not(${skip}), img[data-animated]:not(${skip})`)
+    .forEach((img) => {
+      attach(img, gifPlayer(img), 'animation');
+    });
   document
     .querySelectorAll(`video[autoplay][loop]:not([controls]):not(${skip})`)
     .forEach((video) => attach(video, videoPlayer(video), 'video'));

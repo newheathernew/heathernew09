@@ -21,6 +21,7 @@
     "glob": "^13.0.6",
     "globals": "^17.4.0",
     "prettier": "^3.5.2",
+    "sharp": "^0.35.6",
     "vite": "^6.2.0",
     "vite-plugin-html-inject": "^1.1.2"
   }

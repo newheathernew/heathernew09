@@ -4,6 +4,7 @@ import fs from 'fs';
 import { execSync } from 'child_process';
 import injectHTML from 'vite-plugin-html-inject';
 import { globSync } from 'glob';
+import responsiveImages from './vite-plugins/responsive-images';
 
 // Get all HTML files in pages and its subdirectories
 // Drafts and scaffolds that live in pages/ but must never ship. .gitignore keeps
@@ -249,6 +250,7 @@ export default defineConfig({
       tagName: 'load',
       sourceAttr: 'src',
     }),
+    responsiveImages(),
   ],
   build: {
     outDir: 'dist',
