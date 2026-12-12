@@ -73,6 +73,34 @@
           height: 320px;
         }
       }
+      /* Phones: the flame sits above the title instead of after the intro,
+         in a shorter box (the flame rises from the box's floor, so the old
+         320px left an empty gap). Meta tiles hug their text, and the CodePen
+         gets more width and less height. */
+      @media (max-width: 768px) {
+        .hero-visual-block {
+          order: -1;
+          height: 190px;
+        }
+        .hero-title-block {
+          padding-top: 1.5rem;
+        }
+        body .b-tile.meta-tile {
+          min-height: 0;
+          padding: 1.5rem 2.5rem;
+          justify-content: flex-start;
+          gap: 0.25rem;
+        }
+        body .b-tile.meta-tile p {
+          margin: 0;
+        }
+        body #tile-hotspot-prototyping {
+          padding: 2.5rem 1.25rem;
+        }
+        body #tile-hotspot-prototyping iframe {
+          height: 440px !important;
+        }
+      }
       .hero-title-block h1 {
         font-size: clamp(2.5rem, 8vw, 8rem);
         line-height: 0.85;
@@ -375,8 +403,7 @@
         <div class="hero-title-block">
           <h1>Wall of Flame</h1>
           <p class="subtitle">
-            Disrupting the tradeshow floor with visceral drama and clinical accuracy. A high-stakes
-            interactive experience for Elanco Galliprant at AVMA 2025.
+            Edutainment about osteoarthritis, a painful condition many dogs live with, for Elanco's Galliprant booth at AVMA 2025. Hot spots flare up on a 75-inch touchscreen, and every right answer cools one down.
           </p>
         </div>
         <div class="hero-visual-block">
@@ -402,29 +429,28 @@
               style="object-position: center"
             />
           </div>
-          <div id="tile-hotspot-client" class="b-tile bg-white span-col-1">
+          <div id="tile-hotspot-client" class="b-tile meta-tile bg-white span-col-1">
             <span class="meta">Client</span>
             <p><strong>Elanco</strong></p>
           </div>
-          <div id="tile-hotspot-event" class="b-tile bg-yellow span-col-1">
+          <div id="tile-hotspot-event" class="b-tile meta-tile bg-yellow span-col-1">
             <span class="meta">Event</span>
             <p><strong>AVMA 2025</strong></p>
           </div>
-          <div id="tile-hotspot-role" class="b-tile bg-dark-teal span-col-1">
+          <div id="tile-hotspot-role" class="b-tile meta-tile bg-dark-teal span-col-1">
             <span class="meta">Role</span>
             <p><strong>Creative Technologist</strong></p>
           </div>
-          <div id="tile-hotspot-award" class="b-tile bg-light-gray span-col-1">
+          <div id="tile-hotspot-award" class="b-tile meta-tile bg-light-gray span-col-1">
             <span class="meta">Award</span>
-            <p><strong>Best Interactive Exhibit</strong></p>
+            <p><strong>Best Exhibit + Best Interactive Exhibit (Elanco booth)</strong></p>
           </div>
 
           <!-- STRATEGY -->
           <div id="tile-hotspot-strategy" class="b-tile bg-orange span-col-4">
             <h2>Conquesting the Floor</h2>
             <p style="max-width: 800px; font-size: 1.1875rem; line-height: 1.6">
-              In a crowded environment, we pivoted to <strong>Danger Red</strong>. The goal was
-              stopping traffic and drawing vets away from clinical blue and white competitors.
+              In a crowded environment, we pivoted to <strong>Danger Red</strong>. The goal was stopping traffic and drawing vets away from clinical blue and white competitors. The game set the tone for the whole booth: it inspired the LED floor and the fire-side stack graphics. The team built each piece separately, as one cohesive experience.
             </p>
           </div>
 
@@ -433,8 +459,7 @@
             <div style="margin-bottom: 2rem">
               <h2>We Set the Booth on Fire!</h2>
               <p>
-                We designed an interaction model where the user's touch literally performs the
-                drug's function: <strong>extinguishing inflammation</strong>.
+                I took a single concept image and turned it into a fully designed, working game. Hot spots appear on the screen; answer a question correctly to soothe one, and a puff of smoke means it's out. The player's touch does what the drug does: <strong>it calms the inflammation</strong>.
               </p>
             </div>
             <div>
@@ -510,8 +535,7 @@
           <div class="b-tile bg-white span-col-1-5">
             <h3>The Sensory Stack</h3>
             <p>
-              I orchestrated a full soundscape to cut through the noise. The 'Crackle' drew them in;
-              the 'Hiss' provided auditory satisfaction.
+              I directed the soundscape with David Merriman to cut through the show floor noise. The crackle drew people in; the hiss of each extinguished hot spot made a right answer feel good. On the floor: fireless flames, people playing, and fire sounds filling the space.
             </p>
           </div>
           <div class="b-tile img-tile span-col-2-5">
@@ -665,8 +689,7 @@
             <div>
               <h3>Building It: Audio</h3>
               <p>
-                David Merriman helped whip up the sounds using everyday items, fizzles and crinkles
-                help create the fire illusion.
+                David Merriman made the sounds from everyday items, with my direction: fizzles and crinkles that create the fire illusion.
               </p>
               <audio controls style="width: 100%; margin-top: 2rem">
                 <source
