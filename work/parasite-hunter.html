@@ -291,8 +291,9 @@
         }
         /* Phones: the 240px minimum moves from the grid rows onto the tiles,
            so the one-line step labels can hug their text instead of standing
-           240px tall. */
-        .bauhaus-grid {
+           240px tall. "body" outranks the same rule in src/css/hero-para.css,
+           which the 3D hero script loads after this style block in the build. */
+        body .bauhaus-grid {
           grid-auto-rows: auto;
         }
         .b-tile {
