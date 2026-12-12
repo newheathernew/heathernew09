@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Beyond the Hunt, the Go Beyond wall and interactive touchpoints from Elanco's VMX 2026 booth experience."
+      content="A red lens decoder that hides product messages in printed texture, from Elanco's GPE 2025 Pet Protect showcase to the Go Beyond wall at VMX 2026."
     />
-    <title>Elanco VMX 2026 Booth, Beyond the Hunt | Heather New</title>
+    <title>Red Lens Reveal for Elanco | Heather New</title>
     <link
       href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap"
       rel="stylesheet"
@@ -164,16 +164,104 @@
         line-height: 0.9;
         text-transform: uppercase;
       }
+
+      /* Red lens reveal */
+      .hero-sub { margin: 1rem auto 0; max-width: 40rem; font-weight: 600; opacity: 0.9; }
+      .lens-tile { background: #fff; padding: 2.5rem; }
+      .lens-intro { max-width: 40rem; margin-bottom: 1.5rem; }
+      .lens-stage {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2.5rem 2rem;
+        padding: 1rem 0 2rem;
+        background: #fff;
+      }
+      .paw {
+        appearance: none;
+        background: none;
+        border: 0;
+        padding: 0;
+        cursor: none;
+        transform: rotate(var(--tilt));
+        border-radius: 12px;
+      }
+      .paw:focus-visible { outline: 3px solid var(--dark-teal, #146068); outline-offset: 6px; }
+      .paw svg { display: block; width: 100%; max-width: 260px; margin: 0 auto; }
+      .paw-msg {
+        fill: #5fd9e0;
+        font-family: Manrope, sans-serif;
+        font-weight: 700;
+      }
+      .paw-decoy {
+        fill: none;
+        stroke: #5fd9e0;
+        stroke-width: 2.4;
+        stroke-linecap: round;
+      }
+      .paw-veil { opacity: 0.62; }
+      /* The card has no background of its own: the frame is a thick border around
+         an empty hole, and the red window in that hole multiplies with the page. */
+      .lens-card {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 190px;
+        padding: 14px 14px 46px;
+        pointer-events: none;
+        opacity: 0;
+        filter: none;
+      }
+      .has-lens .lens-card { opacity: 1; }
+      .lens-card.is-gliding { transition: left 0.35s ease, top 0.35s ease; }
+      .lens-window {
+        height: 120px;
+        background: #ff0000;
+        mix-blend-mode: multiply;
+      }
+      .lens-frame {
+        position: absolute;
+        inset: 0;
+        border: 14px solid #12163a;
+        border-bottom-width: 46px;
+        border-radius: 6px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      }
+      .lens-label {
+        position: absolute;
+        left: 0;
+        bottom: -38px;
+        color: #fff;
+        font-weight: 800;
+        font-size: 1.125rem;
+        letter-spacing: -0.02em;
+        white-space: nowrap;
+      }
+      .lens-stage:not(:hover) .paw { cursor: pointer; }
+      @media (hover: none) { .paw { cursor: pointer; } }
+      .lens-video video { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .more-links { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; font-size: 1.5rem; font-weight: 800; }
+      .more-links a { color: inherit; }
+      @media (max-width: 900px) {
+        .lens-stage { grid-template-columns: repeat(2, 1fr); gap: 2rem 1.25rem; }
+      }
+      @media (max-width: 600px) {
+        .lens-tile { padding: 1.5rem 1rem; }
+        .lens-card { width: 150px; padding: 10px 10px 40px; }
+        .lens-frame { border-width: 10px; border-bottom-width: 40px; }
+        .lens-label { bottom: -33px; font-size: 1rem; }
+        .lens-window { height: 96px; }
+      }
     </style>
 
     <link rel="canonical" href="https://heathernew.com/work/elanco" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Heather New" />
     <meta property="og:url" content="https://heathernew.com/work/elanco" />
-    <meta property="og:title" content="Elanco VMX 2026 Booth, Beyond the Hunt | Heather New" />
+    <meta property="og:title" content="Red Lens Reveal for Elanco | Heather New" />
     <meta
       property="og:description"
-      content="Beyond the Hunt, the Go Beyond wall and interactive touchpoints from Elanco's VMX 2026 booth experience."
+      content="A red lens decoder that hides product messages in printed texture, from Elanco's GPE 2025 Pet Protect showcase to the Go Beyond wall at VMX 2026."
     />
     <meta property="og:image" content="https://heathernew.com/assets/og/elanco.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -183,10 +271,10 @@
       content="The Go Beyond with Innovations in Pet Health wall at Elanco's VMX booth, with a visitor reading it"
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Elanco VMX 2026 Booth, Beyond the Hunt | Heather New" />
+    <meta name="twitter:title" content="Red Lens Reveal for Elanco | Heather New" />
     <meta
       name="twitter:description"
-      content="Beyond the Hunt, the Go Beyond wall and interactive touchpoints from Elanco's VMX 2026 booth experience."
+      content="A red lens decoder that hides product messages in printed texture, from Elanco's GPE 2025 Pet Protect showcase to the Go Beyond wall at VMX 2026."
     />
     <meta name="twitter:image" content="https://heathernew.com/assets/og/elanco.jpg" />
     <meta name="twitter:image:alt" content="The Go Beyond with Innovations in Pet Health wall at Elanco's VMX booth, with a visitor reading it" />
@@ -199,11 +287,29 @@
 
     <main id="main-content">
       <header class="hero-mini">
-        <h1>Beyond the Hunt</h1>
-        <p style="margin-top: 1rem; font-weight: 600; opacity: 0.9">
-          Additional Experiential Work for Elanco
-        </p>
+        <h1>Red Lens Reveal</h1>
+        <p class="hero-sub">Color theory as the interaction. A red lens, a red texture, and a message only you can find.</p>
       </header>
+
+      <!-- Shared paint for the paw prints: Heather's red speckle, and the paw shape. -->
+      <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+        <defs>
+          <pattern id="lens-tex" patternUnits="userSpaceOnUse" width="160" height="160">
+            <image href="/assets/elanco/red-lens-texture.webp" width="160" height="160" />
+          </pattern>
+          <filter id="wobble" x="-10%" y="-10%" width="120%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="4" />
+            <feDisplacementMap in="SourceGraphic" scale="2.6" />
+          </filter>
+          <clipPath id="paw-clip">
+            <ellipse cx="38" cy="78" rx="20" ry="27" transform="rotate(-24 38 78)" />
+            <ellipse cx="78" cy="40" rx="21" ry="29" transform="rotate(-8 78 40)" />
+            <ellipse cx="122" cy="40" rx="21" ry="29" transform="rotate(8 122 40)" />
+            <ellipse cx="162" cy="78" rx="20" ry="27" transform="rotate(24 162 78)" />
+            <path d="M100 96c26 0 45 18 60 40 14 20 22 34 22 50 0 20-16 30-34 30-17 0-30-7-48-7s-31 7-48 7c-18 0-34-10-34-30 0-16 8-30 22-50 15-22 34-40 60-40z" />
+          </clipPath>
+        </defs>
+      </svg>
 
       <div class="portfolio-section">
         <!-- Breadcrumb placeholder: Heather is choosing the final design. -->
@@ -211,40 +317,146 @@
           <ol>
             <li><a href="/">Home</a></li>
             <li>Work</li>
-            <li aria-current="page">Elanco VMX</li>
+            <li aria-current="page">Red Lens Reveal</li>
           </ol>
         </nav>
         <div class="bauhaus-grid">
-          <!-- ROW 1 -->
-          <div id="tile-elanco-go-beyond" class="b-tile bg-soft-black span-col-2">
-            <h2>Go Beyond</h2>
+          <!-- THE EXPERIENCE -->
+          <section id="tile-lens-stage" class="b-tile span-col-4 lens-tile" aria-labelledby="lens-heading">
+            <div class="lens-intro">
+              <h2 id="lens-heading">Follow the clues</h2>
+              <p>
+                Move the red lens over a paw print to read its message. On a phone, tap a paw.
+              </p>
+            </div>
+            <div class="lens-stage">
+            <button type="button" class="paw" style="--tilt: -6deg">
+              <span class="visually-hidden">Clue 1: Backed by 25 years of trusted pet protection.</span>
+              <svg viewBox="0 0 200 220" aria-hidden="true" focusable="false">
+                <g clip-path="url(#paw-clip)">
+                  <rect width="200" height="220" fill="url(#lens-tex)" />
+                  <path class="paw-decoy" d="M-5 15.5 L2 18.7 L9 18.7 L16 17.2 L23 12.3 L30 13.2 L37 15.4 L44 18.6 L51 19.2 L58 16.9 L65 12.0 L72 13.4 L79 18.3 L86 21.5 L93 18.7 L100 14.4 L107 14.4 L114 13.9 L121 20.1 L128 19.4 L135 16.2 L142 12.6 L149 12.8 L156 17.5 L163 18.8 L170 19.7 L177 16.4 L184 12.8 L191 14.3 L198 16.5 L205 18.8 M-5 45.0 L2 43.7 L9 36.7 L16 34.8 L23 38.8 L30 43.6 L37 44.5 L44 38.1 L51 35.1 L58 38.2 L65 43.3 L72 46.1 L79 37.6 L86 33.8 L93 37.6 L100 42.4 L107 44.9 L114 38.1 L121 34.7 L128 37.0 L135 43.1 L142 46.3 L149 39.6 L156 35.0 L163 36.0 L170 42.5 L177 45.2 L184 41.9 L191 36.1 L198 35.1 L205 42.0 M-5 59.1 L2 63.4 L9 67.8 L16 66.5 L23 58.5 L30 56.6 L37 58.9 L44 64.8 L51 66.9 L58 64.9 L65 57.1 L72 56.3 L79 61.6 L86 68.5 L93 66.2 L100 61.8 L107 57.2 L114 59.3 L121 65.0 L128 69.3 L135 65.4 L142 59.7 L149 56.3 L156 61.0 L163 67.3 L170 67.2 L177 63.1 L184 57.4 L191 56.3 L198 61.9 L205 67.7 M-5 91.3 L2 90.8 L9 86.6 L16 85.4 L23 88.8 L30 91.6 L37 88.4 L44 87.4 L51 86.1 L58 89.2 L65 91.8 L72 89.6 L79 86.2 L86 84.0 L93 88.2 L100 89.5 L107 88.9 L114 85.9 L121 84.1 L128 87.0 L135 89.4 L142 88.9 L149 86.0 L156 83.9 L163 86.8 L170 89.1 L177 91.7 L184 87.6 L191 84.0 L198 86.2 L205 89.9 M-5 110.4 L2 113.7 L9 115.0 L16 114.4 L23 111.9 L30 109.0 L37 111.0 L44 112.1 L51 114.5 L58 117.3 L65 113.1 L72 109.0 L79 109.9 L86 111.0 L93 115.7 L100 117.7 L107 114.8 L114 111.0 L121 108.8 L128 111.4 L135 114.1 L142 117.2 L149 114.4 L156 111.8 L163 108.9 L170 110.4 L177 115.5 L184 117.9 L191 116.0 L198 112.4 L205 110.4 M-5 142.4 L2 140.6 L9 137.0 L16 135.4 L23 139.8 L30 144.6 L37 143.0 L44 140.4 L51 137.5 L58 139.2 L65 141.7 L72 142.9 L79 139.8 L86 135.7 L93 135.8 L100 141.1 L107 145.0 L114 143.1 L121 137.6 L128 136.6 L135 140.1 L142 142.0 L149 143.6 L156 140.3 L163 136.9 L170 138.5 L177 142.1 L184 142.8 L191 141.5 L198 136.1 L205 137.6 M-5 162.1 L2 164.9 L9 169.0 L16 167.4 L23 164.3 L30 162.3 L37 164.6 L44 171.1 L51 170.1 L58 163.7 L65 160.9 L72 165.6 L79 168.9 L86 167.3 L93 164.8 L100 161.7 L107 165.3 L114 171.2 L121 168.7 L128 164.7 L135 162.2 L142 164.2 L149 169.1 L156 168.4 L163 163.0 L170 161.5 L177 164.2 L184 169.5 L191 168.1 L198 165.2 L205 160.8 M-5 191.9 L2 186.8 L9 182.0 L16 180.5 L23 182.2 L30 188.6 L37 190.0 L44 186.9 L51 184.2 L58 179.4 L65 182.1 L72 187.9 L79 190.9 L86 189.2 L93 185.1 L100 181.0 L107 181.9 L114 184.3 L121 190.2 L128 189.9 L135 186.1 L142 182.7 L149 180.5 L156 183.9 L163 189.6 L170 192.2 L177 188.2 L184 183.6 L191 180.4 L198 182.3 L205 187.8 M-5 205.4 L2 210.6 L9 215.7 L16 212.5 L23 207.6 L30 205.8 L37 209.1 L44 212.5 L51 212.9 L58 208.7 L65 203.3 L72 206.0 L79 211.3 L86 215.1 L93 211.1 L100 206.3 L107 204.7 L114 212.0 L121 215.2 L128 210.6 L135 207.1 L142 206.4 L149 209.1 L156 215.9 L163 212.5 L170 207.0 L177 206.0 L184 209.5 L191 212.9 L198 213.6 L205 208.4" />
+                  <text class="paw-msg" filter="url(#wobble)" text-anchor="middle" font-size="12.5"><tspan x="100" y="129.5">Backed by</tspan><tspan x="100" y="144.5">25 years</tspan><tspan x="100" y="159.5">of trusted pet</tspan><tspan x="100" y="174.5">protection.</tspan></text>
+                  <rect class="paw-veil" width="200" height="220" fill="url(#lens-tex)" />
+                </g>
+              </svg>
+            </button>
+            <button type="button" class="paw" style="--tilt: 4deg">
+              <span class="visually-hidden">Clue 2: 76% of owners want health-boosting products for their 4-legged friends.</span>
+              <svg viewBox="0 0 200 220" aria-hidden="true" focusable="false">
+                <g clip-path="url(#paw-clip)">
+                  <rect width="200" height="220" fill="url(#lens-tex)" />
+                  <path class="paw-decoy" d="M-5 13.6 L2 13.2 L9 16.3 L16 18.8 L23 18.4 L30 14.7 L37 13.3 L44 16.0 L51 21.9 L58 19.0 L65 15.1 L72 12.5 L79 17.5 L86 19.1 L93 18.1 L100 12.6 L107 13.2 L114 18.7 L121 21.5 L128 17.3 L135 12.3 L142 14.0 L149 20.8 L156 20.1 L163 16.1 L170 11.7 L177 14.6 L184 20.6 L191 19.1 L198 13.4 L205 14.4 M-5 36.1 L2 41.3 L9 48.2 L16 46.3 L23 38.6 L30 39.9 L37 46.3 L44 47.1 L51 40.1 L58 36.7 L65 44.1 L72 48.0 L79 40.5 L86 36.0 L93 42.7 L100 48.7 L107 44.6 L114 36.4 L121 41.3 L128 47.9 L135 45.3 L142 36.3 L149 38.8 L156 46.4 L163 48.1 L170 39.1 L177 37.2 L184 46.3 L191 49.9 L198 39.5 L205 38.1 M-5 70.4 L2 67.9 L9 63.9 L16 60.0 L23 64.3 L30 68.7 L37 70.8 L44 67.7 L51 62.7 L58 59.1 L65 61.5 L72 66.2 L79 71.1 L86 67.9 L93 62.8 L100 59.3 L107 63.0 L114 67.8 L121 70.7 L128 68.5 L135 63.8 L142 60.2 L149 61.4 L156 65.0 L163 69.8 L170 68.9 L177 66.7 L184 62.5 L191 61.2 L198 64.5 L205 71.0 M-5 92.6 L2 89.8 L9 83.3 L16 87.2 L23 91.2 L30 89.1 L37 83.0 L44 86.8 L51 91.3 L58 88.4 L65 83.7 L72 86.3 L79 92.9 L86 90.0 L93 85.0 L100 87.5 L107 93.3 L114 91.0 L121 84.0 L128 86.5 L135 94.1 L142 88.9 L149 85.0 L156 87.4 L163 91.3 L170 91.0 L177 85.5 L184 87.4 L191 93.3 L198 90.9 L205 83.2 M-5 110.5 L2 110.4 L9 115.8 L16 119.2 L23 119.0 L30 113.3 L37 108.5 L44 108.6 L51 113.4 L58 117.1 L65 119.8 L72 115.1 L79 110.7 L86 109.8 L93 113.6 L100 117.8 L107 117.6 L114 116.6 L121 111.6 L128 109.3 L135 112.5 L142 117.7 L149 117.9 L156 117.1 L163 110.7 L170 107.9 L177 111.0 L184 117.2 L191 118.3 L198 117.8 L205 113.6 M-5 137.4 L2 133.8 L9 136.4 L16 139.8 L23 141.1 L30 137.2 L37 134.4 L44 134.4 L51 140.2 L58 141.0 L65 137.8 L72 133.6 L79 134.6 L86 139.4 L93 142.9 L100 139.7 L107 135.3 L114 133.5 L121 137.4 L128 140.9 L135 142.5 L142 135.4 L149 134.9 L156 137.6 L163 139.8 L170 141.9 L177 138.5 L184 135.0 L191 135.0 L198 139.6 L205 141.5 M-5 165.9 L2 170.5 L9 167.2 L16 165.2 L23 161.8 L30 164.9 L37 168.5 L44 168.5 L51 167.6 L58 162.4 L65 160.8 L72 164.4 L79 169.2 L86 168.1 L93 163.6 L100 160.7 L107 163.3 L114 167.3 L121 170.3 L128 164.8 L135 163.2 L142 163.2 L149 164.7 L156 170.5 L163 168.9 L170 165.4 L177 161.1 L184 163.4 L191 167.6 L198 170.8 L205 166.6 M-5 180.8 L2 188.9 L9 188.5 L16 185.2 L23 179.4 L30 183.0 L37 189.1 L44 187.1 L51 181.9 L58 181.8 L65 186.6 L72 190.5 L79 186.9 L86 182.2 L93 182.8 L100 187.3 L107 190.1 L114 183.4 L121 181.0 L128 182.7 L135 189.3 L142 189.0 L149 182.3 L156 178.9 L163 185.9 L170 188.3 L177 187.2 L184 181.0 L191 180.3 L198 187.2 L205 191.0 M-5 210.9 L2 203.3 L9 202.1 L16 208.5 L23 214.9 L30 209.7 L37 202.4 L44 205.3 L51 212.4 L58 213.4 L65 207.0 L72 201.7 L79 204.1 L86 211.7 L93 211.6 L100 205.6 L107 201.7 L114 207.1 L121 214.3 L128 212.5 L135 204.7 L142 202.5 L149 208.6 L156 213.3 L163 209.9 L170 202.4 L177 202.9 L184 211.6 L191 212.5 L198 208.8 L205 203.3" />
+                  <text class="paw-msg" filter="url(#wobble)" text-anchor="middle" font-size="12.5"><tspan x="100" y="122.0">76% of owners</tspan><tspan x="100" y="137.0">want health-</tspan><tspan x="100" y="152.0">boosting products</tspan><tspan x="100" y="167.0">for their 4-legged</tspan><tspan x="100" y="182.0">friends.</tspan></text>
+                  <rect class="paw-veil" width="200" height="220" fill="url(#lens-tex)" />
+                </g>
+              </svg>
+            </button>
+            <button type="button" class="paw" style="--tilt: -3deg">
+              <span class="visually-hidden">Clue 3: In the U.S. 51% of dog owners provide joint care formulations to their pets.</span>
+              <svg viewBox="0 0 200 220" aria-hidden="true" focusable="false">
+                <g clip-path="url(#paw-clip)">
+                  <rect width="200" height="220" fill="url(#lens-tex)" />
+                  <path class="paw-decoy" d="M-5 22.8 L2 24.3 L9 21.7 L16 18.1 L23 20.8 L30 22.7 L37 22.3 L44 19.5 L51 18.4 L58 21.1 L65 25.0 L72 20.9 L79 17.5 L86 19.2 L93 23.6 L100 25.7 L107 22.3 L114 16.4 L121 18.0 L128 22.8 L135 24.1 L142 19.9 L149 18.4 L156 21.3 L163 25.0 L170 23.6 L177 18.0 L184 17.8 L191 20.8 L198 25.6 L205 20.6 M-5 43.9 L2 50.9 L9 49.3 L16 40.8 L23 38.9 L30 46.3 L37 51.2 L44 47.0 L51 40.0 L58 41.4 L65 46.2 L72 50.3 L79 45.7 L86 41.5 L93 42.7 L100 50.2 L107 50.3 L114 43.4 L121 39.0 L128 45.0 L135 50.7 L142 48.9 L149 41.3 L156 39.9 L163 45.7 L170 50.5 L177 47.5 L184 42.0 L191 41.8 L198 46.0 L205 49.5 M-5 67.7 L2 70.1 L9 66.9 L16 61.2 L23 61.5 L30 62.5 L37 68.8 L44 68.4 L51 64.9 L58 61.9 L65 59.7 L72 65.6 L79 68.6 L86 67.8 L93 63.7 L100 60.2 L107 61.5 L114 66.8 L121 68.1 L128 67.7 L135 62.5 L142 61.5 L149 60.8 L156 65.3 L163 68.1 L170 66.8 L177 63.4 L184 61.2 L191 63.6 L198 69.2 L205 70.6 M-5 84.4 L2 85.5 L9 87.0 L16 90.5 L23 91.9 L30 89.6 L37 85.5 L44 84.3 L51 85.7 L58 90.9 L65 91.0 L72 93.0 L79 87.6 L86 85.0 L93 86.2 L100 89.0 L107 91.2 L114 90.9 L121 89.9 L128 86.1 L135 86.2 L142 85.7 L149 89.8 L156 93.5 L163 89.8 L170 87.6 L177 86.1 L184 86.4 L191 87.3 L198 90.4 L205 90.8 M-5 112.9 L2 115.3 L9 121.4 L16 121.6 L23 117.8 L30 115.2 L37 112.9 L44 115.7 L51 118.8 L58 122.0 L65 119.5 L72 114.8 L79 114.9 L86 115.2 L93 119.7 L100 121.0 L107 119.3 L114 115.5 L121 113.3 L128 116.2 L135 120.5 L142 121.0 L149 118.9 L156 113.0 L163 114.7 L170 118.0 L177 121.8 L184 121.6 L191 117.6 L198 113.3 L205 113.4 M-5 138.7 L2 142.2 L9 135.5 L16 129.4 L23 136.2 L30 142.4 L37 140.1 L44 132.3 L51 135.7 L58 141.5 L65 139.1 L72 130.9 L79 132.7 L86 141.7 L93 141.5 L100 132.7 L107 131.3 L114 139.9 L121 143.1 L128 135.9 L135 131.9 L142 138.2 L149 141.9 L156 138.0 L163 130.2 L170 136.0 L177 142.5 L184 139.6 L191 130.4 L198 133.3 L205 141.3 M-5 165.1 L2 165.2 L9 156.8 L16 151.9 L23 157.2 L30 163.8 L37 167.0 L44 159.2 L51 153.8 L58 154.6 L65 161.0 L72 166.7 L79 162.3 L86 156.0 L93 151.5 L100 155.5 L107 164.8 L114 165.8 L121 161.5 L128 153.4 L135 154.8 L142 159.9 L149 164.8 L156 164.4 L163 157.9 L170 151.5 L177 156.8 L184 163.9 L191 164.6 L198 159.7 L205 152.6 M-5 182.2 L2 178.3 L9 180.4 L16 185.7 L23 186.7 L30 184.9 L37 180.3 L44 180.6 L51 182.9 L58 185.5 L65 186.0 L72 183.2 L79 180.1 L86 181.1 L93 183.6 L100 186.6 L107 186.4 L114 181.2 L121 179.0 L128 181.8 L135 187.9 L142 186.8 L149 184.1 L156 179.7 L163 180.1 L170 185.5 L177 189.0 L184 185.7 L191 180.9 L198 180.3 L205 181.1 M-5 199.8 L2 202.6 L9 208.8 L16 211.6 L23 206.0 L30 200.6 L37 201.3 L44 209.5 L51 211.4 L58 208.6 L65 200.5 L72 200.5 L79 206.5 L86 212.0 L93 209.0 L100 202.6 L107 198.9 L114 206.8 L121 213.4 L128 211.0 L135 201.0 L142 198.7 L149 207.4 L156 213.7 L163 210.1 L170 201.2 L177 200.9 L184 205.0 L191 213.2 L198 211.1 L205 204.2" />
+                  <text class="paw-msg" filter="url(#wobble)" text-anchor="middle" font-size="12.5"><tspan x="100" y="122.0">In the U.S. 51%</tspan><tspan x="100" y="137.0">of dog owners</tspan><tspan x="100" y="152.0">provide joint care</tspan><tspan x="100" y="167.0">formulations</tspan><tspan x="100" y="182.0">to their pets.</tspan></text>
+                  <rect class="paw-veil" width="200" height="220" fill="url(#lens-tex)" />
+                </g>
+              </svg>
+            </button>
+            <button type="button" class="paw" style="--tilt: 7deg">
+              <span class="visually-hidden">Clue 4: Vet-formulated supplements avoid harmful fillers &amp; unnecessary additives.</span>
+              <svg viewBox="0 0 200 220" aria-hidden="true" focusable="false">
+                <g clip-path="url(#paw-clip)">
+                  <rect width="200" height="220" fill="url(#lens-tex)" />
+                  <path class="paw-decoy" d="M-5 22.5 L2 17.5 L9 8.7 L16 11.0 L23 19.3 L30 20.5 L37 12.7 L44 8.1 L51 14.4 L58 22.0 L65 18.9 L72 8.9 L79 11.0 L86 19.4 L93 19.6 L100 15.2 L107 8.0 L114 14.3 L121 21.1 L128 19.2 L135 10.5 L142 9.9 L149 17.7 L156 21.1 L163 15.9 L170 9.1 L177 12.6 L184 18.9 L191 20.1 L198 12.0 L205 8.7 M-5 45.6 L2 49.0 L9 45.7 L16 39.7 L23 37.2 L30 44.2 L37 50.0 L44 46.6 L51 41.4 L58 36.8 L65 43.7 L72 50.2 L79 48.9 L86 40.9 L93 38.0 L100 41.4 L107 49.9 L114 48.5 L121 44.6 L128 39.7 L135 41.3 L142 48.5 L149 49.1 L156 46.3 L163 38.7 L170 40.9 L177 47.6 L184 49.2 L191 47.0 L198 40.7 L205 37.5 M-5 58.1 L2 64.3 L9 69.3 L16 67.9 L23 61.4 L30 59.5 L37 67.5 L44 70.3 L51 62.5 L58 57.5 L65 63.9 L72 69.8 L79 67.8 L86 59.9 L93 62.7 L100 68.3 L107 70.3 L114 60.5 L121 59.4 L128 66.8 L135 70.4 L142 66.1 L149 59.0 L156 63.1 L163 71.3 L170 67.1 L177 61.9 L184 60.5 L191 67.5 L198 71.3 L205 62.7 M-5 90.1 L2 88.2 L9 95.5 L16 97.8 L23 97.1 L30 89.2 L37 89.8 L44 96.7 L51 99.5 L58 96.2 L65 89.1 L72 88.2 L79 94.3 L86 98.2 L93 95.6 L100 89.2 L107 90.0 L114 97.3 L121 98.1 L128 94.0 L135 89.6 L142 88.9 L149 95.1 L156 98.7 L163 93.1 L170 88.5 L177 89.8 L184 97.2 L191 99.2 L198 92.9 L205 89.2 M-5 115.4 L2 116.0 L9 115.4 L16 112.8 L23 111.1 L30 111.6 L37 114.6 L44 115.8 L51 116.7 L58 113.2 L65 110.0 L72 111.3 L79 113.7 L86 118.1 L93 117.7 L100 113.7 L107 112.5 L114 109.0 L121 112.6 L128 115.5 L135 116.6 L142 114.4 L149 113.3 L156 108.9 L163 111.5 L170 115.8 L177 116.0 L184 115.8 L191 114.1 L198 110.9 L205 110.9 M-5 142.2 L2 144.5 L9 139.8 L16 137.5 L23 138.7 L30 145.0 L37 143.4 L44 138.0 L51 137.9 L58 141.0 L65 143.4 L72 140.6 L79 136.7 L86 136.3 L93 141.6 L100 144.9 L107 141.4 L114 138.1 L121 139.0 L128 142.2 L135 144.0 L142 139.7 L149 137.7 L156 139.3 L163 142.8 L170 143.8 L177 140.3 L184 136.0 L191 141.3 L198 142.5 L205 141.9 M-5 154.9 L2 155.2 L9 157.4 L16 162.7 L23 167.1 L30 163.4 L37 158.0 L44 154.5 L51 157.2 L58 161.1 L65 166.5 L72 165.4 L79 161.0 L86 154.7 L93 155.0 L100 158.9 L107 163.5 L114 164.9 L121 162.7 L128 155.5 L135 155.2 L142 155.3 L149 160.5 L156 164.5 L163 165.6 L170 158.6 L177 153.5 L184 153.3 L191 158.1 L198 165.1 L205 166.0 M-5 190.1 L2 183.5 L9 185.0 L16 193.3 L23 190.4 L30 184.7 L37 184.2 L44 192.3 L51 191.5 L58 183.9 L65 181.0 L72 188.2 L79 194.3 L86 187.2 L93 182.1 L100 189.1 L107 193.9 L114 187.1 L121 180.5 L128 185.4 L135 194.1 L142 188.4 L149 181.5 L156 184.9 L163 191.4 L170 190.0 L177 182.1 L184 184.5 L191 191.6 L198 191.3 L205 185.1 M-5 206.1 L2 213.0 L9 217.2 L16 211.9 L23 206.3 L30 204.0 L37 208.2 L44 216.4 L51 214.3 L58 210.5 L65 203.1 L72 203.9 L79 211.1 L86 217.2 L93 215.0 L100 205.3 L107 203.6 L114 207.8 L121 215.4 L128 215.2 L135 210.8 L142 204.2 L149 205.6 L156 209.9 L163 217.4 L170 214.0 L177 207.1 L184 204.3 L191 206.6 L198 212.2 L205 216.8" />
+                  <text class="paw-msg" filter="url(#wobble)" text-anchor="middle" font-size="12.5"><tspan x="100" y="122.0">Vet-formulated</tspan><tspan x="100" y="137.0">supplements</tspan><tspan x="100" y="152.0">avoid harmful</tspan><tspan x="100" y="167.0">fillers &amp; unnecessary</tspan><tspan x="100" y="182.0">additives.</tspan></text>
+                  <rect class="paw-veil" width="200" height="220" fill="url(#lens-tex)" />
+                </g>
+              </svg>
+            </button>
+            <button type="button" class="paw" style="--tilt: -5deg">
+              <span class="visually-hidden">Clue 5: A range of supplements lets owners and vets tailor solutions for specific needs.</span>
+              <svg viewBox="0 0 200 220" aria-hidden="true" focusable="false">
+                <g clip-path="url(#paw-clip)">
+                  <rect width="200" height="220" fill="url(#lens-tex)" />
+                  <path class="paw-decoy" d="M-5 9.8 L2 8.9 L9 14.7 L16 19.9 L23 20.7 L30 12.4 L37 10.0 L44 8.8 L51 15.4 L58 19.9 L65 19.8 L72 12.3 L79 8.2 L86 12.4 L93 16.8 L100 20.7 L107 17.6 L114 11.9 L121 9.3 L128 12.9 L135 18.2 L142 20.1 L149 15.2 L156 11.1 L163 9.3 L170 14.5 L177 18.6 L184 20.0 L191 15.7 L198 9.5 L205 8.3 M-5 42.6 L2 48.8 L9 43.9 L16 34.6 L23 36.9 L30 45.4 L37 46.8 L44 39.6 L51 34.2 L58 40.7 L65 47.0 L72 46.2 L79 37.4 L86 35.3 L93 45.9 L100 46.9 L107 41.2 L114 36.7 L121 40.1 L128 47.8 L135 46.2 L142 37.4 L149 36.0 L156 41.4 L163 47.3 L170 43.2 L177 34.5 L184 37.2 L191 46.6 L198 48.2 L205 40.1 M-5 68.6 L2 63.5 L9 65.4 L16 70.3 L23 71.1 L30 65.3 L37 62.4 L44 67.5 L51 72.5 L58 68.2 L65 63.1 L72 66.4 L79 72.6 L86 70.0 L93 63.6 L100 63.5 L107 69.4 L114 71.7 L121 64.0 L128 62.1 L135 68.5 L142 72.6 L149 68.1 L156 61.6 L163 64.9 L170 71.1 L177 70.4 L184 63.4 L191 63.7 L198 70.7 L205 70.6 M-5 97.7 L2 88.1 L9 85.3 L16 88.2 L23 96.9 L30 97.6 L37 89.5 L44 83.9 L51 89.4 L58 96.2 L65 96.9 L72 89.5 L79 85.5 L86 90.2 L93 96.1 L100 96.0 L107 90.9 L114 84.3 L121 89.7 L128 95.7 L135 97.1 L142 88.4 L149 86.6 L156 88.7 L163 94.7 L170 95.6 L177 89.2 L184 83.7 L191 88.9 L198 95.8 L205 96.9 M-5 112.1 L2 109.1 L9 112.5 L16 117.8 L23 113.5 L30 108.3 L37 109.2 L44 116.3 L51 117.3 L58 112.0 L65 108.7 L72 112.7 L79 115.9 L86 116.1 L93 109.2 L100 110.1 L107 115.7 L114 117.6 L121 112.3 L128 108.2 L135 111.8 L142 115.3 L149 116.4 L156 109.8 L163 110.3 L170 113.2 L177 116.5 L184 112.6 L191 108.7 L198 109.9 L205 114.4 M-5 143.0 L2 142.7 L9 138.2 L16 136.3 L23 139.6 L30 145.1 L37 142.3 L44 135.0 L51 137.8 L58 143.2 L65 144.5 L72 138.1 L79 136.7 L86 139.0 L93 141.9 L100 141.0 L107 138.7 L114 136.5 L121 139.9 L128 142.7 L135 139.6 L142 135.2 L149 138.1 L156 142.0 L163 142.4 L170 139.9 L177 136.5 L184 138.2 L191 144.8 L198 142.4 L205 137.7 M-5 156.0 L2 159.6 L9 165.5 L16 170.5 L23 167.6 L30 162.5 L37 157.1 L44 158.2 L51 164.5 L58 168.7 L65 167.9 L72 160.2 L79 156.9 L86 157.7 L93 165.0 L100 169.7 L107 168.2 L114 162.8 L121 155.6 L128 159.6 L135 164.8 L142 169.8 L149 168.7 L156 163.0 L163 156.7 L170 158.2 L177 166.0 L184 168.3 L191 168.7 L198 162.5 L205 155.7 M-5 193.9 L2 191.0 L9 185.7 L16 182.8 L23 180.7 L30 187.5 L37 192.0 L44 191.7 L51 189.1 L58 182.4 L65 181.2 L72 184.8 L79 190.9 L86 191.7 L93 189.9 L100 184.4 L107 181.4 L114 183.8 L121 187.4 L128 193.2 L135 191.3 L142 186.9 L149 181.4 L156 181.6 L163 187.2 L170 191.4 L177 193.4 L184 188.5 L191 183.1 L198 180.5 L205 184.0 M-5 210.4 L2 205.3 L9 211.1 L16 216.5 L23 208.7 L30 204.0 L37 212.7 L44 217.5 L51 211.7 L58 205.8 L65 211.7 L72 217.5 L79 212.5 L86 205.5 L93 210.1 L100 217.2 L107 213.7 L114 204.5 L121 209.1 L128 216.5 L135 214.8 L142 204.6 L149 206.8 L156 214.7 L163 215.7 L170 207.6 L177 207.4 L184 215.0 L191 216.5 L198 207.9 L205 206.4" />
+                  <text class="paw-msg" filter="url(#wobble)" text-anchor="middle" font-size="12.5"><tspan x="100" y="122.0">A range of</tspan><tspan x="100" y="137.0">supplements lets</tspan><tspan x="100" y="152.0">owners and vets</tspan><tspan x="100" y="167.0">tailor solutions</tspan><tspan x="100" y="182.0">for specific needs.</tspan></text>
+                  <rect class="paw-veil" width="200" height="220" fill="url(#lens-tex)" />
+                </g>
+              </svg>
+            </button>
+            <button type="button" class="paw" style="--tilt: 3deg">
+              <span class="visually-hidden">Clue 6: Backed by science with a Quality Seal from NASC.</span>
+              <svg viewBox="0 0 200 220" aria-hidden="true" focusable="false">
+                <g clip-path="url(#paw-clip)">
+                  <rect width="200" height="220" fill="url(#lens-tex)" />
+                  <path class="paw-decoy" d="M-5 19.6 L2 19.5 L9 15.5 L16 10.5 L23 15.3 L30 18.2 L37 18.2 L44 15.6 L51 12.1 L58 15.9 L65 19.2 L72 18.2 L79 14.8 L86 12.2 L93 15.6 L100 20.5 L107 19.8 L114 15.3 L121 10.8 L128 14.3 L135 17.9 L142 19.0 L149 14.5 L156 10.6 L163 14.0 L170 17.2 L177 21.5 L184 15.2 L191 13.3 L198 12.0 L205 16.5 M-5 44.0 L2 48.5 L9 46.6 L16 43.0 L23 40.5 L30 40.5 L37 46.2 L44 48.3 L51 45.5 L58 42.8 L65 39.1 L72 43.5 L79 46.8 L86 46.2 L93 43.7 L100 41.6 L107 40.8 L114 41.3 L121 45.9 L128 48.3 L135 43.7 L142 41.9 L149 40.0 L156 41.7 L163 46.4 L170 47.7 L177 44.0 L184 41.1 L191 39.1 L198 44.4 L205 46.7 M-5 73.5 L2 70.5 L9 63.8 L16 62.6 L23 67.7 L30 71.3 L37 71.0 L44 63.9 L51 63.2 L58 67.3 L65 72.9 L72 71.5 L79 64.7 L86 62.3 L93 66.7 L100 72.2 L107 71.7 L114 63.7 L121 62.4 L128 67.0 L135 73.4 L142 71.8 L149 63.9 L156 60.2 L163 65.5 L170 71.7 L177 71.5 L184 66.0 L191 62.8 L198 64.3 L205 72.7 M-5 98.6 L2 99.2 L9 92.7 L16 87.7 L23 87.4 L30 93.5 L37 99.1 L44 96.4 L51 87.6 L58 87.0 L65 92.6 L72 97.0 L79 98.4 L86 92.3 L93 86.2 L100 87.3 L107 94.4 L114 99.7 L121 96.1 L128 88.1 L135 85.1 L142 92.6 L149 98.8 L156 97.0 L163 91.6 L170 87.4 L177 89.6 L184 95.5 L191 98.9 L198 95.1 L205 87.0 M-5 115.4 L2 113.2 L9 109.7 L16 106.8 L23 108.6 L30 115.2 L37 114.8 L44 111.6 L51 109.4 L58 108.8 L65 109.6 L72 114.6 L79 114.6 L86 112.1 L93 107.1 L100 106.8 L107 112.9 L114 115.9 L121 114.6 L128 111.5 L135 107.4 L142 109.5 L149 112.0 L156 116.4 L163 115.0 L170 111.4 L177 109.3 L184 108.4 L191 111.6 L198 114.3 L205 112.6 M-5 131.3 L2 134.5 L9 137.9 L16 136.5 L23 135.5 L30 131.7 L37 130.9 L44 136.6 L51 137.0 L58 136.8 L65 133.6 L72 132.8 L79 134.1 L86 136.7 L93 137.5 L100 133.7 L107 133.1 L114 133.8 L121 134.8 L128 136.5 L135 135.5 L142 132.3 L149 132.8 L156 135.3 L163 138.3 L170 136.0 L177 135.1 L184 132.2 L191 133.1 L198 137.6 L205 136.5 M-5 156.2 L2 153.5 L9 155.7 L16 159.2 L23 164.2 L30 163.4 L37 158.0 L44 154.1 L51 152.6 L58 157.1 L65 162.3 L72 165.6 L79 160.1 L86 156.6 L93 152.2 L100 154.3 L107 162.6 L114 164.2 L121 164.9 L128 159.3 L135 154.9 L142 152.9 L149 158.7 L156 162.8 L163 166.1 L170 161.7 L177 155.5 L184 153.1 L191 156.0 L198 163.1 L205 165.1 M-5 185.6 L2 189.6 L9 189.0 L16 186.9 L23 182.8 L30 186.6 L37 189.5 L44 187.8 L51 185.2 L58 183.9 L65 187.9 L72 190.3 L79 185.9 L86 184.7 L93 185.0 L100 191.7 L107 187.8 L114 185.8 L121 184.5 L128 187.4 L135 190.5 L142 186.5 L149 182.8 L156 184.6 L163 189.5 L170 191.1 L177 186.7 L184 184.9 L191 186.4 L198 190.0 L205 189.1 M-5 199.8 L2 208.8 L9 211.9 L16 206.9 L23 199.8 L30 203.4 L37 209.7 L44 211.1 L51 205.9 L58 201.9 L65 203.1 L72 211.2 L79 210.1 L86 203.3 L93 201.4 L100 206.4 L107 211.1 L114 208.6 L121 201.4 L128 201.5 L135 207.6 L142 211.7 L149 207.3 L156 201.8 L163 202.9 L170 210.3 L177 212.4 L184 205.4 L191 199.4 L198 204.4 L205 210.6" />
+                  <text class="paw-msg" filter="url(#wobble)" text-anchor="middle" font-size="12.5"><tspan x="100" y="129.5">Backed by</tspan><tspan x="100" y="144.5">science with</tspan><tspan x="100" y="159.5">a Quality Seal</tspan><tspan x="100" y="174.5">from NASC.</tspan></text>
+                  <rect class="paw-veil" width="200" height="220" fill="url(#lens-tex)" />
+                </g>
+              </svg>
+            </button>
+              <div class="lens-card" aria-hidden="true">
+                <div class="lens-window"></div>
+                <div class="lens-frame"><span class="lens-label">The big reveal</span></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- HOW IT WORKS -->
+          <div id="tile-lens-theory" class="b-tile bg-soft-black span-col-2">
+            <h2>Red cancels red</h2>
             <p>
-              The "Go Beyond" wall was a centerpiece of the VMX 2026 experience, pushing the
-              boundaries of traditional booth design.
+              Through a red filter, red and white both read as the same flat red, so the speckle
+              disappears. Cyan reflects almost no red light, so the hidden words go dark and jump
+              out. No screens, no app, no batteries: ink and a lens.
             </p>
           </div>
-          <div id="tile-elanco-wall-img" class="b-tile img-tile span-col-2">
-            <img src="/assets/para/go-beyond-wall.JPEG" alt="Go Beyond Wall" />
-          </div>
-
-          <!-- ROW 2 -->
-          <div id="tile-elanco-beyond-img" class="b-tile img-tile span-col-2">
-            <img src="/assets/para/go-beyond-elanco.JPEG" alt="Go Beyond Elanco" />
-          </div>
-          <div id="tile-elanco-spatial-impact" class="b-tile bg-orange span-col-2">
-            <h2>Spatial Impact</h2>
+          <div id="tile-lens-gpe" class="b-tile bg-white span-col-2">
+            <span class="meta">GPE 2025, Pet Protect New Product Showcase</span>
+            <h2>A true crime mini booth</h2>
             <p>
-              Creating memorable brand moments through large-scale environmental design and
-              interactive touchpoints.
+              Elanco rebranded its line of seven vet-formulated supplements as Pet Protect and
+              launched it in the New Product Showcase, in front of international and domestic
+              buyers. I concepted and designed the whole mini booth in print. Paw prints held the
+              clues, and retailers left with a decoder card and its 2 x 1.5 inch red lens.
             </p>
           </div>
 
-          <!-- ROW 3 -->
+          <!-- THE IDEA, AT VMX -->
+          <div id="tile-lens-video" class="b-tile img-tile span-col-1 span-row-2 lens-video">
+            <video
+              src="/video/elanco/red-lens-reveal-clip.mp4"
+              poster="/video/elanco/red-lens-reveal-poster.jpg"
+              autoplay
+              muted
+              loop
+              playsinline
+              aria-label="Holding The big reveal card over the red Decode for the Details circles on the Go Beyond wall"
+            ></video>
+          </div>
+          <div id="tile-lens-vmx" class="b-tile bg-dark-teal span-col-1 span-row-2">
+            <span class="meta">VMX 2026, Go Beyond wall</span>
+            <h2>Decode for the details</h2>
+            <p>
+              The same reveal moved to the Go Beyond wall. Four red circles held the answers, and
+              The big reveal card sat in a holder beside them, waiting for the next curious hand.
+            </p>
+          </div>
+          <div id="tile-lens-wall-img" class="b-tile img-tile span-col-2 span-row-2">
+            <img
+              src="/assets/para/red-lens-reveal-go-beyond-wall.JPEG"
+              alt="A visitor holds The big reveal card up to the Consumer section of Elanco's Go Beyond with Innovations in Pet Health wall"
+            />
+          </div>
+
+          <!-- MORE ELANCO -->
           <div id="tile-elanco-more-projects" class="b-tile bg-teal span-col-4">
-            <h2>More Elanco Projects</h2>
-            <p style="font-size: 1.5rem; font-weight: 700">
-              This collection showcases the breadth of work dedicated to transforming pharmaceutical
-              data into engaging human experiences.
+            <h2>More for Elanco</h2>
+            <p class="more-links">
+              <a href="/work/parasite-hunter">Parasite Hunter</a>
+              <a href="/work/hotspot">Wall of Flame</a>
+              <a href="/work/decision-tree">Decision Tree</a>
             </p>
           </div>
         </div>
@@ -253,5 +465,6 @@
 
     <div id="footer-trigger"><load src="../src/partials/footer.html" /></div>
     <script type="module" src="../src/js/site-core.js"></script>
+    <script type="module" src="../src/js/red-lens.js"></script>
   </body>
 </html>
