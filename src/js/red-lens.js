@@ -17,7 +17,6 @@ if (stage && card) {
   const place = (x, y, glide) => {
     const r = stage.getBoundingClientRect();
     const w = card.offsetWidth;
-    const h = card.offsetHeight;
     // Centre the red window (top part of the card) on the point.
     const win = card.querySelector('.lens-window');
     const wy = win.offsetTop + win.offsetHeight / 2;
