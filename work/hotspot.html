@@ -73,6 +73,25 @@
           height: 320px;
         }
       }
+      /* Tablet: the photo takes a full row and the four meta tiles sit
+         2x2 under it. Spanning two rows here pushed them into extra
+         auto-generated columns only ~80px wide. */
+      @media (max-width: 1100px) {
+        body #tile-hotspot-intro {
+          grid-row: auto;
+        }
+        body .b-tile.meta-tile {
+          grid-column: span 1;
+        }
+        /* These three carry inline spans of 3 and 5 (desktop's 8 columns),
+           which forced extra columns into the 2-column tablet grid. */
+        #tile-hotspot-award-visual,
+        #tile-hotspot-george-quote,
+        #tile-hotspot-casey-quote {
+          grid-column: span 2 !important;
+          grid-row: auto !important;
+        }
+      }
       /* Phones: the flame sits above the title instead of after the intro,
          in a shorter box (the flame rises from the box's floor, so the old
          320px left an empty gap). Meta tiles hug their text, and the CodePen
