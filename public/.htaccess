@@ -43,6 +43,18 @@ AddType application/manifest+json .webmanifest
   RewriteCond %{HTTP_REFERER} !^$
   RewriteCond %{HTTP_REFERER} !^https?://([a-z0-9-]+\.)?heathernew\.com(/|:|$) [NC]
   RewriteRule \.(gltf|glb|bin|webp)$ - [F,L,NC]
+
+  # Short addresses. Added 2026-12-11. /about serves about.html, so a typed or
+  # shared link without .html works. A trailing slash (/about/) redirects to
+  # /about first, because pages use relative paths that break one folder deep.
+  # Real files and folders (/field-notes/) are never touched.
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^(.+)/$ https://heathernew.com/$1 [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^(.+)$ $1.html [L]
 </IfModule>
 
 # Cache policy. Added 2026-09-24 after repeated "I'm still seeing the old
