@@ -252,6 +252,15 @@
         padding: 0 0 6rem;
       }
 
+      /* Hidden archive days stay hidden, even the failed tiles that set display: flex */
+      .gallery-grid > [hidden] { display: none !important; }
+      .gallery-more {
+        display: block; margin: 1.5rem auto 0; font: inherit; font-weight: 800; font-size: 0.9375rem;
+        letter-spacing: 0.04em; text-transform: uppercase; padding: 0.875rem 2rem;
+        border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer;
+      }
+      .gallery-more:hover { background: #111; color: #fff; }
+      .gallery-more[hidden] { display: none; }
       .gallery-grid {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
@@ -792,12 +801,13 @@
             The Daily Archive
           </h2>
           <p style="font-size: 1.0625rem; max-width: 70ch; opacity: 0.8">
-            Below is the complete, chronological archive of Grace's morning practice. Each tile
+            Below is the complete archive of Grace's morning practice, newest first. Each tile
             represents a single day's generation. Click on any image to open the inspector, read the
             underlying narrative.
           </p>
         </div>
         <div class="gallery-grid" id="gallery-grid"></div>
+        <button type="button" class="gallery-more" id="gallery-more" hidden>Show more days</button>
       </div>
 
       <!-- ROBOT CASE STUDY COMPONENT -->
@@ -1029,7 +1039,28 @@
           (e.date.startsWith('2026-10') ? inktoberIndices : regularIndices).push(i)
         );
 
-        grid.innerHTML = regularIndices.map((i) => tileHTML(entries[i], i)).join('');
+        // The daily archive reads newest first, 48 days at a time, with a Show
+        // more button (the same pattern as the Field Notes index). Inktober above
+        // stays a complete showcase. The lightbox still steps through every day.
+        const PAGE = 48;
+        const newestFirst = [...regularIndices].reverse();
+        grid.innerHTML = newestFirst.map((i) => tileHTML(entries[i], i)).join('');
+        const tiles = [...grid.children];
+        const more = document.getElementById('gallery-more');
+        let shown = PAGE;
+        const renderArchive = () => {
+          tiles.forEach((t, n) => (t.hidden = n >= shown));
+          const left = tiles.length - shown;
+          more.hidden = left <= 0;
+          more.textContent = `Show ${Math.min(PAGE, left)} more days`;
+        };
+        more.addEventListener('click', () => {
+          const first = tiles[shown];
+          shown += PAGE;
+          renderArchive();
+          first?.focus();
+        });
+        renderArchive();
 
         if (inktoberIndices.length) {
           inktoberGrid.innerHTML = inktoberIndices.map((i) => tileHTML(entries[i], i)).join('');
