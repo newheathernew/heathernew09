@@ -29,7 +29,6 @@ const PAGES = [
   '/work/hotspot',
   '/work/parasite-hunter',
   '/work/roller-derby',
-  '/work/subway',
   '/field-notes/',
   '/field-notes/grace-morning-practice',
   '/field-notes/skate-mouse',

@@ -328,6 +328,75 @@
           padding: 2rem;
         }
       }
+
+      /* Field Notes index (2026-12-11): one card per note. Notes with a page link
+         to it; short notes open in place and span the row; CodePens load on open. */
+      .fn-index-section { flex-direction: column; align-items: center; }
+      .fn-index-wrap { width: 100%; max-width: 1400px; }
+      .fn-filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1.25rem; }
+      .fn-filters button {
+        font: inherit; font-weight: 700; font-size: 0.875rem; letter-spacing: 0.04em;
+        text-transform: uppercase; padding: 0.5rem 1rem; border: 1px solid #111;
+        background: #fff; color: #111; cursor: pointer;
+      }
+      .fn-filters button[aria-pressed='true'] { background: #111; color: #fff; }
+      .fn-index {
+        list-style: none; margin: 0; padding: 0 !important;
+        display: grid; grid-template-columns: repeat(4, 1fr);
+        border-top: 1px solid #111; border-left: 1px solid #111;
+      }
+      .fn-card { margin: 0 !important; border-right: 1px solid #111; border-bottom: 1px solid #111; background: #fff; font-size: 1rem; }
+      .fn-card[hidden] { display: none; }
+      .fn-card:has(details[open]) { grid-column: 1 / -1; }
+      .fn-face {
+        display: flex; flex-direction: column; height: 100%; padding: 1rem 1rem 1.25rem;
+        color: inherit; text-decoration: none; cursor: pointer; list-style: none;
+      }
+      .fn-face::-webkit-details-marker { display: none; }
+      .fn-face:hover .fn-card-title, .fn-face:focus-visible .fn-card-title { text-decoration: underline; text-underline-offset: 4px; }
+      .fn-face:focus-visible { outline: 3px solid var(--dark-teal, #146068); outline-offset: -3px; }
+      .fn-thumb { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #eee; margin-bottom: 0.875rem; }
+      .fn-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .fn-thumb-mark {
+        display: flex; align-items: center; justify-content: center; width: 100%; height: 100%;
+        color: #fff; font-size: 4rem; font-weight: 800; letter-spacing: -0.04em;
+      }
+      .fn-thumb-pen { background: #111; color: var(--lime, #b2f81d); font-family: ui-monospace, Menlo, monospace; font-size: 3rem; }
+      .fn-meta { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
+      .fn-type { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #ff7500; }
+      .fn-meta .status-tag { margin: 0; font-size: 0.6875rem; padding: 0.15rem 0.5rem; }
+      .fn-card .fn-card-title { font-size: 1.25rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 0.375rem; text-transform: none; }
+      .fn-teaser { font-size: 0.9375rem; line-height: 1.5; color: #444; }
+      .fn-cta { margin-top: auto; padding-top: 0.875rem; font-weight: 800; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.04em; }
+      details .fn-less, details[open] .fn-more { display: none; }
+      details[open] .fn-less { display: inline; }
+      details[open] > .fn-face { display: grid; grid-template-columns: minmax(180px, 280px) 1fr; grid-template-rows: auto auto auto 1fr; column-gap: 1.5rem; }
+      details[open] > .fn-face .fn-thumb { grid-row: 1 / 5; margin: 0; }
+      .fn-body { padding: 0 1rem 1.5rem; max-width: 70ch; }
+      .fn-body p { font-size: 1rem; line-height: 1.6; margin: 0 0 1rem; }
+      .fn-body h3 { font-size: 1.125rem; font-weight: 800; margin: 1.5rem 0 0.5rem; text-transform: none; }
+      .fn-body > img { width: 100%; max-width: 900px; height: auto; display: block; margin-top: 0.5rem; }
+      .fn-pics { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; max-width: 1100px; }
+      .fn-pics img { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+      .fn-card:has(details[open]) .fn-body { max-width: none; }
+      .fn-card:has(details[open]) .fn-body > p, .fn-card:has(details[open]) .fn-body > h3 { max-width: 70ch; }
+      .fn-stack { list-style: none; padding: 0 !important; display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1rem; }
+      .fn-stack li { margin: 0 !important; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; border: 1px solid #111; padding: 0.2rem 0.5rem; }
+      .fn-pen-frame iframe { width: 100%; height: 480px; border: 1px solid #111; display: block; margin-bottom: 0.75rem; }
+      .fn-connect {
+        display: block; margin-top: 2rem; padding: 2.5rem; background: var(--dark-teal, #146068);
+        color: #fff; text-decoration: none; border: 1px solid #111;
+      }
+      .fn-connect-label { display: block; font-size: 0.875rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--lime, #b2f81d); }
+      .fn-connect-line { display: block; font-size: clamp(1.5rem, 3vw, 2.5rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; margin: 0.5rem 0 1rem; }
+      .fn-connect .arrow-link { color: var(--lime, #b2f81d); }
+      @media (max-width: 1100px) { .fn-index { grid-template-columns: repeat(3, 1fr); } }
+      @media (max-width: 800px) {
+        .fn-index { grid-template-columns: repeat(2, 1fr); }
+        details[open] > .fn-face { display: flex; }
+        details[open] > .fn-face .fn-thumb { margin-bottom: 0.875rem; }
+      }
+      @media (max-width: 520px) { .fn-index { grid-template-columns: 1fr; } }
     </style>
 
     <link rel="canonical" href="https://heathernew.com/field-notes/" />
@@ -378,367 +447,394 @@
         </div>
       </header>
 
-      <div class="portfolio-section">
-        <div class="bauhaus-grid">
-          <!-- Section: Agents -->
-          <div id="fn-agents-header" class="b-tile bg-dark-teal span-col-2">
-            <h2 class="fn-section-label">NEO Ecosystem</h2>
-            <p style="max-width: 60ch; opacity: 0.85; margin-top: 0.75rem">
-              I'm currently building an Ecosystem using Claude Code and Antigravity. I've found a
-              variety of skill files that have helped build this site, and compile ideas rapidly.
-            </p>
+      <div class="portfolio-section fn-index-section">
+        <div class="fn-index-wrap">
+          <div class="fn-filters" role="group" aria-label="Filter Field Notes">
+            <button type="button" aria-pressed="true" data-filter="all">All</button>
+            <button type="button" aria-pressed="false" data-filter="agents">Agents</button>
+            <button type="button" aria-pressed="false" data-filter="hardware">Hardware</button>
+            <button type="button" aria-pressed="false" data-filter="experiments">Experiments</button>
+            <button type="button" aria-pressed="false" data-filter="tools">Tools</button>
           </div>
-
-          <!-- Ecosystem Dashboard -->
-          <div id="fn-ecosystem-photo" class="b-tile img-tile span-col-2">
-            <img
-              src="/assets/ecosystem/neo-ecosystem-dashboard.png"
-              alt="NEO Ecosystem dashboard at ai.heather.codes showing agent avatars"
-            />
-          </div>
-
-          <!-- Trudy -->
-          <div id="fn-trudy" class="b-tile bg-white span-col-2">
-            <h3 class="fn-item-title">Trudy, household orchestrator</h3>
-            <p>
-              The hub. Trudy runs the household AI system, routing tasks, sending morning
-              broadcasts, and keeping everything talking to everything else via iMessage.
-            </p>
-            <div class="status-tag status-live" style="margin-top: 1.5rem">Live</div>
-          </div>
-
-          <!-- Trudy Photo -->
-          <div id="fn-trudy-photo" class="b-tile img-tile span-col-2">
-            <img
-              src="/assets/ecosystem/trudy-log.png"
-              alt="Trudy log showing agent routing, Paula, Radia, Billie, Trudy"
-            />
-          </div>
-
-          <!-- Radia -->
-          <div id="fn-radia" class="b-tile bg-teal span-col-2">
-            <h3 class="fn-item-title">Radia, web agent</h3>
-            <p>
-              Handles web builds across heathernew.com and inspectorjo.com. Knows the codebase,
-              enforces the deploy workflow, keeps Figma and code in sync.
-            </p>
-            <div class="status-tag status-live" style="margin-top: 1.5rem">Live</div>
-          </div>
-
-          <!-- Paula -->
-          <div id="fn-paula" class="b-tile bg-dark-teal span-col-2">
-            <h3 class="fn-item-title">Paula, creative director and brand mentor</h3>
-            <p>
-              Modeled after Paula Scher. Invoke for brainstorming, creative direction, portfolio
-              decisions, and career positioning. She's a truth-teller, blunt without being cruel,
-              and genuinely excited when something has the possibility of being terrific.
-            </p>
-            <div class="status-tag status-live" style="margin-top: 1.5rem">Live</div>
-          </div>
-
-          <!-- Grace -->
-          <a
-            href="/field-notes/grace-morning-practice"
-            class="b-tile bg-lime span-col-2"
-            id="fn-grace"
-            style="text-decoration: none"
-          >
-            <h3 class="fn-item-title">Grace, daily creative</h3>
-            <p>
-              Every morning Grace draws something, solves something, tells a story, generated
-              through ComfyUI + Ollama. Delivered at 6:45am via Telegram.
-              <span id="fn-grace-count">Loading day count…</span>, unedited.
-            </p>
-            <span class="arrow-link" style="margin-top: 1.5rem">See every day <span>→</span></span>
-          </a>
-
-          <!-- Grace Photo -->
-          <div id="fn-grace-photo" class="b-tile img-tile span-col-2">
-            <img
-              src="/assets/ecosystem/grace-log.png"
-              alt="Grace daily log showing drawing challenge, Paula feedback, and tomorrow's prompt"
-            />
-          </div>
-
-          <!-- ComfyUI Visualizer -->
-          <a
-            href="/field-notes/comfyui-sd"
-            class="b-tile bg-dark-teal span-col-4"
-            id="fn-comfyui"
-            style="text-decoration: none"
-          >
-            <h3 class="fn-item-title">Deconstructing Diffusion</h3>
-            <p>
-              I spent some time looking under the hood of ComfyUI and Stable Diffusion to understand
-              exactly how AI draws. I ran local experiments to capture the math in action, from pure
-              noise, through the latent space, to the final VAE-decoded image. Here is a visual
-              breakdown of what I learned.
-            </p>
-            <span class="arrow-link" style="color: var(--lime); margin-top: 1.5rem"
-              >Read the Case Study <span>→</span></span
-            >
-          </a>
-
-          <!-- Mel -->
-          <div id="fn-mel" class="b-tile bg-yellow span-col-4">
-            <h3 class="fn-item-title">Mel, meal planning</h3>
-            <p>
-              111 recipes deep and growing. Mel runs the household meal-plan session, pulling from a
-              curated recipe library and building weekly plans on demand. What's really cool is that
-              Mel pushes the grocery list directly to a shared reminder list between my wife and I.
-              If an ingredient is already in our pantry, it doesn't get added. Repeat ingredients
-              across multiple recipes get combined automatically, no duplicates, no guesswork at the
-              store.<br /><br />I keep learning more about what this can do. I hope to add some
-              automation and potentially delivery integration. It may also become a locally hosted
-              touchscreen in the kitchen so I can pull up the recipe digitally, right now we keep
-              paper copies in alphabetical order that we pull when it's time to cook. So far it's
-              been a wonderful tool, helping us save money while enjoying meals we actually love.
-            </p>
-            <div class="status-tag status-live" style="margin-top: 1.5rem">Live</div>
-          </div>
-
-          <!-- Mel Dashboard -->
-          <div id="fn-mel-photo" class="b-tile img-tile span-col-4">
-            <img
-              src="/assets/mel/mel-dashboard.png"
-              alt="Mel meal planning dashboard showing weekly plan, recipe library, and grocery list"
-            />
-          </div>
-
-          <!-- Mercury -->
-          <div id="fn-mercury" class="b-tile bg-light-gray span-col-2">
-            <h3 class="fn-item-title">Mercury, digital scout</h3>
-            <p>
-              Runs reconnaissance missions between 3-4am while the household sleeps. Scans for
-              infrastructure improvements, maker-space innovations, and creative signal. Reports
-              findings to Trudy before the morning briefing, never speaks directly to anyone else.
-            </p>
-            <div class="status-tag status-live" style="margin-top: 1.5rem">Live</div>
-          </div>
-
-          <!-- Mercury Photo -->
-          <div id="fn-mercury-photo" class="b-tile img-tile span-col-2">
-            <img
-              src="/assets/ecosystem/mercury-log.png"
-              alt="Mercury log showing scouting status and hardware build findings"
-            />
-          </div>
-
-          <!-- Section: Hardware -->
-          <div
-            id="fn-hardware-header"
-            class="b-tile bg-teal span-col-4"
-            style="min-height: 120px; justify-content: center"
-          >
-          </div>
-
-          <!-- Inspector Jo Thermal -->
-          <div id="fn-thermal" class="b-tile bg-light-gray span-col-4">
-            <h3 class="fn-item-title">Thermal Timelapse (Pi 5 + PureThermal)</h3>
-            <p>
-              Overnight heat-loss timelapse for roof inspections. Pi 5 paired with a PureThermal
-              Mini Pro and Pi Cam 3. Hardware mostly in hand, software in progress.
-            </p>
-            <div class="status-tag status-progress" style="margin-top: 1.5rem">In Progress</div>
-          </div>
-
-          <!-- Thermal Photo -->
-          <div id="fn-thermal-photo" class="b-tile img-tile span-col-2">
-            <img
-              src="/assets/thermal/therma-lego-front.jpg"
-              alt="Pi 5 with thermal camera module in LEGO prototype housing"
-            />
-          </div>
-
-          <!-- Thermal Software Photo -->
-          <div id="fn-thermal-photo-b" class="b-tile img-tile span-col-2" style="background: #000">
-            <img
-              src="/assets/thermal/thermal-software.png"
-              alt="Inspector Jo thermal recording software, visible and thermal camera feeds side by side with session data"
-              style="object-fit: contain"
-            />
-          </div>
-
-          <!-- NuTone: forced to new row -->
-          <div
-            id="fn-nutone-main"
-            class="b-tile bg-orange span-col-2"
-            style="grid-column: 1 / span 2"
-          >
-            <h3 class="fn-item-title">NuTone touchscreen kiosk</h3>
-            <p>
-              A custom touchscreen music kiosk for the home, built around Plex, local music, and the
-              Billie agent. Every feature is now programmed. What's left is physical: model the
-              case, print it, install it.
-            </p>
-            <div class="status-tag status-progress" style="margin-top: 1.5rem">In Progress</div>
-          </div>
-
-          <!-- NuTone: Photo A -->
-          <div id="fn-nutone-photo-a" class="b-tile img-tile span-col-2">
-            <img
-              src="/assets/nutone/nutone-original.jpg"
-              alt="Inside a vintage NuTone intercom unit"
-            />
-          </div>
-
-          <!-- NuTone: Origin -->
-          <div id="fn-nutone-origin" class="b-tile bg-white span-col-2">
-            <h3 class="fn-item-title">How It Started</h3>
-            <p>
-              The NuTone name comes from the vintage intercom brand, the kind of whole-home audio
-              system that was built into houses in the 60s and 70s. The idea: bring that concept
-              back, but with modern hardware and a touchscreen interface built from scratch. No
-              subscription. No cloud dependency. Just music, on demand, in the room you're in.
-            </p>
-          </div>
-
-          <!-- NuTone: Photo B -->
-          <div id="fn-nutone-photo" class="b-tile img-tile span-col-2">
-            <img
-              src="/assets/nutone/nutone-pi-testing.jpg"
-              alt="NuTone Pi build with touchscreen UI running"
-            />
-          </div>
-
-          <!-- NuTone: Tech Stack -->
-          <div id="fn-nutone-stack" class="b-tile bg-mid-gray span-col-2" style="color: #fff">
-            <h3 class="fn-item-title">The Build</h3>
-            <p style="margin-bottom: 1rem">
-              Raspberry Pi running a custom touchscreen interface. Plex Media Server handles the
-              local library. The Billie agent connects the dots, taking requests, queuing tracks,
-              managing playback across rooms.
-            </p>
-            <ul
-              style="
-                list-style: none;
-                font-size: 0.875rem;
-                font-weight: 700;
-                line-height: 2;
-                text-transform: uppercase;
-                letter-spacing: 0.05em;
-              "
-            >
-              <li>Raspberry Pi</li>
-              <li>Plex Media Server</li>
-              <li>Billie Agent</li>
-              <li>Custom Touchscreen UI</li>
-              <li>Local Music Library</li>
-            </ul>
-          </div>
-
-          <!-- NuTone: Next Steps -->
-          <div id="fn-nutone-next" class="b-tile bg-teal span-col-2">
-            <h3 class="fn-item-title">Case → Print → Install</h3>
-            <p style="opacity: 0.85">
-              All the desired features are programmed and working. The remaining work is entirely
-              physical: design a custom enclosure in CAD, model it, 3D print it on the Bambu, and do
-              the final wall installation. The software is done, now it needs a body. Take a look at
-              the concept of what the final install might look like. →
-            </p>
-            <div
-              class="status-tag status-progress"
-              style="margin-top: 1.5rem; background: var(--yellow)"
-            >
-              Next: 3D Print
-            </div>
-          </div>
-
-          <!-- NuTone: Photo C -->
-          <div id="fn-nutone-photo-b" class="b-tile img-tile span-col-2">
-            <img
-              src="/assets/nutone/nutone-cardboard.jpg"
-              alt="NuTone cardboard prototype mounted above original NuTone intercom on wall"
-            />
-          </div>
-
-          <!-- NuTone: Photo C -->
-          <div id="fn-nutone-photo-c" class="b-tile img-tile span-col-2">
-            <img
-              src="/assets/nutone/nutone-concept.jpg"
-              alt="NuTone concept render, touchscreen in original enclosure on wall"
-            />
-          </div>
-
-          <!-- Section: Robots -->
-          <div
-            id="fn-robots-header"
-            class="b-tile bg-orange span-col-4"
-            style="min-height: 120px; justify-content: center"
-          >
-            <h2 class="fn-section-label">Robots</h2>
-          </div>
-
-          <!-- Mochan 1 -->
-          <div id="fn-mochan" class="b-tile bg-white span-col-2">
-            <h3 class="fn-item-title">Mochan, a microchip robot</h3>
-            <p>
-              I'd been looking at different robots to build using microchips for a while. I fell in
-              love with this little guy, the maker is an artist. It's hugely impressive. It's also
-              hugely difficult.
-            </p>
-            <p style="margin-top: 1rem">
-              I learned a lot in the first build, burned my fingers a lot, upgraded my soldering
-              iron, and I'm currently modifying this build to be wheel-less and respond to touch.
-              <a
-                href="https://www.youtube.com/watch?v=3hjvpyjxPsk"
-                target="_blank"
-                rel="noopener"
-                style="color: inherit; text-decoration: underline; text-underline-offset: 3px"
-                >Watch the original →</a
-              >
-            </p>
-            <div class="status-tag status-progress" style="margin-top: 1.5rem">In Progress</div>
-          </div>
-
-          <!-- Mochan 1 Photo -->
-          <div id="fn-mochan-photo" class="b-tile img-tile span-col-2">
-            <img
-              src="/assets/mochan/mochan-v1.png"
-              alt="Mochan robot held in hand, OLED eyes glowing blue, exposed wiring and motors visible"
-            />
-          </div>
-
-          <!-- Mochan 2 -->
-          <div id="fn-mochan-2" class="b-tile bg-light-gray span-col-2">
-            <h3 class="fn-item-title">Mochan 2</h3>
-            <p>
-              Giving the robot with wheels another go. I've also tested and found I can add a
-              collision sensor, which will prevent it from falling off my desk. It's a little
-              smarter than the original design, since I have to rebuild anyway.
-            </p>
-            <div class="status-tag status-progress" style="margin-top: 1.5rem">In Progress</div>
-          </div>
-
-          <!-- Mochan 2 Photo -->
-          <div id="fn-mochan-photo-2" class="b-tile img-tile span-col-2">
-            <img
-              src="/assets/mochan/mochan-build.png"
-              alt="Hands assembling Mochan robot, soldering iron, solder, and components on workbench"
-            />
-          </div>
-
-          <!-- Connect -->
-          <a
-            href="/contact"
-            class="b-tile bg-dark-teal span-col-4"
-            id="fn-connect"
-            style="text-decoration: none"
-          >
-            <h2 class="fn-section-label">Want to nerd out?</h2>
-            <h2
-              style="
-                font-size: clamp(1.8rem, 3vw, 2.8rem);
-                letter-spacing: -1px;
-                margin-top: 0.5rem;
-                text-transform: none;
-              "
-            >
-              These are my side experiments, they satisfy that curious itch.
-            </h2>
-            <span class="arrow-link" style="color: var(--lime); margin-top: 1.5rem"
-              >Get in touch <span>→</span></span
-            >
+          <ul class="fn-index">
+            <li class="fn-card " data-type="agents">
+              <details>
+                <summary class="fn-face">
+                <span class="fn-thumb"><img src="/assets/ecosystem/neo-ecosystem-dashboard.png" alt="NEO Ecosystem dashboard showing agent avatars" /></span>
+                <span class="fn-meta"><span class="fn-type">Agents</span></span>
+                <h2 class="fn-card-title">NEO Ecosystem</h2>
+                <span class="fn-teaser">The system behind the agents below.</span>
+                <span class="fn-cta" aria-hidden="true"><span class="fn-more">More</span><span class="fn-less">Less</span></span>
+                </summary>
+                <div class="fn-body">
+                  <p>I'm currently building an Ecosystem using Claude Code and Antigravity. I've found a variety of skill files that have helped build this site, and compile ideas rapidly.</p>
+                  <img src="/assets/ecosystem/neo-ecosystem-dashboard.png" alt="NEO Ecosystem dashboard at ai.heather.codes showing agent avatars" />
+                </div>
+              </details>
+            </li>
+            <li class="fn-card " data-type="agents">
+              <details>
+                <summary class="fn-face">
+                <span class="fn-thumb"><img src="/assets/ecosystem/trudy-log.png" alt="Trudy agent log" /></span>
+                <span class="fn-meta"><span class="fn-type">Agent</span><span class="status-tag status-live">Live</span></span>
+                <h2 class="fn-card-title">Trudy, household orchestrator</h2>
+                <span class="fn-teaser">The hub of the household AI system.</span>
+                <span class="fn-cta" aria-hidden="true"><span class="fn-more">More</span><span class="fn-less">Less</span></span>
+                </summary>
+                <div class="fn-body">
+                  <p>The hub. Trudy runs the household AI system, routing tasks, sending morning broadcasts, and keeping everything talking to everything else via iMessage.</p>
+                  <img src="/assets/ecosystem/trudy-log.png" alt="Trudy log showing agent routing, Paula, Radia, Billie, Trudy" />
+                </div>
+              </details>
+            </li>
+            <li class="fn-card " data-type="agents">
+              <details>
+                <summary class="fn-face">
+                <span class="fn-thumb"><span class="fn-thumb-mark" style="background: var(--teal)" aria-hidden="true">R</span></span>
+                <span class="fn-meta"><span class="fn-type">Agent</span><span class="status-tag status-live">Live</span></span>
+                <h2 class="fn-card-title">Radia, web agent</h2>
+                <span class="fn-teaser">Builds and deploys heathernew.com and inspectorjo.com.</span>
+                <span class="fn-cta" aria-hidden="true"><span class="fn-more">More</span><span class="fn-less">Less</span></span>
+                </summary>
+                <div class="fn-body">
+                  <p>Handles web builds across heathernew.com and inspectorjo.com. Knows the codebase, enforces the deploy workflow, keeps Figma and code in sync.</p>
+                </div>
+              </details>
+            </li>
+            <li class="fn-card " data-type="agents">
+              <details>
+                <summary class="fn-face">
+                <span class="fn-thumb"><span class="fn-thumb-mark" style="background: var(--dark-teal)" aria-hidden="true">P</span></span>
+                <span class="fn-meta"><span class="fn-type">Agent</span><span class="status-tag status-live">Live</span></span>
+                <h2 class="fn-card-title">Paula, creative director and brand mentor</h2>
+                <span class="fn-teaser">A truth-telling creative director on call.</span>
+                <span class="fn-cta" aria-hidden="true"><span class="fn-more">More</span><span class="fn-less">Less</span></span>
+                </summary>
+                <div class="fn-body">
+                  <p>Modeled after Paula Scher. Invoke for brainstorming, creative direction, portfolio decisions, and career positioning. She's a truth-teller, blunt without being cruel, and genuinely excited when something has the possibility of being terrific.</p>
+                </div>
+              </details>
+            </li>
+            <li class="fn-card " data-type="agents">
+              <a class="fn-face" href="/field-notes/grace-morning-practice">
+                <span class="fn-thumb"><img src="/assets/og/grace-morning-practice.jpg" alt="A grid of Grace's morning drawings" /></span>
+                <span class="fn-meta"><span class="fn-type">Agent</span><span class="status-tag status-live">Live</span></span>
+                <h2 class="fn-card-title">Grace, daily creative</h2>
+                <span class="fn-teaser">Draws something every morning. <span id="fn-grace-count">Loading day count…</span>.</span>
+                <span class="fn-cta">See every day <span aria-hidden="true">→</span></span>
+              </a>
+            </li>
+            <li class="fn-card " data-type="agents">
+              <details>
+                <summary class="fn-face">
+                <span class="fn-thumb"><img src="/assets/mel/mel-dashboard.png" alt="Mel meal planning dashboard" /></span>
+                <span class="fn-meta"><span class="fn-type">Agent</span><span class="status-tag status-live">Live</span></span>
+                <h2 class="fn-card-title">Mel, meal planning</h2>
+                <span class="fn-teaser">111 recipes deep, with a self-writing grocery list.</span>
+                <span class="fn-cta" aria-hidden="true"><span class="fn-more">More</span><span class="fn-less">Less</span></span>
+                </summary>
+                <div class="fn-body">
+                  <p>111 recipes deep and growing. Mel runs the household meal-plan session, pulling from a curated recipe library and building weekly plans on demand. What's really cool is that Mel pushes the grocery list directly to a shared reminder list between my wife and I. If an ingredient is already in our pantry, it doesn't get added. Repeat ingredients across multiple recipes get combined automatically, no duplicates, no guesswork at the store.</p>
+                  <p>I keep learning more about what this can do. I hope to add some automation and potentially delivery integration. It may also become a locally hosted touchscreen in the kitchen so I can pull up the recipe digitally, right now we keep paper copies in alphabetical order that we pull when it's time to cook. So far it's been a wonderful tool, helping us save money while enjoying meals we actually love.</p>
+                  <img src="/assets/mel/mel-dashboard.png" alt="Mel meal planning dashboard showing weekly plan, recipe library, and grocery list" />
+                </div>
+              </details>
+            </li>
+            <li class="fn-card " data-type="agents">
+              <details>
+                <summary class="fn-face">
+                <span class="fn-thumb"><img src="/assets/ecosystem/mercury-log.png" alt="Mercury scouting log" /></span>
+                <span class="fn-meta"><span class="fn-type">Agent</span><span class="status-tag status-live">Live</span></span>
+                <h2 class="fn-card-title">Mercury, digital scout</h2>
+                <span class="fn-teaser">Scouts the web at 3am, reports to Trudy.</span>
+                <span class="fn-cta" aria-hidden="true"><span class="fn-more">More</span><span class="fn-less">Less</span></span>
+                </summary>
+                <div class="fn-body">
+                  <p>Runs reconnaissance missions between 3-4am while the household sleeps. Scans for infrastructure improvements, maker-space innovations, and creative signal. Reports findings to Trudy before the morning briefing, never speaks directly to anyone else.</p>
+                  <img src="/assets/ecosystem/mercury-log.png" alt="Mercury log showing scouting status and hardware build findings" />
+                </div>
+              </details>
+            </li>
+            <li class="fn-card " data-type="hardware">
+              <a class="fn-face" href="/field-notes/skate-mouse">
+                <span class="fn-thumb"><img src="/assets/ictrg/rollermouse.jpg" alt="A Magic Mouse fitted with tiny quad skate wheels" /></span>
+                <span class="fn-meta"><span class="fn-type">Hardware</span></span>
+                <h2 class="fn-card-title">Magic Mouse Quad Skate</h2>
+                <span class="fn-teaser">An Apple Magic Mouse turned into a working mini quad skate.</span>
+                <span class="fn-cta">Read the case study <span aria-hidden="true">→</span></span>
+              </a>
+            </li>
+            <li class="fn-card " data-type="hardware">
+              <details>
+                <summary class="fn-face">
+                <span class="fn-thumb"><img src="/assets/thermal/therma-lego-front.jpg" alt="Pi 5 thermal camera in a LEGO housing" /></span>
+                <span class="fn-meta"><span class="fn-type">Hardware</span><span class="status-tag status-progress">In Progress</span></span>
+                <h2 class="fn-card-title">Thermal Timelapse</h2>
+                <span class="fn-teaser">Overnight heat-loss timelapse for roof inspections.</span>
+                <span class="fn-cta" aria-hidden="true"><span class="fn-more">More</span><span class="fn-less">Less</span></span>
+                </summary>
+                <div class="fn-body">
+                  <p>Overnight heat-loss timelapse for roof inspections. Pi 5 paired with a PureThermal Mini Pro and Pi Cam 3. Hardware mostly in hand, software in progress.</p>
+                  <div class="fn-pics">
+                    <img src="/assets/thermal/therma-lego-front.jpg" alt="Pi 5 with thermal camera module in LEGO prototype housing" />
+                    <img src="/assets/thermal/thermal-software.png" alt="Inspector Jo thermal recording software, visible and thermal camera feeds side by side with session data" />
+                  </div>
+                </div>
+              </details>
+            </li>
+            <li class="fn-card " data-type="hardware">
+              <details>
+                <summary class="fn-face">
+                <span class="fn-thumb"><img src="/assets/nutone/nutone-pi-testing.jpg" alt="NuTone Pi build with touchscreen running" /></span>
+                <span class="fn-meta"><span class="fn-type">Hardware</span><span class="status-tag status-progress">In Progress</span></span>
+                <h2 class="fn-card-title">NuTone touchscreen kiosk</h2>
+                <span class="fn-teaser">A vintage home intercom, rebuilt as a touchscreen music kiosk.</span>
+                <span class="fn-cta" aria-hidden="true"><span class="fn-more">More</span><span class="fn-less">Less</span></span>
+                </summary>
+                <div class="fn-body">
+                  <p>A custom touchscreen music kiosk for the home, built around Plex, local music, and the Billie agent. Every feature is now programmed. What's left is physical: model the case, print it, install it.</p>
+                  <h3>How it started</h3>
+                  <p>The NuTone name comes from the vintage intercom brand, the kind of whole-home audio system that was built into houses in the 60s and 70s. The idea: bring that concept back, but with modern hardware and a touchscreen interface built from scratch. No subscription. No cloud dependency. Just music, on demand, in the room you're in.</p>
+                  <h3>The build</h3>
+                  <p>Raspberry Pi running a custom touchscreen interface. Plex Media Server handles the local library. The Billie agent connects the dots, taking requests, queuing tracks, managing playback across rooms.</p>
+                  <ul class="fn-stack"><li>Raspberry Pi</li><li>Plex Media Server</li><li>Billie Agent</li><li>Custom Touchscreen UI</li><li>Local Music Library</li></ul>
+                  <h3>Case, print, install</h3>
+                  <p>All the desired features are programmed and working. The remaining work is entirely physical: design a custom enclosure in CAD, model it, 3D print it on the Bambu, and do the final wall installation. The software is done, now it needs a body.</p>
+                  <div class="fn-pics">
+                    <img src="/assets/nutone/nutone-original.jpg" alt="Inside a vintage NuTone intercom unit" />
+                    <img src="/assets/nutone/nutone-pi-testing.jpg" alt="NuTone Pi build with touchscreen UI running" />
+                    <img src="/assets/nutone/nutone-cardboard.jpg" alt="NuTone cardboard prototype mounted above original NuTone intercom on wall" />
+                    <img src="/assets/nutone/nutone-concept.jpg" alt="NuTone concept render, touchscreen in original enclosure on wall" />
+                  </div>
+                </div>
+              </details>
+            </li>
+            <li class="fn-card " data-type="hardware">
+              <details>
+                <summary class="fn-face">
+                <span class="fn-thumb"><img src="/assets/mochan/mochan-v1.png" alt="Mochan robot with glowing OLED eyes" /></span>
+                <span class="fn-meta"><span class="fn-type">Robot</span><span class="status-tag status-progress">In Progress</span></span>
+                <h2 class="fn-card-title">Mochan, a microchip robot</h2>
+                <span class="fn-teaser">A tiny robot by an artist maker. Hugely difficult.</span>
+                <span class="fn-cta" aria-hidden="true"><span class="fn-more">More</span><span class="fn-less">Less</span></span>
+                </summary>
+                <div class="fn-body">
+                  <p>I'd been looking at different robots to build using microchips for a while. I fell in love with this little guy, the maker is an artist. It's hugely impressive. It's also hugely difficult.</p>
+                  <p>I learned a lot in the first build, burned my fingers a lot, upgraded my soldering iron, and I'm currently modifying this build to be wheel-less and respond to touch. <a href="https://www.youtube.com/watch?v=3hjvpyjxPsk" target="_blank" rel="noopener">Watch the original →</a></p>
+                  <img src="/assets/mochan/mochan-v1.png" alt="Mochan robot held in hand, OLED eyes glowing blue, exposed wiring and motors visible" />
+                </div>
+              </details>
+            </li>
+            <li class="fn-card " data-type="hardware">
+              <details>
+                <summary class="fn-face">
+                <span class="fn-thumb"><img src="/assets/mochan/mochan-build.png" alt="Hands assembling the Mochan robot" /></span>
+                <span class="fn-meta"><span class="fn-type">Robot</span><span class="status-tag status-progress">In Progress</span></span>
+                <h2 class="fn-card-title">Mochan 2</h2>
+                <span class="fn-teaser">Wheels again, plus a sensor so it stays on the desk.</span>
+                <span class="fn-cta" aria-hidden="true"><span class="fn-more">More</span><span class="fn-less">Less</span></span>
+                </summary>
+                <div class="fn-body">
+                  <p>Giving the robot with wheels another go. I've also tested and found I can add a collision sensor, which will prevent it from falling off my desk. It's a little smarter than the original design, since I have to rebuild anyway.</p>
+                  <img src="/assets/mochan/mochan-build.png" alt="Hands assembling Mochan robot, soldering iron, solder, and components on workbench" />
+                </div>
+              </details>
+            </li>
+            <li class="fn-card " data-type="experiments">
+              <a class="fn-face" href="/field-notes/comfyui-sd">
+                <span class="fn-thumb"><img src="/assets/comfyui/final.png" alt="A ComfyUI render of a glowing orange keyboard" /></span>
+                <span class="fn-meta"><span class="fn-type">Experiment</span></span>
+                <h2 class="fn-card-title">Deconstructing Diffusion</h2>
+                <span class="fn-teaser">How ComfyUI and Stable Diffusion draw, step by step.</span>
+                <span class="fn-cta">Read the case study <span aria-hidden="true">→</span></span>
+              </a>
+            </li>
+            <li class="fn-card " data-type="experiments">
+              <a class="fn-face" href="/field-notes/card-cascade">
+                <span class="fn-thumb"><img src="/assets/og/card-cascade.jpg" alt="Menu cards cascading in solitaire-style stacks" /></span>
+                <span class="fn-meta"><span class="fn-type">Experiment</span></span>
+                <h2 class="fn-card-title">Card Cascade</h2>
+                <span class="fn-teaser">The solitaire win waterfall, for a menu board.</span>
+                <span class="fn-cta">Watch it run <span aria-hidden="true">→</span></span>
+              </a>
+            </li>
+            <li class="fn-card " data-type="experiments">
+              <a class="fn-face" href="/work/elanco">
+                <span class="fn-thumb"><img src="/assets/og/elanco.jpg" alt="Red paw prints with a red lens revealing a message" /></span>
+                <span class="fn-meta"><span class="fn-type">Experiment</span></span>
+                <h2 class="fn-card-title">Red Lens Reveal</h2>
+                <span class="fn-teaser">Hidden messages you decode with a red lens.</span>
+                <span class="fn-cta">Try the lens <span aria-hidden="true">→</span></span>
+              </a>
+            </li>
+            <li class="fn-card" data-type="tools">
+              <a class="fn-face" href="/tools/screen-reader-demo">
+                <span class="fn-thumb"><span class="fn-thumb-mark" style="background: var(--teal)" aria-hidden="true">((·))</span></span>
+                <span class="fn-meta"><span class="fn-type">Tool</span></span>
+                <h2 class="fn-card-title">Screen Reader Simulator</h2>
+                <span class="fn-teaser">Built on the Web Speech API, to show teams how their pages actually sound.</span>
+                <span class="fn-cta">Try it <span aria-hidden="true">→</span></span>
+              </a>
+            </li>
+            <li class="fn-card" data-type="experiments">
+              <details class="fn-pen" data-pen-embed="https://codepen.io/ladywebhawk/embed/019d8d08-28e3-79a0-8b28-d6282fba2bd6?default-tab=result" data-pen-title="Paddle Poll teaser">
+                <summary class="fn-face">
+                <span class="fn-thumb"><img src="/assets/field-notes/pens/paddle-poll.jpg" alt="Screenshot of the Paddle Poll teaser: a presenter screen with a QR code beside a phone that says You're in" /></span>
+                <span class="fn-meta"><span class="fn-type">CodePen</span><span class="status-tag status-progress">Coming 2027</span></span>
+                <h2 class="fn-card-title">Paddle Poll, a teaser</h2>
+                <span class="fn-teaser">Live audience polls: the presenter's screen and an attendee's phone, side by side.</span>
+                <span class="fn-cta" aria-hidden="true"><span class="fn-more">Play</span><span class="fn-less">Close</span></span>
+                </summary>
+                <div class="fn-body">
+                  <h3>Part 1: join the session</h3>
+                  <div class="fn-pen-frame" data-src="https://codepen.io/ladywebhawk/embed/019d8d08-28e3-79a0-8b28-d6282fba2bd6?default-tab=result" data-title="Paddle Poll teaser, part 1"></div>
+                  <p><a href="https://codepen.io/editor/ladywebhawk/pen/019d8d08-28e3-79a0-8b28-d6282fba2bd6" target="_blank" rel="noopener">Open part 1 on CodePen →</a></p>
+                  <h3>Part 2</h3>
+                  <div class="fn-pen-frame" data-src="https://codepen.io/ladywebhawk/embed/019d8d2c-77ad-7cae-a4bd-b728498d63c9?default-tab=result" data-title="Paddle Poll teaser, part 2"></div>
+                  <p><a href="https://codepen.io/editor/ladywebhawk/pen/019d8d2c-77ad-7cae-a4bd-b728498d63c9" target="_blank" rel="noopener">Open part 2 on CodePen →</a></p>
+                </div>
+              </details>
+            </li>
+            <li class="fn-card" data-type="experiments">
+              <details class="fn-pen" data-pen-embed="https://codepen.io/ladywebhawk/embed/01a2675f-27c8-7274-8a2e-80c017c4f6ed?default-tab=result" data-pen-title="Gemini Chat Thinking Animation Mock">
+                <summary class="fn-face">
+                <span class="fn-thumb"><img src="/assets/field-notes/pens/gemini-thinking.jpg" alt="Screenshot of the Gemini Chat Thinking Animation Mock pen" /></span>
+                <span class="fn-meta"><span class="fn-type">CodePen</span></span>
+                <h2 class="fn-card-title">Gemini Chat Thinking Animation Mock</h2>
+                <span class="fn-teaser">A mock of the thinking animation in a chat.</span>
+                <span class="fn-cta" aria-hidden="true"><span class="fn-more">Play</span><span class="fn-less">Close</span></span>
+                </summary>
+                <div class="fn-body">
+                  <div class="fn-pen-frame"></div>
+                  <p><a href="https://codepen.io/editor/ladywebhawk/pen/01a2675f-27c8-7274-8a2e-80c017c4f6ed" target="_blank" rel="noopener">Open on CodePen →</a></p>
+                </div>
+              </details>
+            </li>
+            <li class="fn-card" data-type="experiments">
+              <details class="fn-pen" data-pen-embed="https://codepen.io/ladywebhawk/embed/019ff791-c2a3-7943-9407-1ded2f435290?default-tab=result" data-pen-title="A Creative Tech Mind Map">
+                <summary class="fn-face">
+                <span class="fn-thumb"><img src="/assets/field-notes/pens/creative-tech-mind-map.jpg" alt="Screenshot of the A Creative Tech Mind Map pen" /></span>
+                <span class="fn-meta"><span class="fn-type">CodePen</span></span>
+                <h2 class="fn-card-title">A Creative Tech Mind Map</h2>
+                <span class="fn-teaser">Blair Neal&#x27;s map of creative technology, built as live, interactive HTML.</span>
+                <span class="fn-cta" aria-hidden="true"><span class="fn-more">Play</span><span class="fn-less">Close</span></span>
+                </summary>
+                <div class="fn-body">
+                  <div class="fn-pen-frame"></div>
+                  <p><a href="https://codepen.io/editor/ladywebhawk/pen/019ff791-c2a3-7943-9407-1ded2f435290" target="_blank" rel="noopener">Open on CodePen →</a></p>
+                </div>
+              </details>
+            </li>
+            <li class="fn-card" data-type="experiments">
+              <details class="fn-pen" data-pen-embed="https://codepen.io/ladywebhawk/embed/019d9df2-cb84-73b4-b90a-7d564cc87aed?default-tab=result" data-pen-title="Color Theory">
+                <summary class="fn-face">
+                <span class="fn-thumb"><img src="/assets/field-notes/pens/color-theory.jpg" alt="Screenshot of the Color Theory pen" /></span>
+                <span class="fn-meta"><span class="fn-type">CodePen</span></span>
+                <h2 class="fn-card-title">Color Theory</h2>
+                <span class="fn-teaser">Colored lenses that mix where they overlap.</span>
+                <span class="fn-cta" aria-hidden="true"><span class="fn-more">Play</span><span class="fn-less">Close</span></span>
+                </summary>
+                <div class="fn-body">
+                  <div class="fn-pen-frame"></div>
+                  <p><a href="https://codepen.io/editor/ladywebhawk/pen/019d9df2-cb84-73b4-b90a-7d564cc87aed" target="_blank" rel="noopener">Open on CodePen →</a></p>
+                </div>
+              </details>
+            </li>
+            <li class="fn-card" data-type="experiments">
+              <details class="fn-pen" data-pen-embed="https://codepen.io/ladywebhawk/embed/019dade8-a1bf-7a01-8983-213f118b9d1c?default-tab=result" data-pen-title="Color Grid">
+                <summary class="fn-face">
+                <span class="fn-thumb"><img src="/assets/field-notes/pens/color-grid.jpg" alt="Screenshot of the Color Grid pen" /></span>
+                <span class="fn-meta"><span class="fn-type">CodePen</span></span>
+                <h2 class="fn-card-title">Color Grid</h2>
+                <span class="fn-teaser">Pairs of overlapping circles, mixing color.</span>
+                <span class="fn-cta" aria-hidden="true"><span class="fn-more">Play</span><span class="fn-less">Close</span></span>
+                </summary>
+                <div class="fn-body">
+                  <div class="fn-pen-frame"></div>
+                  <p><a href="https://codepen.io/editor/ladywebhawk/pen/019dade8-a1bf-7a01-8983-213f118b9d1c" target="_blank" rel="noopener">Open on CodePen →</a></p>
+                </div>
+              </details>
+            </li>
+            <li class="fn-card" data-type="experiments">
+              <details class="fn-pen" data-pen-embed="https://codepen.io/ladywebhawk/embed/019d9de8-6173-7a1c-b6c7-7528f2109db2?default-tab=result" data-pen-title="Circle Explorations">
+                <summary class="fn-face">
+                <span class="fn-thumb"><img src="/assets/field-notes/pens/circle-explorations.jpg" alt="Screenshot of the Circle Explorations pen" /></span>
+                <span class="fn-meta"><span class="fn-type">CodePen</span></span>
+                <h2 class="fn-card-title">Circle Explorations</h2>
+                <span class="fn-teaser">A field of circles. Click them.</span>
+                <span class="fn-cta" aria-hidden="true"><span class="fn-more">Play</span><span class="fn-less">Close</span></span>
+                </summary>
+                <div class="fn-body">
+                  <div class="fn-pen-frame"></div>
+                  <p><a href="https://codepen.io/editor/ladywebhawk/pen/019d9de8-6173-7a1c-b6c7-7528f2109db2" target="_blank" rel="noopener">Open on CodePen →</a></p>
+                </div>
+              </details>
+            </li>
+            <li class="fn-card" data-type="experiments">
+              <details class="fn-pen" data-pen-embed="https://codepen.io/ladywebhawk/embed/019d9dd5-2d1e-766c-9014-bb5768cf648c?default-tab=result" data-pen-title="Lines and Colors">
+                <summary class="fn-face">
+                <span class="fn-thumb"><span class="fn-thumb-mark fn-thumb-pen" aria-hidden="true">&lt;/&gt;</span></span>
+                <span class="fn-meta"><span class="fn-type">CodePen</span></span>
+                <h2 class="fn-card-title">Lines and Colors</h2>
+                <span class="fn-teaser">A study in lines and color.</span>
+                <span class="fn-cta" aria-hidden="true"><span class="fn-more">Play</span><span class="fn-less">Close</span></span>
+                </summary>
+                <div class="fn-body">
+                  <div class="fn-pen-frame"></div>
+                  <p><a href="https://codepen.io/editor/ladywebhawk/pen/019d9dd5-2d1e-766c-9014-bb5768cf648c" target="_blank" rel="noopener">Open on CodePen →</a></p>
+                </div>
+              </details>
+            </li>
+            <li class="fn-card" data-type="experiments">
+              <details class="fn-pen" data-pen-embed="https://codepen.io/ladywebhawk/embed/019dba53-ff34-7c37-92f9-9c2a82bf70d4?default-tab=result" data-pen-title="Dodie Dogg">
+                <summary class="fn-face">
+                <span class="fn-thumb"><img src="/assets/field-notes/pens/dodie-dogg.jpg" alt="Screenshot of the Dodie Dogg pen" /></span>
+                <span class="fn-meta"><span class="fn-type">CodePen</span></span>
+                <h2 class="fn-card-title">Dodie Dogg</h2>
+                <span class="fn-teaser">Dodie the Dalmatian, always by her human&#x27;s side.</span>
+                <span class="fn-cta" aria-hidden="true"><span class="fn-more">Play</span><span class="fn-less">Close</span></span>
+                </summary>
+                <div class="fn-body">
+                  <div class="fn-pen-frame"></div>
+                  <p><a href="https://codepen.io/editor/ladywebhawk/pen/019dba53-ff34-7c37-92f9-9c2a82bf70d4" target="_blank" rel="noopener">Open on CodePen →</a></p>
+                </div>
+              </details>
+            </li>
+            <li class="fn-card" data-type="tools">
+              <details class="fn-pen" data-pen-embed="https://codepen.io/ladywebhawk/embed/019ef287-8ec0-7386-9daf-4d596d3a46f3?default-tab=result" data-pen-title="QR Code Generator">
+                <summary class="fn-face">
+                <span class="fn-thumb"><img src="/assets/field-notes/pens/qr-code-generator.jpg" alt="Screenshot of the QR Code Generator pen" /></span>
+                <span class="fn-meta"><span class="fn-type">CodePen</span></span>
+                <h2 class="fn-card-title">QR Code Generator</h2>
+                <span class="fn-teaser">Enter text or a URL to make a transparent QR code.</span>
+                <span class="fn-cta" aria-hidden="true"><span class="fn-more">Play</span><span class="fn-less">Close</span></span>
+                </summary>
+                <div class="fn-body">
+                  <div class="fn-pen-frame"></div>
+                  <p><a href="https://codepen.io/editor/ladywebhawk/pen/019ef287-8ec0-7386-9daf-4d596d3a46f3" target="_blank" rel="noopener">Open on CodePen →</a></p>
+                </div>
+              </details>
+            </li>
+            <li class="fn-card" data-type="tools">
+              <details class="fn-pen" data-pen-embed="https://codepen.io/ladywebhawk/embed/019ef6b4-08ab-793e-95ee-686abbe8d761?default-tab=result" data-pen-title="Accessibility Scanner">
+                <summary class="fn-face">
+                <span class="fn-thumb"><img src="/assets/field-notes/pens/accessibility-scanner.jpg" alt="Screenshot of the Accessibility Scanner pen" /></span>
+                <span class="fn-meta"><span class="fn-type">CodePen</span></span>
+                <h2 class="fn-card-title">Accessibility Scanner</h2>
+                <span class="fn-teaser">Scan any URL against WCAG guidelines with Google Lighthouse.</span>
+                <span class="fn-cta" aria-hidden="true"><span class="fn-more">Play</span><span class="fn-less">Close</span></span>
+                </summary>
+                <div class="fn-body">
+                  <div class="fn-pen-frame"></div>
+                  <p><a href="https://codepen.io/editor/ladywebhawk/pen/019ef6b4-08ab-793e-95ee-686abbe8d761" target="_blank" rel="noopener">Open on CodePen →</a></p>
+                </div>
+              </details>
+            </li>
+          </ul>
+          <a href="/contact" class="fn-connect">
+            <span class="fn-connect-label">Want to nerd out?</span>
+            <span class="fn-connect-line">These are my side experiments, they satisfy that curious itch.</span>
+            <span class="arrow-link">Get in touch <span>→</span></span>
           </a>
         </div>
       </div>
@@ -857,6 +953,38 @@
           });
         });
       });
+    </script>
+
+    <script>
+      // Field Notes filters: show one type of note at a time.
+      (() => {
+        const buttons = document.querySelectorAll('.fn-filters button');
+        const cards = document.querySelectorAll('.fn-card');
+        buttons.forEach((btn) =>
+          btn.addEventListener('click', () => {
+            const f = btn.dataset.filter;
+            buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+            cards.forEach((c) => (c.hidden = f !== 'all' && c.dataset.type !== f));
+          })
+        );
+        // A CodePen loads only when its card is opened, so the index stays light.
+        document.querySelectorAll('details.fn-pen').forEach((d) =>
+          d.addEventListener('toggle', () => {
+            if (!d.open) return;
+            // A card can hold several pens (Paddle Poll has two parts): each frame
+            // carries its own data-src, or falls back to the card's.
+            d.querySelectorAll('.fn-pen-frame').forEach((box) => {
+              if (box.firstChild) return;
+              const f = document.createElement('iframe');
+              f.src = box.dataset.src || d.dataset.penEmbed;
+              f.title = box.dataset.title || d.dataset.penTitle;
+              f.loading = 'lazy';
+              f.allow = 'fullscreen';
+              box.appendChild(f);
+            });
+          })
+        );
+      })();
     </script>
   </body>
 </html>

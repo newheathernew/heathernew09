@@ -10,7 +10,11 @@
       "src": "/assets/para/scan-to-play.JPG",
       "alt": "Parasite Hunter AR game interface"
     },
-    "tech": ["WebXR", "Three.js", "Game Design"],
+    "tech": [
+      "WebXR",
+      "Three.js",
+      "Game Design"
+    ],
     "cta": {
       "text": "View Project",
       "link": "/work/parasite-hunter"
@@ -29,7 +33,11 @@
       "alt": "MERGE Logo",
       "id": "merge-logo"
     },
-    "tech": ["Figma", "Design Systems", "Brand Ops"],
+    "tech": [
+      "Figma",
+      "Design Systems",
+      "Brand Ops"
+    ],
     "cta": {
       "text": "View Project",
       "link": "/work/built-different"
@@ -47,7 +55,11 @@
       "src": "/assets/tree/decision-tree-screen.jpg",
       "alt": "Zen Garden Decision Tree Interactive"
     },
-    "tech": ["SVG", "Vanilla JS", "GSAP"],
+    "tech": [
+      "SVG",
+      "Vanilla JS",
+      "GSAP"
+    ],
     "cta": {
       "text": "View Project",
       "link": "/work/decision-tree"
@@ -67,7 +79,11 @@
       "id": "project-hero-galliprant",
       "containerClass": "hotspot-preview"
     },
-    "tech": ["HTML5 Canvas", "Hardware API", "Physics"],
+    "tech": [
+      "HTML5 Canvas",
+      "Hardware API",
+      "Physics"
+    ],
     "cta": {
       "text": "View Project",
       "link": "/work/hotspot"
@@ -85,28 +101,14 @@
       "src": "/assets/studio/which-swatch.png",
       "alt": "Which Swatch trivia game"
     },
-    "tech": ["Vanilla JS", "CSS Animation", "AI Workflow"],
+    "tech": [
+      "Vanilla JS",
+      "CSS Animation",
+      "AI Workflow"
+    ],
     "cta": {
       "text": "View Project",
       "link": "/work/studio-roadshow"
-    },
-    "className": "bg-white"
-  },
-  {
-    "id": "subway",
-    "title": "Subway Digital",
-    "subtitle": "Global Menu Board Assets",
-    "category": "Digital Assets",
-    "description": "Scaling and optimizing digital assets for global deployment across Subway's international network of quick-service restaurants.",
-    "visual": {
-      "type": "image",
-      "src": "/assets/subway-static-menu-BItI84Kx-BItI84Kx.png",
-      "alt": "Subway Digital Menu Board"
-    },
-    "tech": ["Asset Optimization", "Digital Signage", "Workflow Automation"],
-    "cta": {
-      "text": "View Project",
-      "link": "/work/subway"
     },
     "className": "bg-white"
   }
