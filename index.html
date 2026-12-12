@@ -255,6 +255,47 @@
         }
       }
 
+      /* Groups that keep the desktop grid but reorder on phones. */
+      .home-cluster {
+        display: contents;
+      }
+      /* Desktop: the Zen Garden text comes first in the markup (so phones read text, then
+         picture), but sits on the right with the tree picture on the left, in row 3 under
+         BUILT 26's two rows. */
+      @media (min-width: 901px) {
+        #tile-home-tree-illustration {
+          grid-area: 3 / 1 / 4 / 3;
+        }
+        #tile-home-tree-intro {
+          grid-area: 3 / 3 / 4 / 5;
+        }
+        /* The photo keeps its proportions (691 x 777 at 1440); the BUILT 26 text
+           beside it stretches to match. */
+        #tile-home-built26-photo {
+          aspect-ratio: 8 / 9;
+        }
+      }
+      @media (max-width: 768px) {
+        .home-cluster {
+          display: flex;
+          flex-direction: column;
+        }
+        .home-cluster > * {
+          min-height: 240px;
+        }
+        #tile-home-parasite-game-intro { order: 1; }
+        #tile-home-parasite-intro { order: 2; }
+        #tile-home-parasite-boom { order: 3; }
+        #tile-home-results { order: 4; }
+        #tile-home-parasite-leaderboard { order: 5; }
+        #tile-home-comic-intro { order: 6; }
+        #tile-home-parasite-dalmatian { order: 7; }
+        #tile-home-swatch-link { order: 1; }
+        #tile-home-swatch-img { order: 2; }
+        #tile-home-derby-throwback { order: 3; }
+        #tile-home-command-z { order: 4; }
+      }
+
       /* Tile Content Typography */
       .b-tile h2 {
         font-size: 2.5rem;
@@ -748,7 +789,7 @@
           <!-- Row 1: BUILT 26, the latest project -->
           <a
             href="/work/built-26"
-            class="b-tile bg-dark-teal span-col-2"
+            class="b-tile bg-dark-teal span-col-2 span-row-2"
             id="tile-home-built26-intro"
             style="text-decoration: none"
           >
@@ -789,21 +830,6 @@
             <span class="arrow-link" style="margin-top: 1.5rem">View Project <span>→</span></span>
           </a>
 
-          <a
-            href="/work/hotspot"
-            class="b-tile bg-light-gray span-col-2"
-            id="tile-home-hotspot-intro"
-            style="text-decoration: none"
-          >
-            <div>
-              <h2>Wall of Flame: Galliprant booth games</h2>
-            </div>
-            <p>
-              An interactive digital wall of flame that operates as gamified learning engages people
-              and gives representatives a chance to start conversations.
-            </p>
-            <span class="arrow-link">View Project <span>→</span></span>
-          </a>
 
           <!-- Row 5 -->
           <a
@@ -812,134 +838,121 @@
             class="b-tile img-tile span-col-2"
           >
             <img
-              src="/assets/decision-tree-bonzai-C3_OtbCa-BO61C8RW.png"
-              alt="Zen Garden Tree Illustration"
+              src="/assets/tree/framed-bonzai.jpg"
+              alt="The bonsai decision tree illustration, framed"
               class="img-responsive"
             />
           </a>
 
-          <div id="tile-home-graphic-novel" class="b-tile bg-teal span-col-2">
-            <div>
-              <h2>Proof of Concept: A Graphic Novel</h2>
-            </div>
-            <p>
-              Consistent characters, built from layered prompts in Adobe Firefly Boards. The project
-              isn't public yet. Look for it in Q1 2027.
-            </p>
-          </div>
 
-          <!-- Row 6: Exploration -->
-          <div id="tile-home-merge-m" class="b-tile span-col-2 img-tile">
-            <img
-              src="/assets/merge-m-artificial-intelligence-generation-SGtLacsC-uDr5ioVS.png"
-              alt="MERGE M AI Shutterstock"
-              class="img-responsive"
-            />
-          </div>
 
-          <!-- Parasite Hunter -->
-          <a
-            href="/work/parasite-hunter"
-            class="b-tile span-col-2 bg-light-gray"
-            id="tile-home-parasite-intro"
-            style="text-decoration: none"
-          >
-            <div>
-              <h2>Parasite Hunter: a web-based AR game</h2>
-            </div>
-            <p>
-              A web app using QR Code targets spun up in augmented reality, on their own phones gave
-              them a new way to interact and learn with parasites swarming all over the tradeshow
-              floor, including our competitors booths.
-            </p>
-            <span class="arrow-link">View Project <span>→</span></span>
-          </a>
-
-          <div
-            id="tile-home-parasite-boom"
-            class="b-tile bg-lime"
-            style="align-items: center; justify-content: center"
-          >
-            <img
-              src="/assets/boom-background-FmVagfXb-FmVagfXb.png"
-              alt="Boom"
-              class="img-responsive"
-            />
-            <img
-              src="/assets/motion/hookworm.webp"
-              data-animated
-              alt="Hookworm animation from game"
-              class="img-responsive"
-            />
-          </div>
-
-          <div id="tile-home-parasite-dalmatian" class="b-tile bg-dark-teal">
-            <img
-              src="/assets/dalmation-illustration-g0jaRDlk-g0jaRDlk.png"
-              alt="Dalmatian Illustration"
-              class="img-responsive"
-            />
-          </div>
-
-          <!-- Row 2 -->
-          <div id="tile-home-results" class="b-tile bg-yellow span-row-2">
-            <h3 style="margin-bottom: 1.5rem">Results</h3>
-            <p>
-              <span style="font-size: 3em">80,000</span><br />parasites caught during WVC and VMX,
-              serving up 80,000 impressions on Credelio Quattros effectiveness
-            </p>
-            <p>
-              <span style="font-size: 3em">5,994</span><br />parasites were caught by one person,
-              maxing out our leaderboard!
-            </p>
-            <h3>Awarded Best Booth at WVC 2026</h3>
-          </div>
-
-          <a
-            href="/work/parasite-hunter"
-            class="b-tile-fullimage span-col-2 span-row-2 img-tile"
-            id="tile-home-parasite-game-intro"
-            style="text-decoration: none"
-          >
-            <img
-              src="/assets/parasite-hunter-game-introscreen-CiuYj-AX-CiuYj-AX.png"
-              alt="Parasite Hunter Game Introscreen"
-              class="img-responsive"
-            />
-          </a>
-
-          <a
-            id="tile-home-comic-intro"
-            href="/work/parasite-hunter#tile-para-flipbook"
-            class="b-tile bg-white"
-          >
-            <h3 style="font-size: 1.5rem; margin-bottom: 1rem">Interactive Comic Book (2024)</h3>
-            <p style="font-size: 0.9375rem; margin-bottom: 1rem">
-              We helped the product launch of Credelio Quattro. The Power of Four active ingredients
-              = 6 types of parasites are annihilated, even the tricky ones, tapeworms!
-            </p>
-            <p style="font-size: 0.9375rem; margin-bottom: 1rem">
-              The comic book introduces their powers. The original experience was on a kiosk with a
-              large touch screen tv, with page turns.<!--I have created an interactive experience with the content to display the illustrations with a bit more impact.-->
-            </p>
-            <span class="arrow-link" style="font-size: 1rem; color: var(--dark-teal)"
-              >View Project <span>→</span></span
+          <!-- Parasite Hunter group. Invisible on desktop (display: contents); on phones
+               it becomes a column so the game intro can lead. -->
+          <div class="home-cluster" id="cluster-parasite">
+            <!-- Parasite Hunter -->
+            <a
+              href="/work/parasite-hunter"
+              class="b-tile span-col-2 bg-light-gray"
+              id="tile-home-parasite-intro"
+              style="text-decoration: none"
             >
-          </a>
+              <div>
+                <h2>Parasite Hunter: a web-based AR game</h2>
+              </div>
+              <p>
+                A web app using QR Code targets spun up in augmented reality, on their own phones gave
+                them a new way to interact and learn with parasites swarming all over the tradeshow
+                floor, including our competitors booths.
+              </p>
+              <span class="arrow-link">View Project <span>→</span></span>
+            </a>
 
-          <!-- Row 3 -->
-          <a
-            href="/work/parasite-hunter"
-            class="b-tile img-tile"
-            id="tile-home-parasite-leaderboard"
-            style="text-decoration: none"
-          >
-            <img
-              src="/assets/parasite-hunter-leaderboard-BBffJhyN-BBffJhyN.png"
-              alt="Parasite Hunter Leaderboard"
-              class="img-responsive"
-            />
-          </a>
+            <div
+              id="tile-home-parasite-boom"
+              class="b-tile bg-lime"
+              style="align-items: center; justify-content: center"
+            >
+              <img
+                src="/assets/boom-background-FmVagfXb-FmVagfXb.png"
+                alt="Boom"
+                class="img-responsive"
+              />
+              <img
+                src="/assets/motion/hookworm.webp"
+                data-animated
+                alt="Hookworm animation from game"
+                class="img-responsive"
+              />
+            </div>
+
+            <!-- Row 3 -->
+            <a
+              href="/work/parasite-hunter"
+              class="b-tile img-tile"
+              id="tile-home-parasite-leaderboard"
+              style="text-decoration: none"
+            >
+              <img
+                src="/assets/parasite-hunter-leaderboard-BBffJhyN-BBffJhyN.png"
+                alt="Parasite Hunter Leaderboard"
+                class="img-responsive"
+              />
+            </a>
+
+            <!-- Row 2 -->
+            <div id="tile-home-results" class="b-tile bg-yellow span-row-2">
+              <h3 style="margin-bottom: 1.5rem">Results</h3>
+              <p>
+                <span style="font-size: 3em">80,000</span><br />parasites caught during WVC and VMX,
+                serving up 80,000 impressions on Credelio Quattros effectiveness
+              </p>
+              <p>
+                <span style="font-size: 3em">5,994</span><br />parasites were caught by one person,
+                maxing out our leaderboard!
+              </p>
+              <h3>Awarded Best Booth at WVC 2026</h3>
+            </div>
+
+            <a
+              href="/work/parasite-hunter"
+              class="b-tile-fullimage span-col-2 span-row-2 img-tile"
+              id="tile-home-parasite-game-intro"
+              style="text-decoration: none"
+            >
+              <img
+                src="/assets/parasite-hunter-game-introscreen-CiuYj-AX-CiuYj-AX.png"
+                alt="Parasite Hunter Game Introscreen"
+                class="img-responsive"
+              />
+            </a>
+
+            <a
+              id="tile-home-comic-intro"
+              href="/work/parasite-hunter#tile-para-flipbook"
+              class="b-tile bg-white"
+            >
+              <h3 style="font-size: 1.5rem; margin-bottom: 1rem">Interactive Comic Book (2024)</h3>
+              <p style="font-size: 0.9375rem; margin-bottom: 1rem">
+                We helped the product launch of Credelio Quattro. The Power of Four active ingredients
+                = 6 types of parasites are annihilated, even the tricky ones, tapeworms!
+              </p>
+              <p style="font-size: 0.9375rem; margin-bottom: 1rem">
+                The comic book introduces their powers. The original experience was on a kiosk with a
+                large touch screen tv, with page turns.<!--I have created an interactive experience with the content to display the illustrations with a bit more impact.-->
+              </p>
+              <span class="arrow-link" style="font-size: 1rem; color: var(--dark-teal)"
+                >View Project <span>→</span></span
+              >
+            </a>
+
+            <div id="tile-home-parasite-dalmatian" class="b-tile bg-dark-teal">
+              <img
+                src="/assets/dalmation-illustration-g0jaRDlk-g0jaRDlk.png"
+                alt="Dalmatian Illustration"
+                class="img-responsive"
+              />
+            </div>
+          </div>
 
           <div id="tile-home-hotspot-audio" class="b-tile bg-light-gray hot-spot-audio">
             <h3>Hot Spot Audio Bit</h3>
@@ -1032,7 +1045,7 @@
           </div>
 
           <!-- Row 8 & 9: Complex Intersection -->
-          <div id="tile-home-recognition" class="b-tile bg-dark-teal span-row-2">
+          <div id="tile-home-recognition" class="b-tile bg-dark-teal">
             <img
               src="/assets/certificates-manager-viSzoR3Z.png"
               alt="M@M Certificate Magic Makers"
@@ -1077,82 +1090,68 @@
             </div>
           </a>
 
-          <!-- Row 9 -->
-          <div id="tile-home-cascade-img" class="b-tile img-tile span-col-2">
-            <img
-              src="/assets/og/card-cascade.jpg"
-              alt="Menu cards cascading in solitaire-style stacks across a monitor"
-              class="img-responsive"
-            />
-          </div>
 
-          <a
-            href="/field-notes/card-cascade"
-            class="b-tile bg-white"
-            id="tile-home-cascade-link"
-            style="text-decoration: none"
-          >
-            <h3>Card Cascade<br />A menu board shuffle</h3>
-            <span class="arrow-link">Watch it run <span>→</span></span>
-          </a>
 
-          <!-- Row 10: Staccato Finish -->
-          <a
-            href="/work/roller-derby"
-            class="b-tile img-tile bg-white"
-            id="tile-home-derby-throwback"
-            style="text-decoration: none"
-          >
-            <img
-              src="/assets/roller-derby-throwback-5XF6oyq5-5XF6oyq5.png"
-              alt="Roller Derby Throwback"
-              class="img-responsive"
-            />
-          </a>
+          <!-- Derby / ⌘+Z / Which Swatch row. On phones Which Swatch comes first. -->
+          <div class="home-cluster" id="cluster-swatch">
+            <!-- Row 10: Staccato Finish -->
+            <a
+              href="/work/roller-derby"
+              class="b-tile img-tile bg-white"
+              id="tile-home-derby-throwback"
+              style="text-decoration: none"
+            >
+              <img
+                src="/assets/roller-derby-throwback-5XF6oyq5-5XF6oyq5.png"
+                alt="Roller Derby Throwback"
+                class="img-responsive"
+              />
+            </a>
 
-          <!-- Scalable ⌘+Z Tile -->
-          <div
-            id="tile-home-command-z"
-            class="b-tile bg-yellow"
-            style="display: flex; align-items: center; justify-content: center; padding: 0"
-          >
-            <div style="text-align: center">
-              <div
-                style="
-                  font-size: 40cqi;
-                  font-weight: 800;
-                  line-height: 0.8;
-                  letter-spacing: -0.05em;
-                  color: var(--text-dark);
-                "
-              >
-                ⌘+Z
+            <!-- Scalable ⌘+Z Tile -->
+            <div
+              id="tile-home-command-z"
+              class="b-tile bg-yellow"
+              style="display: flex; align-items: center; justify-content: center; padding: 0"
+            >
+              <div style="text-align: center">
+                <div
+                  style="
+                    font-size: 40cqi;
+                    font-weight: 800;
+                    line-height: 0.8;
+                    letter-spacing: -0.05em;
+                    color: var(--text-dark);
+                  "
+                >
+                  ⌘+Z
+                </div>
               </div>
             </div>
+
+            <a
+              href="/field-notes/which-swatch"
+              class="b-tile bg-lime"
+              id="tile-home-swatch-link"
+              style="text-decoration: none"
+            >
+              <h3 style="font-size: 1.5em">Which Swatch?</h3>
+              <span class="arrow-link">View Project <span>→</span></span>
+            </a>
+
+            <a
+              href="/field-notes/which-swatch"
+              class="b-tile img-tile bg-mid-gray"
+              id="tile-home-swatch-img"
+              style="text-decoration: none"
+            >
+              <img
+                src="/assets/studio-roadshow-Rm6eGY1z-Rm6eGY1z.png"
+                alt="Studio Roadshow"
+                class="img-responsive"
+              />
+            </a>
           </div>
-
-          <a
-            href="/field-notes/which-swatch"
-            class="b-tile bg-lime"
-            id="tile-home-swatch-link"
-            style="text-decoration: none"
-          >
-            <h3 style="font-size: 1.5em">Which Swatch?</h3>
-            <span class="arrow-link">View Project <span>→</span></span>
-          </a>
-
-          <a
-            href="/field-notes/which-swatch"
-            class="b-tile img-tile bg-mid-gray"
-            id="tile-home-swatch-img"
-            style="text-decoration: none"
-          >
-            <img
-              src="/assets/studio-roadshow-Rm6eGY1z-Rm6eGY1z.png"
-              alt="Studio Roadshow"
-              class="img-responsive"
-            />
-          </a>
 
           <!-- Row 11: Testimonials Header -->
           <div id="tile-home-testimonials-header" class="b-tile span-col-4 bg-white">
