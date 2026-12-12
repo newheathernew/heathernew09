@@ -256,6 +256,13 @@
         font-size: 0.9375rem;
       }
 
+      .para-steps {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: minmax(240px, auto) minmax(240px, auto);
+        grid-auto-flow: column;
+      }
+
       @media (max-width: 900px) {
         .bauhaus-grid {
           grid-template-columns: repeat(2, 1fr);
@@ -263,6 +270,10 @@
         .span-col-3,
         .span-col-4 {
           grid-column: span 2;
+        }
+        .para-steps {
+          grid-template-columns: repeat(2, 1fr);
+          grid-template-rows: repeat(4, minmax(240px, auto));
         }
       }
 
@@ -293,6 +304,9 @@
         }
         .b-tile.step-label p {
           margin: 0;
+        }
+        .para-steps {
+          display: contents;
         }
       }
 
@@ -455,9 +469,7 @@
               >
               <h1 style="margin-top: 1rem; font-size: 3rem">Parasite Hunter</h1>
               <p style="color: var(--light-gray); font-size: 1.1875rem; max-width: 600px">
-                An immersive WebAR game built on 8th Wall. Hunt parasites in augmented reality,
-                learn about pet health, and explore interactive 3D experiences, all from your mobile
-                browser.
+                A WebAR game that turned the whole VMX show floor into a hunting ground. Scan a QR code anywhere in the building, hunt parasites on your phone, then come to the Elanco booth to finish the game and claim a prize.
               </p>
             </div>
             <div style="display: flex; flex-direction: column; gap: 1.5rem">
@@ -561,9 +573,7 @@
           <div id="tile-para-process-header" class="b-tile bg-teal span-col-2">
             <h2>From Storyboard to Spatial Reality</h2>
             <p>
-              The characters for the parasite hunter game were built and created for the product
-              launch of Credelio Quattro in 2024. We had a story to tell, after building it into an
-              illustration we turned it into a game.
+              I created the four characters the year before, for the Credelio Quattro product launch and its comic book. They already had a story to tell, so this time we turned it into a game. We wanted the threat of parasites to feel real: you can't often see them, until you're looking, and then they're everywhere.
             </p>
           </div>
 
@@ -578,11 +588,7 @@
           >
             <h2>Silver, 2026 MM&#43;M Awards</h2>
             <p>
-              Won Silver for
-              <strong>Use of Immersive Technology and Spatial Computing</strong>, alongside Elanco
-              Animal Health, MERGE, Post Pop and Hamilton Exhibits. The category recognises work
-              that puts spatial computing to a real job, which is exactly what the booth needed it
-              to do.
+              Won Silver for <strong>Use of Immersive Technology and Spatial Computing</strong>, alongside Elanco Animal Health, MERGE, Post Pop and Hamilton Exhibits. The category recognizes work that puts spatial computing to a real job, which is exactly what the booth needed it to do.
             </p>
             <span class="arrow-link" style="font-size: 1.1875rem"
               ><span>See the MM&#43;M Awards</span> <span>&#8594;</span></span
@@ -644,12 +650,7 @@
           >
             <h2>Experiment to Direction</h2>
             <p>
-              During the discovery phase of the project, I ran many experiments testing the
-              technology and building requirements for our project. Here are a couple fun examples.
-              I concepted out what a face filter might look like, with different character masks. I
-              also created AR cards, similar style to a Pokemon card with a QR code that comes to
-              live visually. I gleamed valuable insight from each experiment in how to bring our
-              product story to life.
+              In discovery I ran quick experiments to test the technology and shape the requirements. I mocked up a face filter with character masks, and AR cards, a bit like a Pokémon card, with a QR code that brings the character to life. Each one taught me something about telling the product story in AR.
             </p>
           </div>
 
@@ -728,62 +729,61 @@
             </div>
           </div>
 
-          <!-- STEP TILES, ROW A: Main content -->
-          <div
-            id="tile-para-step-scan"
-            class="b-tile bg-teal"
-            style="justify-content: flex-start; gap: 1rem"
-          >
-            <h3>No App Download</h3>
-            <p>
-              QR code launches directly in mobile browser. Zero friction entry. 8th Wall powers the
-              AR natively.
-            </p>
-          </div>
-          <div id="tile-para-step-hunt-img" class="b-tile contain-tile bg-white">
-            <img src="/assets/para/hunt.png" alt="Hunt gameplay screen" />
-          </div>
-          <div id="tile-para-step-learn-img" class="b-tile contain-tile bg-white">
-            <img src="/assets/para/learn.png" alt="Learn gameplay screen" />
-          </div>
-          <div id="tile-para-step-win-img" class="b-tile contain-tile bg-white">
-            <img src="/assets/para/win.png" alt="Win screen" />
-          </div>
-
-          <!-- STEP TILES, ROW B: Labels -->
-          <div id="tile-para-label-scan" class="b-tile step-label bg-dark-teal" style="padding: 1.5rem 2.5rem">
-            <p style="font-size: 0.875rem; color: var(--light-gray)">
-              No app. Just a QR code and you're in.
-            </p>
-          </div>
-          <div
-            id="tile-para-label-hunt"
-            class="b-tile step-label bg-light-gray"
-            style="padding: 1.5rem 2.5rem"
-          >
-            <p style="font-size: 0.875rem; font-weight: 600">Tap parasites. Earn points.</p>
-          </div>
-          <div
-            id="tile-para-label-learn"
-            class="b-tile step-label bg-light-gray"
-            style="padding: 1.5rem 2.5rem"
-          >
-            <p style="font-size: 0.875rem; font-weight: 600">
-              Tap the icon. Discover how the med works.
-            </p>
-          </div>
-          <div id="tile-para-label-win" class="b-tile step-label bg-lime" style="padding: 1.5rem 2.5rem">
-            <p style="font-size: 0.875rem; font-weight: 700">
-              2,100+ sign-ups. One player caught 6,000.
-            </p>
+          <!-- STEPS: each screen is followed by its label. Desktop lays the pairs out as
+               columns (screens on top, labels below); phones stack them pair by pair. -->
+          <div class="para-steps span-col-4">
+            <div
+              id="tile-para-step-scan"
+              class="b-tile bg-teal"
+              style="justify-content: flex-start; gap: 1rem"
+            >
+              <h3>No App Download</h3>
+              <p>
+                A QR code opens the game straight in the mobile browser, no app to download. The biggest barrier was players who declined camera access, since AR needs the camera to work.
+              </p>
+            </div>
+            <div id="tile-para-label-scan" class="b-tile step-label bg-dark-teal" style="padding: 1.5rem 2.5rem">
+              <p style="font-size: 0.875rem; color: var(--light-gray)">
+                No app. Just a QR code and you're in.
+              </p>
+            </div>
+            <div id="tile-para-step-hunt-img" class="b-tile contain-tile bg-white">
+              <img src="/assets/para/hunt.png" alt="Hunt gameplay screen" />
+            </div>
+            <div
+              id="tile-para-label-hunt"
+              class="b-tile step-label bg-light-gray"
+              style="padding: 1.5rem 2.5rem"
+            >
+              <p style="font-size: 0.875rem; font-weight: 600">Tap parasites. Earn points.</p>
+            </div>
+            <div id="tile-para-step-learn-img" class="b-tile contain-tile bg-white">
+              <img src="/assets/para/learn.png" alt="Learn gameplay screen" />
+            </div>
+            <div
+              id="tile-para-label-learn"
+              class="b-tile step-label bg-light-gray"
+              style="padding: 1.5rem 2.5rem"
+            >
+              <p style="font-size: 0.875rem; font-weight: 600">
+                Tap the icon. Discover how the med works.
+              </p>
+            </div>
+            <div id="tile-para-step-win-img" class="b-tile contain-tile bg-white">
+              <img src="/assets/para/win.png" alt="Win screen" />
+            </div>
+            <div id="tile-para-label-win" class="b-tile step-label bg-lime" style="padding: 1.5rem 2.5rem">
+              <p style="font-size: 0.875rem; font-weight: 700">
+                2,100+ sign-ups. One player caught 6,000.
+              </p>
+            </div>
           </div>
 
           <!-- MECHANICS HEADER -->
           <div id="tile-para-gameplay-header" class="b-tile span-col-3 bg-dark-gray">
             <h2 style="color: var(--white)">Mechanics as Messaging</h2>
             <p style="color: var(--white); max-width: 700px">
-              The educational game loop reinforces product benefits through play. Every interaction
-              is a brand touchpoint.
+              We needed engagement across the entire show floor, not just at the booth. QR codes placed throughout the conference building started the game anywhere, and collecting every parasite and claiming a prize meant a visit to the Elanco booth.
             </p>
           </div>
           <div
@@ -801,29 +801,23 @@
           <div id="tile-para-team-tech" class="b-tile bg-light-gray span-col-2">
             <h2>Refining the Experience</h2>
             <p>
-              George Bird had a grand vision to extend our reach! Translating 2D comic aesthetic
-              into performant 3D WebAR required rigorous oversight. As
-              <strong>Product Designer for UX and UI</strong>, I explored the capabilities of the
-              tech and identified different friction points while working through the various stages
-              of communicating the flow and plan.
+              George Bird had a big vision for extending our reach. I was the Creative Technologist from the first strategy sessions with Elanco at the start of the year through launch: on the team that concepted the game, designing the UX from wireframes to final UI, presenting it, and researching and selecting Post Pop, the vendor who built it. Through the build I supplied assets and graphics, troubleshot, and kept the project on course.
             </p>
             <ul style="list-style: none; line-height: 2; font-size: 0.875rem; margin-top: 1rem">
+              <li><strong>Scope:</strong> We removed planned environments.</li>
               <li>
-                <strong>Team Diligence:</strong> Our team was very diligent about how the technology
-                interacts in the space.
+                <strong>The booth visit:</strong> Finding every parasite and claiming a prize meant
+                coming to the booth.
               </li>
-              <li>
-                <strong>Input Sensitivity:</strong> Raycasting adjustments for snappy parasite
-                captures
-              </li>
-              <li>
-                <strong>Asset Performance:</strong> 3D model optimization with video team and vendor
-              </li>
+              <li><strong>Leaderboard:</strong> The game synced live with an external leaderboard.</li>
             </ul>
             <p style="margin-top: 1.5rem; font-size: 0.9375rem; font-style: italic">
-              All of the edits were done before we hit the show floor. A 6-month sprint. Long days,
-              technical hurdles, and what leadership called Elanco’s
-              <strong>"best VMX ever."</strong>
+              All of it was ready before the show floor opened. A 6-month sprint, long days,
+              technical hurdles, and what leadership called Elanco's
+              <strong>"best VMX ever."</strong> Right after launch, 8th Wall went open source, so we
+              migrated the game for MERGE's dev team to maintain on Elanco's behalf, and updated it
+              for the next season with a new parasite and new assets. At AVMA, players caught
+              21,241 parasites.
             </p>
           </div>
           <div id="tile-para-booth-crowd" class="b-tile img-tile span-col-2">
@@ -977,8 +971,7 @@
             style="color: var(--white); justify-content: flex-start; gap: 1.25rem"
           >
             <p>
-              Directed the translation of original 2D character designs into performant 3D assets,
-              holding the brand’s established Comic Style IP through the conversion.
+              Directed the move from my 2D comic characters into 3D, keeping them true to the comic style.
             </p>
           </div>
           <div
@@ -987,8 +980,7 @@
             style="color: var(--white); justify-content: flex-start; gap: 1.25rem"
           >
             <p>
-              Set the WebAR deployment requirements: low-friction access and asset optimization
-              targets for high-density event environments.
+              Set the WebAR requirements: no app download, and assets light enough for a crowded show floor.
             </p>
           </div>
           <div
@@ -997,8 +989,7 @@
             style="color: var(--white); justify-content: flex-start; gap: 1.25rem"
           >
             <p>
-              Game loop aligned with pedagogical goals, so every catch reinforced product benefits
-              through active learning.
+              Designed the game loop so every catch taught something about the product.
             </p>
           </div>
           <div
@@ -1007,8 +998,7 @@
             style="color: var(--white); justify-content: flex-start; gap: 1.25rem"
           >
             <p>
-              Orchestrated 3D artists and developers as primary technical liaison, ensuring 1:1
-              delivery of creative vision.
+              Primary liaison between Elanco, our 3D artists and the Post Pop developers.
             </p>
           </div>
 
