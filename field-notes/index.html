@@ -787,6 +787,36 @@
               </details>
             </li>
             <li class="fn-card" data-type="experiments">
+              <details class="fn-pen" data-pen-embed="https://codepen.io/ladywebhawk/embed/jEPNbaR?default-tab=result" data-pen-title="Augment your Reality with Audio" data-allow="microphone">
+                <summary class="fn-face">
+                <span class="fn-thumb"><img src="/assets/field-notes/pens/dream-state-audio.jpg" alt="Screenshot of Augment your Reality with Audio: Enter Dream State and Exit Dream buttons above reverb, distortion, delay and filter sliders" /></span>
+                <span class="fn-meta"><span class="fn-type">CodePen</span></span>
+                <h2 class="fn-card-title">Augment your Reality with Audio</h2>
+                <span class="fn-teaser">Enter Dream State, then shape the sound with reverb, distortion, delay and a filter.</span>
+                <span class="fn-cta" aria-hidden="true"><span class="fn-more">Play</span><span class="fn-less">Close</span></span>
+                </summary>
+                <div class="fn-body">
+                  <div class="fn-pen-frame"></div>
+                  <p><a href="https://codepen.io/ladywebhawk/pen/jEPNbaR" target="_blank" rel="noopener">Open on CodePen →</a></p>
+                </div>
+              </details>
+            </li>
+            <li class="fn-card" data-type="experiments">
+              <details class="fn-pen" data-pen-embed="https://codepen.io/ladywebhawk/embed/MYweEEx?default-tab=result" data-pen-title="Particle Cosmos">
+                <summary class="fn-face">
+                <span class="fn-thumb"><img src="/assets/field-notes/pens/particle-cosmos.jpg" alt="Screenshot of Particle Cosmos: glowing colored particles streaking across a dark blue field around a soft white light" /></span>
+                <span class="fn-meta"><span class="fn-type">CodePen</span></span>
+                <h2 class="fn-card-title">Particle Cosmos</h2>
+                <span class="fn-teaser">Particles that follow your mouse. Claude made it from one open prompt: create an image or anything you want.</span>
+                <span class="fn-cta" aria-hidden="true"><span class="fn-more">Play</span><span class="fn-less">Close</span></span>
+                </summary>
+                <div class="fn-body">
+                  <div class="fn-pen-frame"></div>
+                  <p><a href="https://codepen.io/ladywebhawk/pen/MYweEEx" target="_blank" rel="noopener">Open on CodePen →</a></p>
+                </div>
+              </details>
+            </li>
+            <li class="fn-card" data-type="experiments">
               <details class="fn-pen" data-pen-embed="https://codepen.io/ladywebhawk/embed/019d729d-ff01-7c61-97b2-07d8a04858cb?default-tab=result" data-pen-title="Synth-Board">
                 <summary class="fn-face">
                 <span class="fn-thumb"><img src="/assets/field-notes/pens/synth-board.jpg" alt="Screenshot of Synth-Board: a grid of colorful sound pads labeled Laser, Coin, Jump, Boom and more" /></span>
@@ -1085,7 +1115,7 @@
               f.src = box.dataset.src || d.dataset.penEmbed;
               f.title = box.dataset.title || d.dataset.penTitle;
               f.loading = 'lazy';
-              f.allow = 'fullscreen';
+              f.allow = ['fullscreen', d.dataset.allow].filter(Boolean).join('; ');
               box.appendChild(f);
             });
           })
