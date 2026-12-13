@@ -69,7 +69,9 @@
       /* ─── ONE PROJECT PER SCREEN ───────────────────────── */
       .wi-project {
         --text: 1;
-        min-height: 100vh;
+        /* Shorter than a screen, so the next project's board is already peeking in. */
+        min-height: 68vh;
+        padding: 4vh 0;
         display: grid;
         grid-template-columns: 1fr 1fr;
         align-items: center;
@@ -206,8 +208,8 @@
         .wi-project {
           grid-template-columns: 1fr;
           min-height: auto;
-          padding: 18vh 0 8vh;
-          gap: 4rem;
+          padding: 8vh 0 4vh;
+          gap: 3.5rem;
         }
         .wi-project.is-right .wi-art {
           order: 0;
@@ -259,12 +261,6 @@
       </header>
 
       <div class="portfolio-section">
-        <nav class="breadcrumb-cell" aria-label="Breadcrumb">
-          <ol>
-            <li><a href="/">Home</a></li>
-            <li aria-current="page">Work</li>
-          </ol>
-        </nav>
         <section class="wi-project" data-shape="BUILT 26" aria-labelledby="wi-built-26">
           <div class="wi-art">
             <div class="wi-board" aria-hidden="true"></div>
