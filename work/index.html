@@ -33,6 +33,7 @@
         --bg-color: #f4f4f4;
         --text-dark: #111111;
         --dark-teal: #146068;
+        --lime: #b2f81d;
       }
       body {
         background: var(--bg-color);
@@ -40,22 +41,12 @@
         font-family: 'Manrope', sans-serif;
         overflow-x: hidden;
       }
-
-      /* ─── HERO (white split, like the work pages) ───────── */
       .page-hero {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        max-width: 1800px;
+        max-width: 1400px;
         margin: 0 auto;
-        min-height: 420px;
+        padding: 7vw 4vw 2vw;
       }
-      .hero-title-block {
-        padding: 7vw 4vw 3vw;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-      }
-      .hero-title-block h1 {
+      .page-hero h1 {
         font-size: clamp(3rem, 9vw, 9rem);
         line-height: 0.85;
         font-weight: 800;
@@ -63,148 +54,191 @@
         letter-spacing: -0.04em;
         margin: 0 0 1.5rem;
       }
-      .hero-title-block .subtitle {
+      .page-hero .subtitle {
         font-size: clamp(1rem, 1.6vw, 1.3rem);
         font-weight: 500;
         line-height: 1.5;
-        max-width: 34ch;
+        max-width: 36ch;
       }
-      .hero-cue {
-        align-self: end;
-        justify-self: end;
-        padding: 0 4vw 3vw;
-        font-weight: 800;
-        font-size: 0.8125rem;
-        letter-spacing: 0.15em;
-        text-transform: uppercase;
-        color: var(--dark-teal);
-      }
-
       .portfolio-section {
-        padding: 0 4vw 4vw;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-      }
-      .portfolio-section .breadcrumb-cell {
-        width: 100%;
+        padding: 0 4vw 6vw;
         max-width: 1400px;
+        margin: 0 auto;
       }
 
-      /* ─── THE INDEX ─────────────────────────────────────── */
-      /* Desktop: a tall track with a pinned stage, so scrolling drives the fall. */
-      .wi-track {
-        width: 100%;
-        max-width: 1400px;
-        height: 320vh;
-      }
-      .wi-stage {
-        position: sticky;
-        top: 0;
-        height: 100vh;
-        display: flex;
+      /* ─── ONE PROJECT PER SCREEN ───────────────────────── */
+      .wi-project {
+        --text: 1;
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
         align-items: center;
+        gap: 4vw;
       }
-      .wi-grid {
-        list-style: none;
-        margin: 0;
-        padding: 0;
-        width: 100%;
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 2vh 2rem;
+      .wi-project.is-right .wi-art {
+        order: 2;
       }
-      .wi-item {
-        --label: 1;
-        display: grid;
-        grid-template-columns: auto 1fr;
-        grid-template-rows: auto auto;
-        column-gap: 1.25rem;
-        align-items: center;
-        padding: 1.25vh 0;
-        color: inherit;
-        text-decoration: none;
+      .wi-art {
+        position: relative;
+        justify-self: center;
       }
-      .wi-icon {
-        grid-row: 1 / 3;
+      /* The Lite-Brite board: 11 x 11 holes, pegs pressed into some of them. */
+      .wi-board {
         display: grid;
-        gap: 3px;
-        width: clamp(88px, 13vh, 132px);
+        grid-template-columns: repeat(11, 1fr);
+        width: min(32vw, 420px);
         aspect-ratio: 1;
-        will-change: transform;
       }
-      .wi-icon i {
-        display: block;
-        transform: scale(var(--s, 1));
-        transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.2), background-color 0.3s;
+      .wi-hole {
+        position: relative;
+        display: grid;
+        place-items: center;
       }
-      .wi-icon i.circle {
+      .wi-hole::before {
+        content: '';
+        width: 14%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: #d6d6d6;
+      }
+      .wi-hole i {
+        position: absolute;
+        inset: 11%;
+        background: var(--c);
+        box-shadow: 0 0 12px color-mix(in srgb, var(--c) 45%, transparent);
+        transform: scale(0);
+        transition: transform 0.28s cubic-bezier(0.3, 1.6, 0.5, 1);
+      }
+      .wi-hole i.circle {
         border-radius: 50%;
       }
+      .wi-hole i.on {
+        transform: scale(1);
+      }
+      /* The quip sits over the board's lower corner, like the role block on a numeral. */
+      .wi-quip {
+        position: absolute;
+        left: 62%;
+        bottom: -6%;
+        width: min(330px, 30vw);
+        padding: 0.9rem 1rem 1rem;
+        background: color-mix(in srgb, var(--bg-color) 92%, transparent);
+        opacity: var(--text);
+        transform: translateY(calc((1 - var(--text)) * 16px));
+      }
+      .wi-project.is-right .wi-quip {
+        left: auto;
+        right: 62%;
+      }
       .wi-name {
-        align-self: end;
+        margin: 0;
+        padding: 0.35rem 0;
+        border-top: 2px solid var(--text-dark);
+        border-bottom: 2px solid var(--text-dark);
+        font-size: 0.8125rem;
         font-weight: 800;
-        font-size: 1.125rem;
-        line-height: 1.15;
+        letter-spacing: 0.1em;
         text-transform: uppercase;
-        opacity: var(--label);
       }
-      .wi-line {
-        align-self: start;
-        font-size: 0.875rem;
-        line-height: 1.4;
-        margin-top: 0.35rem;
-        opacity: var(--label);
+      .wi-quip-text {
+        margin: 0.75rem 0 0.5rem;
+        font-size: clamp(1.35rem, 2vw, 1.9rem);
+        font-weight: 800;
+        line-height: 1.12;
       }
-      .wi-item:hover .wi-name,
-      .wi-item:focus-visible .wi-name {
+      .wi-link {
+        font-weight: 800;
         color: var(--dark-teal);
+        text-decoration: none;
+      }
+      .wi-link:hover,
+      .wi-link:focus-visible {
         text-decoration: underline;
       }
-      .wi-item:focus-visible {
-        outline: 3px solid #b2f81d;
-        outline-offset: 4px;
+      /* Pull quote between rules, oversized lime quote marks. */
+      .wi-quote {
+        position: relative;
+        margin: 0;
+        max-width: 470px;
+        padding: 1.25rem 0 0.9rem;
+        border-top: 2px solid var(--text-dark);
+        border-bottom: 2px solid var(--text-dark);
+        opacity: var(--text);
+        transform: translateY(calc((1 - var(--text)) * 24px));
       }
-      /* No motion, or before the script runs: everything simply sits in the grid. */
-      html:not(.wi-motion) .wi-track {
-        height: auto;
+      .wi-quote::before,
+      .wi-quote::after {
+        position: absolute;
+        font-size: 9rem;
+        line-height: 1;
+        font-weight: 800;
+        color: var(--lime);
+        z-index: -1;
       }
-      html:not(.wi-motion) .wi-stage {
-        position: static;
-        height: auto;
-        padding: 3rem 0;
+      .wi-quote::before {
+        content: '\201C';
+        top: -5.2rem;
+        left: -0.5rem;
+      }
+      .wi-quote::after {
+        content: '\201D';
+        bottom: -6.4rem;
+        right: 0;
+      }
+      .wi-quote blockquote {
+        margin: 0;
+        font-size: 1.125rem;
+        font-weight: 800;
+        line-height: 1.5;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+      }
+      .wi-quote figcaption {
+        margin-top: 1rem;
+        font-size: 0.8125rem;
+        color: #666;
+      }
+      html.wi-motion .wi-project {
+        --text: 0;
       }
 
-      @media (max-width: 1100px) {
-        .wi-grid {
-          grid-template-columns: repeat(2, 1fr);
-        }
-      }
-      /* Phones and tablets in portrait: no pinning; each icon falls into its
-         place as it scrolls up the screen. */
       @media (max-width: 768px) {
-        .page-hero {
+        .wi-project {
           grid-template-columns: 1fr;
-          min-height: 0;
+          min-height: auto;
+          padding: 18vh 0 8vh;
+          gap: 4rem;
         }
-        .hero-cue {
+        .wi-project.is-right .wi-art {
+          order: 0;
+        }
+        .wi-art {
           justify-self: start;
+          width: 100%;
         }
-        .wi-track,
-        html.wi-motion .wi-track {
-          height: auto;
+        .wi-board {
+          width: 78%;
         }
-        .wi-stage {
-          position: static;
-          height: auto;
-          padding: 2rem 0 30vh;
+        .wi-quip,
+        .wi-project.is-right .wi-quip {
+          position: relative;
+          left: auto;
+          right: auto;
+          bottom: auto;
+          width: 100%;
+          margin-top: -2.5rem;
+          margin-left: 18%;
+          width: 82%;
         }
-        .wi-grid {
-          grid-template-columns: 1fr;
-          gap: 2.5rem;
+        .wi-quote::before,
+        .wi-quote::after {
+          font-size: 6rem;
         }
-        .wi-icon {
-          width: 96px;
+        .wi-quote::before {
+          top: -3.4rem;
+        }
+        .wi-quote::after {
+          bottom: -4.3rem;
         }
       }
     </style>
@@ -220,14 +254,8 @@
 
     <main id="main-content">
       <header class="page-hero">
-        <div class="hero-title-block">
-          <h1>Work</h1>
-          <p class="subtitle">
-            Nine projects, each drawn as the shape on its page. Scroll to let them fall into
-            place, then pick one.
-          </p>
-        </div>
-        <p class="hero-cue" aria-hidden="true">Scroll ↓</p>
+        <h1>Work</h1>
+        <p class="subtitle">Seven projects, one at a time. Each is drawn as the shape on its page.</p>
       </header>
 
       <div class="portfolio-section">
@@ -237,75 +265,104 @@
             <li aria-current="page">Work</li>
           </ol>
         </nav>
-        <div class="wi-track">
-          <div class="wi-stage">
-            <ul class="wi-grid">
-            <li>
-              <a class="wi-item" href="/work/built-26" data-icon="signal">
-                <span class="wi-icon" aria-hidden="true"></span>
-                <span class="wi-name">BUILT 26: Scan Station Alpha</span>
-                <span class="wi-line">Three NFC stations that knew your name, for MERGE's executive gathering.</span>
-              </a>
-            </li>
-            <li>
-              <a class="wi-item" href="/work/decision-tree" data-icon="tree">
-                <span class="wi-icon" aria-hidden="true"></span>
-                <span class="wi-name">Interactive Zen Garden</span>
-                <span class="wi-line">A bonsai decision tree that walks vets through dermatology cases.</span>
-              </a>
-            </li>
-            <li>
-              <a class="wi-item" href="/work/hotspot" data-icon="flame">
-                <span class="wi-icon" aria-hidden="true"></span>
-                <span class="wi-name">Wall of Flame</span>
-                <span class="wi-line">Answer right and the fire goes out. Osteoarthritis edutainment at AVMA 2025.</span>
-              </a>
-            </li>
-            <li>
-              <a class="wi-item" href="/work/parasite-hunter" data-icon="bug">
-                <span class="wi-icon" aria-hidden="true"></span>
-                <span class="wi-name">Parasite Hunter</span>
-                <span class="wi-line">WebAR that turned the whole VMX show floor into a hunting ground.</span>
-              </a>
-            </li>
-            <li>
-              <a class="wi-item" href="/work/biomarin" data-icon="plates">
-                <span class="wi-icon" aria-hidden="true"></span>
-                <span class="wi-name">Race Against the Plates</span>
-                <span class="wi-line">A beat-the-clock quiz about growth plates for PES 2025.</span>
-              </a>
-            </li>
-            <li>
-              <a class="wi-item" href="/work/generative-portrait-wall" data-icon="portrait">
-                <span class="wi-icon" aria-hidden="true"></span>
-                <span class="wi-name">Generative Portrait Wall</span>
-                <span class="wi-line">A side project that became a photo booth at BUILT 2025.</span>
-              </a>
-            </li>
-            <li>
-              <a class="wi-item" href="/work/built-different" data-icon="modules">
-                <span class="wi-icon" aria-hidden="true"></span>
-                <span class="wi-name">Built Different</span>
-                <span class="wi-line">The MERGE website, on a design system carried through to launch.</span>
-              </a>
-            </li>
-            <li>
-              <a class="wi-item" href="/work/elanco" data-icon="lens">
-                <span class="wi-icon" aria-hidden="true"></span>
-                <span class="wi-name">Red Lens Reveal</span>
-                <span class="wi-line">Paw prints that only give up their clues under a red lens.</span>
-              </a>
-            </li>
-            <li>
-              <a class="wi-item" href="/work/roller-derby" data-icon="star">
-                <span class="wi-icon" aria-hidden="true"></span>
-                <span class="wi-name">Roller Derby</span>
-                <span class="wi-line">A rebrand for ICT Roller Derby's tenth season.</span>
-              </a>
-            </li>
-            </ul>
+        <section class="wi-project" data-shape="BUILT 26" aria-labelledby="wi-built-26">
+          <div class="wi-art">
+            <div class="wi-board" aria-hidden="true"></div>
+            <div class="wi-quip">
+              <h2 class="wi-name" id="wi-built-26">BUILT 26: Scan Station Alpha</h2>
+              <p class="wi-quip-text">One badge, three experiences.</p>
+              <a class="wi-link" href="/work/built-26">View project <span aria-hidden="true">→</span></a>
+            </div>
           </div>
-        </div>
+          <figure class="wi-quote">
+            <blockquote>It felt personal and engaging from the moment I arrived.</blockquote>
+            <figcaption>BUILT 2026 attendee</figcaption>
+          </figure>
+        </section>
+        <section class="wi-project is-right" data-shape="Zen Garden" aria-labelledby="wi-decision-tree">
+          <div class="wi-art">
+            <div class="wi-board" aria-hidden="true"></div>
+            <div class="wi-quip">
+              <h2 class="wi-name" id="wi-decision-tree">Interactive Zen Garden</h2>
+              <p class="wi-quip-text">A decision tree you can walk through.</p>
+              <a class="wi-link" href="/work/decision-tree">View project <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <figure class="wi-quote">
+            <blockquote>I sketched the tree by hand, then had AI render it in style after style until one belonged in the Zen Garden.</blockquote>
+            <figcaption>Heather New</figcaption>
+          </figure>
+        </section>
+        <section class="wi-project" data-shape="Wall of Flame" aria-labelledby="wi-hotspot">
+          <div class="wi-art">
+            <div class="wi-board" aria-hidden="true"></div>
+            <div class="wi-quip">
+              <h2 class="wi-name" id="wi-hotspot">Wall of Flame</h2>
+              <p class="wi-quip-text">Answer right, put out the fire.</p>
+              <a class="wi-link" href="/work/hotspot">View project <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <figure class="wi-quote">
+            <blockquote>Elanco gave us the opportunity to push the boundaries of engagement to create an interactive space that captivated a crowd.</blockquote>
+            <figcaption>George Bird, MERGE</figcaption>
+          </figure>
+        </section>
+        <section class="wi-project is-right" data-shape="Parasite Hunter" aria-labelledby="wi-parasite-hunter">
+          <div class="wi-art">
+            <div class="wi-board" aria-hidden="true"></div>
+            <div class="wi-quip">
+              <h2 class="wi-name" id="wi-parasite-hunter">Parasite Hunter</h2>
+              <p class="wi-quip-text">The whole show floor became a hunting ground.</p>
+              <a class="wi-link" href="/work/parasite-hunter">View project <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <figure class="wi-quote">
+            <blockquote>You delivered a new kind of experience for the VMX attendees… We were by far the best booth there.</blockquote>
+            <figcaption>Shawn, Elanco leadership</figcaption>
+          </figure>
+        </section>
+        <section class="wi-project" data-shape="Race Against the Plates" aria-labelledby="wi-biomarin">
+          <div class="wi-art">
+            <div class="wi-board" aria-hidden="true"></div>
+            <div class="wi-quip">
+              <h2 class="wi-name" id="wi-biomarin">Race Against the Plates</h2>
+              <p class="wi-quip-text">The clock is the message.</p>
+              <a class="wi-link" href="/work/biomarin">View project <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <figure class="wi-quote">
+            <blockquote>He said we&#x27;ve really raised the bar and he&#x27;s excited to see where we could continue to evolve this quiz.</blockquote>
+            <figcaption>Julia Nixon, Account Director, MERGE, on the client</figcaption>
+          </figure>
+        </section>
+        <section class="wi-project is-right" data-shape="Generative Portrait Wall" aria-labelledby="wi-generative-portrait-wall">
+          <div class="wi-art">
+            <div class="wi-board" aria-hidden="true"></div>
+            <div class="wi-quip">
+              <h2 class="wi-name" id="wi-generative-portrait-wall">Generative Portrait Wall</h2>
+              <p class="wi-quip-text">A side project with a photo booth.</p>
+              <a class="wi-link" href="/work/generative-portrait-wall">View project <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <figure class="wi-quote">
+            <blockquote>We turned a survey into a work of art.</blockquote>
+            <figcaption>Heather New</figcaption>
+          </figure>
+        </section>
+        <section class="wi-project" data-shape="Built Different" aria-labelledby="wi-built-different">
+          <div class="wi-art">
+            <div class="wi-board" aria-hidden="true"></div>
+            <div class="wi-quip">
+              <h2 class="wi-name" id="wi-built-different">Built Different</h2>
+              <p class="wi-quip-text">Twenty components, one launch deadline.</p>
+              <a class="wi-link" href="/work/built-different">View project <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <figure class="wi-quote">
+            <blockquote>Your ability to jump in and take feedback with grace… has been invaluable to the success of this build.</blockquote>
+            <figcaption>Maja Cyrulik, Sr. Director, Digital Engineering</figcaption>
+          </figure>
+        </section>
       </div>
     </main>
 
