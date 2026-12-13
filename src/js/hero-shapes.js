@@ -207,3 +207,6 @@ function init(el) {
 }
 
 document.querySelectorAll('.hero-shapes').forEach(init);
+
+// The work index draws small versions of these as project icons.
+export { compositions, seeded, PALETTE };
