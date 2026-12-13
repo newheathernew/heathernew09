@@ -22,12 +22,13 @@ AddType application/manifest+json .webmanifest
   # rules forever; the query string carries over on its own.
   # /pages/kanban.html is NOT redirected: it is password protected by path in
   # SiteGround Site Tools, so it stays where the protection is.
-  RewriteRule ^pages/(parasite-hunter|built-different|decision-tree|generative-portrait-wall|hotspot|roller-derby|biomarin|elanco|built-26)\.html$ https://heathernew.com/work/$1 [R=301,L,NC]
+  RewriteRule ^pages/(parasite-hunter|built-different|decision-tree|generative-portrait-wall|hotspot|roller-derby|biomarin|built-26)\.html$ https://heathernew.com/work/$1 [R=301,L,NC]
   RewriteRule ^pages/field-notes\.html$ https://heathernew.com/field-notes/ [R=301,L,NC]
   RewriteRule ^pages/(skate-mouse|grace-morning-practice|comfyui-sd)\.html$ https://heathernew.com/field-notes/$1 [R=301,L,NC]
   RewriteRule ^pages/(about|contact|privacy)\.html$ https://heathernew.com/$1 [R=301,L,NC]
   RewriteRule ^pages/(breakout|links|ux-checklist|ux-survey|screen-reader-demo)\.html$ https://heathernew.com/tools/$1 [R=301,L,NC]
   # Which Swatch moved from Work to Field Notes 2026-12-12.
+  RewriteRule ^(pages|work)/elanco(\.html)?/?$ https://heathernew.com/field-notes/red-lens-reveal [R=301,L,NC]
   RewriteRule ^(pages|work)/studio-roadshow(\.html)?/?$ https://heathernew.com/field-notes/which-swatch [R=301,L,NC]
   # The Subway case study was retired 2026-12-11; its card animation lives on in Field Notes.
   RewriteRule ^(pages|work)/subway(\.html)?/?$ https://heathernew.com/field-notes/card-cascade [R=301,L,NC]
