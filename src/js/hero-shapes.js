@@ -5,6 +5,8 @@
 //   flame: tongues of fire rising from the floor (Wall of Flame)
 //   build: stacks of blocks going up (Contact, "Let's Build.")
 //   plates: a growth chart of bones, each capped by an open growth plate (BioMarin)
+//   portrait: a head-and-shoulders made of grid pieces that keep disappearing and
+//             reappearing in new colours, the way the wall recomposed portraits (GPW)
 import '../css/hero-shapes.css';
 
 const SIZE = 28;
@@ -85,7 +87,26 @@ const compositions = {
       return { color: shaft, scale: 0.75 + rand() * 0.2, circle: rand() > 0.7 };
     };
   },
+
+  portrait(cols, rows) {
+    // Head and shoulders, centred, sitting on the floor of the block.
+    const cx = (cols - 1) / 2;
+    const head = { up: rows * 0.7, rx: Math.max(1.6, cols * 0.19), ry: Math.max(1.6, rows * 0.24) };
+    const body = { rx: Math.max(3, cols * 0.44), ry: Math.max(2, rows * 0.36) };
+    const inside = (c, up) => {
+      const dx = c - cx;
+      if ((dx / head.rx) ** 2 + ((up - head.up) / head.ry) ** 2 <= 1.05) return true;
+      if ((dx / body.rx) ** 2 + (up / body.ry) ** 2 <= 1.05) return true;
+      // a narrow neck between them, so the head reads as a head
+      return Math.abs(dx) <= 0.6 && up >= body.ry - 1 && up <= head.up - head.ry;
+    };
+    return (c, up, rand) => {
+      if (!inside(c, up)) return rand() > 0.06 ? null : { color: '#cccccc', scale: 0.2, circle: true };
+      return { color: PALETTE[Math.floor(rand() * PALETTE.length)], scale: 0.9, circle: rand() > 0.5, live: true };
+    };
+  },
 };
+const PALETTE = ['#1bb1a5', '#146068', '#f6b352', '#ff7500', '#b2f81d', '#111111', '#e0e0e0'];
 
 function init(el) {
   const cellFor = compositions[el.dataset.shapes];
@@ -107,7 +128,7 @@ function init(el) {
     // order; placed with explicit grid lines.
     for (let c = 0; c < cols; c++) {
       for (let up = 0; up < rows; up++) {
-        const spec = cell(c, up);
+        const spec = cell(c, up, rand);
         if (!spec) continue;
         const i = document.createElement('i');
         if (spec.circle) i.className = 'circle';
@@ -116,7 +137,7 @@ function init(el) {
         i.style.gridRow = rows - up;
         i.style.setProperty('--s', spec.scale.toFixed(2));
         el.appendChild(i);
-        items.push({ el: i, base: spec.scale });
+        items.push({ el: i, base: spec.scale, live: !!spec.live, shown: true });
       }
     }
     // An empty last row or column would collapse; pin the full size.
@@ -135,6 +156,33 @@ function init(el) {
   });
 
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  // Live pieces (the portrait) blink out and come back as something new, only
+  // while the block is on screen.
+  if (items.some((i) => i.live)) {
+    let visible = false;
+    new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(el);
+    const shuffle = seeded(Date.now() % 100000);
+    setInterval(() => {
+      if (!visible || document.hidden) return;
+      const live = items.filter((i) => i.live);
+      for (let n = 0; n < 3; n++) {
+        const item = live[Math.floor(shuffle() * live.length)];
+        if (!item) return;
+        if (item.shown && live.filter((i) => !i.shown).length < live.length * 0.15) {
+          item.shown = false;
+          item.base = 0;
+        } else {
+          item.shown = true;
+          item.base = 0.9;
+          item.el.style.background = PALETTE[Math.floor(shuffle() * PALETTE.length)];
+          item.el.classList.toggle('circle', shuffle() > 0.5);
+        }
+        item.el.style.setProperty('--s', item.base.toFixed(2));
+        item.last = undefined;
+      }
+    }, 260);
+  }
 
   // Shapes swell toward the pointer, as on the other page heroes.
   let frame = 0;
