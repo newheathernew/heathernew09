@@ -4,6 +4,7 @@
 // squares, rather than the random confetti used on other pages:
 //   flame: tongues of fire rising from the floor (Wall of Flame)
 //   build: stacks of blocks going up (Contact, "Let's Build.")
+//   plates: a growth chart of bones, each capped by an open growth plate (BioMarin)
 import '../css/hero-shapes.css';
 
 const SIZE = 28;
@@ -65,6 +66,23 @@ const compositions = {
       if (up === heights[c]) return { color, scale: 0.7, circle: true };
       if (rand() > 0.06) return null;
       return { color: '#cccccc', scale: 0.2, circle: true };
+    };
+  },
+
+  plates(cols, rows, rand) {
+    // Columns rise left to right like a growth chart. Each one is a bone: a solid
+    // shaft, a lime band where the growth plate is still open, then the bone end.
+    const heights = Array.from({ length: cols }, (_, c) => {
+      const h = rows * (0.3 + 0.55 * (c / Math.max(1, cols - 1))) + (rand() - 0.5) * 1.4;
+      return Math.min(rows - 1, Math.max(3, Math.round(h)));
+    });
+    return (c, up) => {
+      const h = heights[c];
+      if (up > h) return rand() > 0.05 ? null : { color: '#cccccc', scale: 0.2, circle: true };
+      if (up === h) return { color: '#ff7500', scale: 0.9, circle: true };
+      if (up === h - 1) return { color: '#b2f81d', scale: 0.5, circle: true };
+      const shaft = c % 2 ? '#146068' : '#1bb1a5';
+      return { color: shaft, scale: 0.75 + rand() * 0.2, circle: rand() > 0.7 };
     };
   },
 };
