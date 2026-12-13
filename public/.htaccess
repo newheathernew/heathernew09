@@ -22,12 +22,13 @@ AddType application/manifest+json .webmanifest
   # rules forever; the query string carries over on its own.
   # /pages/kanban.html is NOT redirected: it is password protected by path in
   # SiteGround Site Tools, so it stays where the protection is.
-  RewriteRule ^pages/(parasite-hunter|built-different|decision-tree|generative-portrait-wall|hotspot|roller-derby|biomarin|built-26)\.html$ https://heathernew.com/work/$1 [R=301,L,NC]
+  RewriteRule ^pages/(parasite-hunter|built-different|decision-tree|generative-portrait-wall|hotspot|biomarin|built-26)\.html$ https://heathernew.com/work/$1 [R=301,L,NC]
   RewriteRule ^pages/field-notes\.html$ https://heathernew.com/field-notes/ [R=301,L,NC]
   RewriteRule ^pages/(skate-mouse|grace-morning-practice|comfyui-sd)\.html$ https://heathernew.com/field-notes/$1 [R=301,L,NC]
   RewriteRule ^pages/(about|contact|privacy)\.html$ https://heathernew.com/$1 [R=301,L,NC]
   RewriteRule ^pages/(breakout|links|ux-checklist|ux-survey|screen-reader-demo)\.html$ https://heathernew.com/tools/$1 [R=301,L,NC]
   # Which Swatch moved from Work to Field Notes 2026-12-12.
+  RewriteRule ^(pages|work)/roller-derby(\.html)?/?$ https://heathernew.com/about/roller-derby [R=301,L,NC]
   RewriteRule ^(pages|work)/elanco(\.html)?/?$ https://heathernew.com/field-notes/red-lens-reveal [R=301,L,NC]
   RewriteRule ^(pages|work)/studio-roadshow(\.html)?/?$ https://heathernew.com/field-notes/which-swatch [R=301,L,NC]
   # The Subway case study was retired 2026-12-11; its card animation lives on in Field Notes.
@@ -68,10 +69,34 @@ AddType application/manifest+json .webmanifest
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteCond %{DOCUMENT_ROOT}/$1.html -f
   RewriteRule ^(.+)/$ https://heathernew.com/$1 [R=301,L]
+  # Folders with their own index page (/work, /field-notes) get their slash
+  # here, since Apache's automatic one is switched off below.
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^(.*[^/])$ https://heathernew.com/$1/ [R=301,L]
+  # A page can share its name with a folder of sub-pages (about.html and
+  # about/roller-derby.html). Without these two rules Apache treats /about as
+  # the folder and adds a slash (a 404). The folder has no index page, so:
+  # /about/ goes to /about, and /about serves about.html.
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteCond %{REQUEST_FILENAME}/index.html !-f
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^(.+)/$ https://heathernew.com/$1 [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteCond %{REQUEST_FILENAME}/index.html !-f
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^([^/]+)$ $1.html [L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteCond %{DOCUMENT_ROOT}/$1.html -f
   RewriteRule ^(.+)$ $1.html [L]
+</IfModule>
+
+# Apache normally adds a trailing slash to any folder before the rewrite rules
+# run, which sends /about into the about/ folder (a 404). Off here; the rules
+# above add the slash to real index folders themselves.
+<IfModule mod_dir.c>
+  DirectorySlash Off
 </IfModule>
 
 # Cache policy. Added 2026-09-24 after repeated "I'm still seeing the old
