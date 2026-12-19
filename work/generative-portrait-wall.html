@@ -24,6 +24,7 @@
     <link rel="manifest" href="/favicon/site.webmanifest" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script type="module" src="/src/js/site-core.js"></script>
+    <script type="module" src="/src/js/hero-shapes.js"></script>
     <link rel="stylesheet" href="/src/css/global.css" />
 
     <style>
@@ -69,13 +70,29 @@
         margin: 0 auto;
       }
 
+      .hero-left {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
       .hero-title-block {
-        grid-column: 1 / 3;
-        padding: 7vw 2vw 5vw;
+        padding: 5vw 2vw 3vw;
+      }
+      .hero-meta {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        border-top: var(--border);
+      }
+      .hero-visual-block {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        min-height: 560px;
       }
 
       .hero-title-block h1 {
-        font-size: clamp(2.5rem, 9vw, 10rem);
+        font-size: clamp(2.5rem, 6vw, 7rem);
         line-height: 0.85;
         font-weight: 800;
         text-transform: uppercase;
@@ -489,6 +506,15 @@
       }
 
       /* ─── RESPONSIVE ────────────────────────────────────── */
+      @media (max-width: 768px) {
+        .hero-visual-block {
+          order: -1;
+          height: 360px;
+        }
+        .hero-meta {
+          grid-template-columns: 1fr;
+        }
+      }
       @media (max-width: 600px) {
         .brand-split {
           grid-template-columns: 1fr !important;
@@ -499,8 +525,9 @@
         .hero {
           grid-template-columns: 1fr;
         }
-        .hero-title-block {
-          grid-column: 1;
+        .hero-visual-block {
+          min-height: 0;
+          height: 300px;
         }
         .hero-role {
           border-right: none;
@@ -601,16 +628,23 @@
       <div class="page-wrapper">
         <!-- HERO -->
         <section id="tile-gpw-intro" class="hero" aria-label="Project title">
-          <div class="hero-title-block">
-            <h1>Generative<br />Portrait Wall</h1>
-            <p class="subtitle">Algorithmic Art Direction &amp; Event Technology, MERGE</p>
+          <div class="hero-left">
+            <div class="hero-title-block">
+              <h1>Generative<br />Portrait Wall</h1>
+              <p class="subtitle">Algorithmic Art Direction &amp; Event Technology, MERGE</p>
+            </div>
+            <div class="hero-meta">
+              <div class="hero-role">
+                <span class="role-label">My Role</span>
+                <span class="role-value">UX/UI Designer<br />+ Developer</span>
+              </div>
+              <div class="hero-hook">
+                <blockquote>"We turned a survey<br />into a work of art."</blockquote>
+              </div>
+            </div>
           </div>
-          <div class="hero-role">
-            <span class="role-label">My Role</span>
-            <span class="role-value">UX/UI Designer<br />+ Developer</span>
-          </div>
-          <div class="hero-hook">
-            <blockquote>"We turned a survey<br />into a work of art."</blockquote>
+          <div class="hero-visual-block">
+            <div class="hero-shapes" data-shapes="portrait"></div>
           </div>
         </section>
 
@@ -619,7 +653,7 @@
         <nav class="breadcrumb-cell" aria-label="Breadcrumb">
           <ol>
             <li><a href="/">Home</a></li>
-            <li>Work</li>
+            <li><a href="/work/">Work</a></li>
             <li aria-current="page">Generative Portrait Wall</li>
           </ol>
         </nav>
@@ -629,14 +663,10 @@
             <div>
               <h2 id="algo-heading">Automating the Art Director</h2>
               <p>
-                I designed a variable grid system that dynamically composes user portraits in
-                real-time. By mapping specific user answers to tagged image assets, the system
-                generates a unique piece of brand art for every user, instantly formatted for an
-                85-inch 4K display.
+                It started as a side project. MERGE's rebrand paired the tagline "Built Different" with three gridded faces, and I wanted to make my own from things that resonated with me. I worked out the framing in Figma, picked a grid, then coded the grid to match. The result composes each portrait in real time, mapping every answer to a tagged image, formatted for an 85-inch 4K display.
               </p>
               <p>
-                No two portraits are the same. Every one looks intentional. The grid doesn't just
-                hold images. It thinks.
+                When I showed it to my manager, Dan Boehne, he wanted everyone to be able to make their own. So in my spare time I added a short quiz of personal questions, since MERGE is about personalization, and a webcam: after the quiz there's a countdown, you pose, and your photo becomes the background with the gridded images over it.
               </p>
             </div>
 
@@ -712,8 +742,7 @@
           <p class="section-label">02 / The Hardware Ecosystem</p>
           <h2 id="hw-heading">Orchestrating the Stack</h2>
           <p>
-            I managed the integration across three hardware layers, input console, auto-framing
-            camera, and large-format display. Zero latency between Capture and Reveal.
+            Dan pitched it to the BUILT 2025 marketing team, who loved it. I scaled it up for the event and worked with a vendor to run it as a photo booth on site, across three pieces of hardware: an input console, an auto-framing camera and a large-format display.
           </p>
 
           <div
@@ -889,9 +918,7 @@
             <div>
               <h2 id="brand-heading">User-Generated.<br />Still On Brand.</h2>
               <p>
-                The challenge: how do you make user-generated content look on-brand? By building a
-                strict visual framework around the agency's core attributes, we ensured that even
-                user-created collages felt like polished agency marketing material.
+                The challenge: how do you make user-generated content look on-brand? By building a strict visual framework around the agency's core attributes, so even user-created collages felt like polished agency marketing material. MERGE's brand pairs two words with a plus, like Science + Soul, so every portrait gets a pair of its own. Mine is Curious + Creative.
               </p>
             </div>
             <img
@@ -954,8 +981,7 @@
           <p class="section-label">06 / Results</p>
           <h2 id="results-heading">The Wall in Action</h2>
           <p>
-            Each portrait generated in real-time, unique to the person who walked up. Every one
-            looks intentional.
+            Each portrait generated in real time, unique to the person who walked up. A side project that became an event experience, and a clear example of what MERGE means by storytelling + technology.
           </p>
 
           <div
@@ -1023,7 +1049,7 @@
             <ul>
               <li>
                 <strong>Studio Director</strong>
-                Dan Boene
+                Dan Boehne
               </li>
               <li>
                 <strong>Print Manager</strong>
