@@ -135,6 +135,12 @@ li {
 li {
   margin-left: 2em;
 }
+/* On phones the 2em indent ate a fifth of the line; lists sit flush with the tile text */
+@media (max-width: 600px) {
+  li {
+    margin-left: 0;
+  }
+}
 
 a {
   color: var(--dark-teal);
