@@ -120,7 +120,7 @@
   }
 }
 
-      .menu-animation-section {
+.menu-animation-section {
   width: 100%;
   min-height: 900px;
   padding: 60px 20px;
@@ -251,8 +251,7 @@
   margin: 0;
 }
 
-
-    /* Card labels were h3s; as paragraphs they keep the same tight type */
+/* Card labels were h3s; as paragraphs they keep the same tight type */
 .menu-card .card-title,
 .animated-card-duplicate .card-title {
   line-height: 1.2;
