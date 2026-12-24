@@ -22,7 +22,6 @@
     <script type="module" src="/src/js/site-core.js"></script>
     <link rel="stylesheet" href="/src/css/global.css" />
     <link rel="stylesheet" href="/src/css/decision-tree.css" />
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 
     <link rel="canonical" href="https://heathernew.com/work/decision-tree" />
     <meta property="og:type" content="website" />
@@ -71,7 +70,7 @@
           </p>
         </div>
         <div class="ds-page-hero__media" aria-hidden="true">
-          <div id="dt-grid-container"></div>
+          <div class="shape-field"></div>
         </div>
       </header>
 
@@ -281,155 +280,7 @@
     </main>
 
     <div id="footer-trigger"><load src="../src/partials/footer.html" /></div>
+    <script type="module" src="../src/js/shape-field.js"></script>
 
-    <script>
-      window.addEventListener('load', () => {
-        const container = document.getElementById('dt-grid-container');
-
-        const colorBehaviors = {
-          '#1BB1A5': 'vortex',
-          '#146068': 'implode',
-          '#F6B352': 'converge',
-          '#FF7500': 'scatter',
-          '#B2F81D': 'float',
-          '#E0E0E0': 'blink',
-          '#CCCCCC': 'flip',
-        };
-        const colors = Object.keys(colorBehaviors);
-        const sizeScales = [0.15, 0.35, 0.6, 0.9, 1.2];
-
-        let gridItems = [];
-        let cols = 0;
-        let rows = 0;
-        const radius = 180;
-        const shapeSize = 25;
-        const gridGap = 15;
-
-        function generateGrid() {
-          container.innerHTML = '';
-          gridItems = [];
-
-          const parent = container.parentElement;
-          const containerWidth = (parent.clientWidth || window.innerWidth / 2) - 40;
-          const containerHeight = (parent.clientHeight || window.innerHeight * 0.6) - 40;
-
-          cols = Math.floor(containerWidth / (shapeSize + gridGap));
-          rows = Math.floor(containerHeight / (shapeSize + gridGap));
-
-          container.style.width = `${cols * (shapeSize + gridGap)}px`;
-          container.style.height = `${rows * (shapeSize + gridGap)}px`;
-
-          for (let i = 0; i < cols * rows; i++) {
-            const wrapper = document.createElement('div');
-            wrapper.classList.add('dt-shape-wrapper');
-
-            const shape = document.createElement('div');
-            const isSquare = Math.random() > 0.85;
-            const scaleClass = sizeScales[Math.floor(Math.random() * sizeScales.length)];
-
-            shape.classList.add('dt-shape', isSquare ? 'square' : 'circle');
-            const itemColor = colors[Math.floor(Math.random() * colors.length)];
-            shape.style.backgroundColor = itemColor;
-
-            gsap.set(shape, { scale: scaleClass });
-
-            wrapper.appendChild(shape);
-            container.appendChild(wrapper);
-
-            gridItems.push({
-              el: shape,
-              isSquare,
-              baseScale: scaleClass,
-              colorHex: itemColor,
-              active: false,
-              cx: 0,
-              cy: 0,
-            });
-          }
-
-          calculateCenters();
-        }
-
-        function calculateCenters() {
-          gridItems.forEach((item) => {
-            const rect = item.el.getBoundingClientRect();
-            item.cx = rect.left + rect.width / 2;
-            item.cy = rect.top + rect.height / 2;
-          });
-        }
-
-        window.addEventListener('resize', () => {
-          clearTimeout(window.resizeTimer);
-          window.resizeTimer = setTimeout(generateGrid, 150);
-        });
-
-        generateGrid();
-
-        const handleMove = (x, y) => {
-          gridItems.forEach((item) => {
-            const dx = item.cx - x;
-            const dy = item.cy - y;
-            const dist = Math.sqrt(dx * dx + dy * dy);
-
-            if (dist < radius) {
-              const force = (radius - dist) / radius;
-              gsap.to(item.el, {
-                scale: item.baseScale + force * 1.5,
-                x: -dx * force * 0.4,
-                y: -dy * force * 0.4,
-                rotation: item.isSquare ? force * 90 : force * -45,
-                borderRadius: item.isSquare ? `${force * 50}%` : `${50 - force * 20}%`,
-                duration: 0.4,
-                ease: 'power2.out',
-                overwrite: 'auto',
-              });
-              item.active = true;
-            } else if (item.active) {
-              gsap.to(item.el, {
-                scale: item.baseScale,
-                x: 0,
-                y: 0,
-                rotation: 0,
-                borderRadius: item.isSquare ? '0%' : '50%',
-                duration: 0.8,
-                ease: 'elastic.out(1, 0.4)',
-                overwrite: 'auto',
-              });
-              item.active = false;
-            }
-          });
-        };
-
-        window.addEventListener('mousemove', (e) => handleMove(e.clientX, e.clientY));
-        window.addEventListener('touchmove', (e) => {
-          if (e.touches.length > 0) handleMove(e.touches[0].clientX, e.touches[0].clientY);
-        });
-
-        window.addEventListener('click', (e) => {
-          const clickX = e.clientX;
-          const clickY = e.clientY;
-
-          gridItems.forEach((item) => {
-            const dx = item.cx - clickX;
-            const dy = item.cy - clickY;
-            const dist = Math.sqrt(dx * dx + dy * dy);
-
-            const animProps = {
-              scale: item.baseScale + Math.max(0, 1 - dist / 300) * 1.2,
-              duration: 0.4,
-              ease: 'power2.out',
-              onComplete: () =>
-                gsap.to(item.el, {
-                  scale: item.baseScale,
-                  duration: 0.8,
-                  ease: 'elastic.out(1, 0.4)',
-                }),
-            };
-
-            if (Object.keys(animProps).length) gsap.to(item.el, animProps);
-          });
-        });
-      });
-    </script>
   </body>
 </html>
