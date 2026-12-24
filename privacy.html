@@ -19,7 +19,6 @@
     <meta name="apple-mobile-web-app-title" content="HeatherNew" />
     <link rel="manifest" href="/favicon/site.webmanifest" />
     <link rel="stylesheet" href="/src/css/global.css" />
-    <link rel="stylesheet" href="/src/css/template.css" />
 
     <link rel="canonical" href="https://heathernew.com/privacy" />
     <meta property="og:type" content="website" />
@@ -45,7 +44,7 @@
     />
     <meta name="twitter:image" content="https://heathernew.com/assets/heathernew-og.png" />
   </head>
-  <body id="template-page" class="page-template">
+  <body id="privacy-page">
     <a href="#main-content" class="skip-to-content">Skip to main content</a>
     <!--Nav Menu-->
     <header class="site-header">
@@ -53,177 +52,157 @@
     </header>
 
     <main id="main-content">
-      <!-- DEMO -->
-      <section id="tile-privacy-hero" class="section container">
-        <load src="/src/partials/hero-template.html" />
-      </section>
-
-      <!-- Intro STATEMENT -->
-      <section id="tile-privacy-intro" class="privacy-container">
-        <div class="privacy-intro">
-          <h1>Privacy Policy</h1>
-          <p class="last-updated">Last updated: Oct 6, 2026</p>
-          <p>
-            <strong>The Short Version:</strong> I don't sell your personal information. This site is
-            my portfolio, I just want to show you my work. The only data collected comes from Google
-            Analytics (to see if anyone actually visits) and third-party services like YouTube
-            embeds.
+      <header class="ds-page-hero">
+        <div class="ds-page-hero__text">
+          <p class="ds-page-hero__eyebrow">Last updated Oct 6, 2026</p>
+          <h1 class="ds-page-hero__title">Privacy Policy</h1>
+          <p class="ds-page-hero__subtitle">
+            The short version: I don't sell your personal information. This site is my portfolio, I
+            just want to show you my work. The only data collected comes from Google Analytics (to
+            see if anyone actually visits) and third-party services like YouTube embeds.
           </p>
         </div>
-      </section>
+        <div class="ds-page-hero__media ds-page-hero__media--contain">
+          <img src="/assets/patent-skate-mouse-hnew.png" alt="Patent-style drawing of the skate mouse beside a project flowchart" />
+        </div>
+      </header>
 
-      <!-- CHALLENGE -->
-      <section id="tile-privacy-content" class="section">
-        <div class="container">
-          <div id="tile-privacy-data-collection" class="privacy-section">
+      <div class="ds-page-body">
+        <nav aria-label="Breadcrumb">
+          <ol class="ds-breadcrumb">
+            <li><a href="/">Home</a></li>
+            <li aria-current="page">Privacy Policy</li>
+          </ol>
+        </nav>
+        <div class="ds-grid">
+          <article id="tile-privacy-policy" class="ds-tile ds-tone--white ds-span--full ds-tile--top">
+            <div class="ds-prose">
             <h2>What Information I Collect</h2>
 
             <h3>Directly from you</h3>
             <p>
-              Nothing, unless you use a contact form to email me. In that case, I receive your name,
-              email address, and message, but I don't store it in a database. It just sends me an
-              email.
+            Nothing, unless you use a contact form to email me. In that case, I receive your name,
+            email address, and message, but I don't store it in a database. It just sends me an
+            email.
             </p>
 
             <h3>Automatically</h3>
             <p>I use Google Analytics to collect basic traffic data:</p>
             <ul>
-              <li>Pages you visit</li>
-              <li>How long you stay</li>
-              <li>General location (city/country level, not your exact address)</li>
-              <li>Device type (desktop, mobile, etc.)</li>
-              <li>How you found the site (a search, a link, another website)</li>
+            <li>Pages you visit</li>
+            <li>How long you stay</li>
+            <li>General location (city/country level, not your exact address)</li>
+            <li>Device type (desktop, mobile, etc.)</li>
+            <li>How you found the site (a search, a link, another website)</li>
             </ul>
             <p>
-              Google Analytics <strong>uses cookies</strong> to tell one visit from another. I have
-              advertising features turned off, and I only use it to see if people are looking at my
-              work.
-              <a href="https://policies.google.com/privacy" target="_blank" rel="noopener"
-                >Google's Privacy Policy</a
-              >
+            Google Analytics <strong>uses cookies</strong> to tell one visit from another. I have
+            advertising features turned off, and I only use it to see if people are looking at my
+            work.
+            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener"
+            >Google's Privacy Policy</a
+            >
             </p>
             <p>
-              You get a choice. The cookie in the corner of the site lets you accept or say no
-              thanks, and if you are in the EU, the UK, or Switzerland, analytics cookies stay off
-              until you accept. Changed your mind?
-              <a href="#" data-cookie-settings>Open cookie settings</a>.
+            You get a choice. The cookie in the corner of the site lets you accept or say no
+            thanks, and if you are in the EU, the UK, or Switzerland, analytics cookies stay off
+            until you accept. Changed your mind?
+            <a href="#" data-cookie-settings>Open cookie settings</a>.
             </p>
-          </div>
-
-          <div id="tile-privacy-third-party" class="privacy-section">
             <h2>Third-Party Services</h2>
 
             <h3>Google Fonts</h3>
             <p>
-              I use Google Fonts to make the site look nice. When you load the site, your browser
-              requests these fonts from Google's servers.
-              <a href="https://policies.google.com/privacy" target="_blank" rel="noopener"
-                >Google's Privacy Policy</a
-              >
+            I use Google Fonts to make the site look nice. When you load the site, your browser
+            requests these fonts from Google's servers.
+            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener"
+            >Google's Privacy Policy</a
+            >
             </p>
 
             <h3>YouTube</h3>
             <p>
-              If I embed videos, they're loaded from YouTube (using privacy-enhanced mode when
-              possible). YouTube may set cookies and collect data.
-              <a href="https://policies.google.com/privacy" target="_blank" rel="noopener"
-                >YouTube's Privacy Policy</a
-              >
+            If I embed videos, they're loaded from YouTube (using privacy-enhanced mode when
+            possible). YouTube may set cookies and collect data.
+            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener"
+            >YouTube's Privacy Policy</a
+            >
             </p>
 
             <h3>CodePen</h3>
             <p>
-              Some projects are embedded from CodePen. They may collect basic usage data.
-              <a
-                href="https://blog.codepen.io/documentation/privacy-policy/"
-                target="_blank"
-                rel="noopener"
-                >CodePen's Privacy Policy</a
-              >
+            Some projects are embedded from CodePen. They may collect basic usage data.
+            <a
+            href="https://blog.codepen.io/documentation/privacy-policy/"
+            target="_blank"
+            rel="noopener"
+            >CodePen's Privacy Policy</a
+            >
             </p>
 
             <h3>CDNs (Content Delivery Networks)</h3>
             <p>
-              I use CDNs to load JavaScript libraries faster. These are just file delivery services,
-              they don't track you.
+            I use CDNs to load JavaScript libraries faster. These are just file delivery services,
+            they don't track you.
             </p>
-          </div>
-
-          <div id="tile-privacy-local-storage" class="privacy-section">
             <h2>Data Stored on Your Device</h2>
 
             <h3>LocalStorage (Game Scores)</h3>
             <p>
-              If you play any mini-games on this site, your scores are saved in your browser's local
-              storage, on your device, not my server. I never see this data. You can clear it
-              anytime by clearing your browser data.
+            If you play any mini-games on this site, your scores are saved in your browser's local
+            storage, on your device, not my server. I never see this data. You can clear it
+            anytime by clearing your browser data.
             </p>
-          </div>
-
-          <div id="tile-privacy-security" class="privacy-section">
             <h2>Security</h2>
             <p>
-              This site uses HTTPS encryption (via SiteGround) to protect any data transmitted
-              between your browser and my server. But honestly, there's not much to protect since
-              I'm not collecting anything.
+            This site uses HTTPS encryption (via SiteGround) to protect any data transmitted
+            between your browser and my server. But honestly, there's not much to protect since
+            I'm not collecting anything.
             </p>
-          </div>
-
-          <div id="tile-privacy-rights" class="privacy-section">
             <h2>Your Rights</h2>
             <p>You have the right to:</p>
             <ul>
-              <li>Ask what data I have about you (spoiler: probably none)</li>
-              <li>Request deletion of any data</li>
-              <li>
-                Opt out of analytics with the cookie settings above, or with
-                <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener"
-                  >Google's opt-out browser add-on</a
-                >
-              </li>
+            <li>Ask what data I have about you (spoiler: probably none)</li>
+            <li>Request deletion of any data</li>
+            <li>
+            Opt out of analytics with the cookie settings above, or with
+            <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener"
+            >Google's opt-out browser add-on</a
+            >
+            </li>
             </ul>
             <p>
-              Since I'm not storing your data, there's not much to delete. But if you email me and
-              want that conversation deleted, just let me know.
+            Since I'm not storing your data, there's not much to delete. But if you email me and
+            want that conversation deleted, just let me know.
             </p>
-          </div>
-
-          <div id="tile-privacy-external-links" class="privacy-section">
             <h2>External Links</h2>
             <p>
-              My site links to other websites (like LinkedIn, project demos, client work). I'm not
-              responsible for their privacy practices, check their policies if you're concerned.
+            My site links to other websites (like LinkedIn, project demos, client work). I'm not
+            responsible for their privacy practices, check their policies if you're concerned.
             </p>
-          </div>
-
-          <div id="tile-privacy-changes" class="privacy-section">
             <h2>Changes to This Policy</h2>
             <p>
-              If I change how I handle privacy (like adding new features), I'll update this page and
-              note the date at the top.
+            If I change how I handle privacy (like adding new features), I'll update this page and
+            note the date at the top.
             </p>
-          </div>
-
-          <div id="tile-privacy-questions" class="privacy-section">
             <h2>Questions?</h2>
             <p>
-              Email me: <a href="mailto:contact@heathernew.com">contact@heathernew.com</a><br />
-              Or find me on
-              <a href="https://linkedin.com/in/newheather" target="_blank" rel="noopener"
-                >LinkedIn</a
-              >
+            Email me: <a href="mailto:contact@heathernew.com">contact@heathernew.com</a><br />
+            Or find me on
+            <a href="https://linkedin.com/in/newheather" target="_blank" rel="noopener"
+            >LinkedIn</a
+            >
             </p>
-          </div>
-
-          <footer id="tile-privacy-footer">
+            <hr />
             <p>
-              <strong>That's it.</strong> No legalese, no hidden tracking, no selling your data.
-              Just a portfolio site.
+            <strong>That's it.</strong> No legalese, no hidden tracking, no selling your data.
+            Just a portfolio site.
             </p>
             <p><a href="/">← Back to heathernew.com</a></p>
-          </footer>
+            </div>
+          </article>
         </div>
-      </section>
+      </div>
     </main>
 
     <div id="footer-trigger"><load src="/src/partials/footer.html" /></div>
