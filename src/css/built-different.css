@@ -1187,3 +1187,65 @@
   pointer-events: auto;
 }
 /*Tshirt Section*/
+
+
+/* ===== Built Different case study page =====
+   Grid, tiles, hero, breadcrumb, metadata, quotes and credits are design
+   system components (src/css/components). Below: only this page's pieces. */
+body#built-different-page { background-color: var(--surface-page); }
+.list-clean { list-style: none; line-height: 2; font-size: 0.9375rem; }
+
+/* Hero media: a field of dots and squares masked to the MERGE M */
+.bd-hero { max-width: 1800px; margin: 0 auto; }
+.bd-hero-visual {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  -webkit-mask: url('/assets/merge-m.svg') center / auto 80% no-repeat;
+  mask: url('/assets/merge-m.svg') center / auto 80% no-repeat;
+}
+#bd-grid-container { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; width: 100%; height: 100%; gap: var(--grid-gap); }
+.bd-shape-wrapper { position: relative; width: var(--shape-size); height: var(--shape-size); display: flex; justify-content: center; align-items: center; }
+.bd-shape { width: 100%; height: 100%; position: absolute; transform-origin: center center; }
+.bd-shape.circle { border-radius: 50%; }
+.bd-shape.square { border-radius: 0; }
+@media (max-width: 767px) { .bd-hero-visual { display: none; } }
+
+/* Left column: intro and CRO quote stacked, a 1px grid line between */
+.bd-stack { display: flex; flex-direction: column; gap: 1px; }
+.bd-intro { flex: 1; justify-content: flex-start; }
+.bd-intro .ds-project-meta { margin: var(--space-5) 0 var(--space-6); }
+.bd-intro p { margin-bottom: var(--space-5); }
+.bd-visit { margin: var(--space-2) 0 var(--space-6); }
+.bd-stack .ds-testimonial { min-height: 0; }
+@media (min-width: 1024px) {
+  .bd-intro .ds-project-meta { grid-template-columns: repeat(2, 1fr); }
+}
+
+.bd-center { justify-content: center; }
+.bd-top { justify-content: flex-start; }
+.bd-top p { margin-bottom: var(--space-6); }
+
+/* 404 screenshot, tilted; clipped so it never spills on phones */
+.bd-404-visual { align-items: center; justify-content: center; overflow: hidden; }
+.web-thumb-tilted { width: 100%; transform: rotate(-12deg) scale(1.1); margin-top: 2rem; }
+@media (max-width: 767px) { .web-thumb-tilted { transform: rotate(-12deg) scale(0.92); } }
+
+.bd-tshirt { min-height: 800px; }
+@media (max-width: 767px) { .bd-tshirt { min-height: 420px; } }
+
+/* Embeds: the mergeworld demo, Flappy M, and the ERG coins */
+#section-mergeworld-container { width: 100%; height: 100%; position: relative; display: block; }
+#container-mergeworld { height: 100%; width: 100%; display: flex; flex-direction: column; justify-content: center; background: #f8fdfc; }
+#section-flappym-container { width: 100%; height: 100%; display: block; }
+#container-flappym { width: 100%; height: 100%; min-height: 450px; background: var(--dark-gray); border-top: none; }
+#section-erg-container { width: 100%; height: 100%; min-height: 600px; display: block; }
+#erg-canvas-container { width: 100%; height: 100%; min-height: 500px; background: #fff; }
+.bd-erg-intro { padding: var(--space-tile) var(--space-tile) 0; }
+.bd-erg-intro .ds-tile__title { margin-bottom: var(--space-4); }
+
+#container-mergeworld .marketing-column { display: none; }
+#container-mergeworld .page-container { display: block; height: 100%; width: 100%; }
+#container-mergeworld .demo-column { padding: 0; height: 100%; width: 100%; display: flex; flex-direction: column; justify-content: center; }
+#container-mergeworld .demo-container { max-width: none; border-radius: 0; border: none; box-shadow: none; height: 100%; display: flex; flex-direction: column; justify-content: center; background: transparent; }
+#container-mergeworld .control-bar { margin: 1rem auto; width: 90%; }
+#container-mergeworld [data-stage] { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+#container-mergeworld [data-stage].visible { opacity: 1; transform: translateY(0); }
