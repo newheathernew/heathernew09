@@ -1,0 +1,10 @@
+<!-- Organisms / Testimonial. Args: layout (tile, pull, split), tone, span (quarter, half, three-quarter, full), quote, author, role -->
+<figure class="ds-testimonial ds-testimonial--{=$layout} ds-tone--{=$tone} ds-span--{=$span}">
+  <div class="ds-testimonial__mark" aria-hidden="true"></div>
+  <blockquote class="ds-testimonial__quote">{=$quote}</blockquote>
+  <figcaption>
+    <span class="ds-testimonial__author">{=$author}</span>
+    <span class="ds-testimonial__role">{=$role}</span>
+  </figcaption>
+  <div class="ds-testimonial__mark ds-testimonial__mark--end" aria-hidden="true"></div>
+</figure>

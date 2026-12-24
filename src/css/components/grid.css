@@ -1,0 +1,34 @@
+/* Grid: one baseplate everywhere, written phone first.
+   The plate is ink with a 1px gap, so tiles never draw borders; the lines
+   are the gaps showing through. 1 column on phones, 2 from md, 8 from lg. */
+
+.ds-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: minmax(240px, auto);
+  gap: 1px;
+  width: 100%;
+  max-width: 1400px;
+  margin-inline: auto;
+  background: var(--border-strong);
+  border: 1px solid var(--border-strong);
+}
+/* A tile always fills its column, never more: a tile with an aspect ratio
+   is not stretched by the grid, so its 240px minimum height set its width */
+.ds-grid > * { min-width: 0; width: 100%; }
+
+@media (min-width: 768px) {
+  .ds-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ds-grid > * { grid-column: span 2; }
+  .ds-grid > .ds-span--quarter { grid-column: span 1; }
+}
+
+@media (min-width: 1024px) {
+  .ds-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .ds-grid > *,
+  .ds-grid > .ds-span--quarter { grid-column: span 2; }
+  .ds-grid > .ds-span--half { grid-column: span 4; }
+  .ds-grid > .ds-span--three-quarter { grid-column: span 6; }
+  .ds-grid > .ds-span--full { grid-column: span 8; }
+  .ds-grid > .ds-span--tall { grid-row: span 2; }
+}

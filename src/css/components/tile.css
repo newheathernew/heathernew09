@@ -1,0 +1,55 @@
+/* Organisms / Tile: label, title, body and an optional arrow link.
+   Add a tone class for color: <article class="ds-tile ds-tone--teal">. */
+
+.ds-tile {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 240px;
+  padding: var(--space-tile);
+  background-color: var(--ds-bg, var(--surface-page));
+  color: var(--ds-ink, var(--text-heading));
+  text-decoration: none;
+}
+
+.ds-tile__meta {
+  margin: 0 0 var(--space-3);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.ds-tile__title {
+  margin: 0 0 var(--space-4);
+  font-size: 2rem;
+  font-weight: var(--font-weight-extrabold);
+  line-height: 1.125;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+  color: inherit;
+}
+
+.ds-tile__body {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.625;
+}
+
+.ds-tile__link {
+  display: inline-block;
+  font-size: 1.5rem;
+  font-weight: var(--font-weight-extrabold);
+  text-decoration: none;
+  color: inherit;
+}
+.ds-tile__link span { display: inline-block; transition: transform var(--duration-slow) var(--ease-out); }
+.ds-tile:hover .ds-tile__link span,
+.ds-tile__link:hover span { transform: translateX(10px); }
+
+@media (min-width: 1024px) {
+  .ds-tile__title { font-size: 2.5rem; line-height: 1.1; }
+}

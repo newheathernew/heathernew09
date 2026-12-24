@@ -77,6 +77,9 @@
   --space-8: 4rem; /* 64px */
   --space-9: 6rem; /* 96px */
   --space-10: 8rem; /* 128px */
+  --space-tile-wide: 2.5rem; /* 40px, Figma space/tile-wide */
+  /* Tile padding: 24px on phones up to 40px on wide tiles */
+  --space-tile: clamp(var(--space-5), 3vw, var(--space-tile-wide));
 
   /* Radius */
   --radius-sm: 4px;

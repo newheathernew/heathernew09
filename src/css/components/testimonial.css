@@ -1,0 +1,69 @@
+/* Organisms / Testimonial: layouts Tile, Pull, Split; any tone.
+   Quotes are always color blocks: no white or outlined version.
+   The quote mark is the site's blocky mark, colored by the tone accent. */
+
+.ds-testimonial {
+  --ds-mark-size: 48px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  margin: 0;
+  padding: var(--space-8) var(--space-tile);
+  background-color: var(--ds-bg, var(--dark-teal));
+  color: var(--ds-ink, var(--text-on-dark));
+}
+
+.ds-testimonial__mark {
+  width: var(--ds-mark-size);
+  height: var(--ds-mark-size);
+  background-color: var(--ds-accent, var(--lime));
+  -webkit-mask: url("data:image/svg+xml,%3Csvg width='265' height='266' viewBox='0 0 265 266' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M82.8125 66.5C55.4779 66.5 33.125 88.9373 33.125 116.375V199.5H115.938V116.375H49.6875C49.6875 97.9316 64.4385 83.125 82.8125 83.125V66.5ZM198.75 66.5C171.415 66.5 149.062 88.9373 149.062 116.375V199.5H231.875V116.375H165.625C165.625 97.9316 180.376 83.125 198.75 83.125V66.5ZM49.6875 133H99.375V182.875H49.6875V133ZM165.625 133H215.312V182.875H165.625V133Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg width='265' height='266' viewBox='0 0 265 266' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M82.8125 66.5C55.4779 66.5 33.125 88.9373 33.125 116.375V199.5H115.938V116.375H49.6875C49.6875 97.9316 64.4385 83.125 82.8125 83.125V66.5ZM198.75 66.5C171.415 66.5 149.062 88.9373 149.062 116.375V199.5H231.875V116.375H165.625C165.625 97.9316 180.376 83.125 198.75 83.125V66.5ZM49.6875 133H99.375V182.875H49.6875V133ZM165.625 133H215.312V182.875H165.625V133Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.ds-testimonial__quote {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: var(--font-weight-extrabold);
+  line-height: 1.25;
+  letter-spacing: -0.5px;
+}
+
+.ds-testimonial__author {
+  display: block;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: var(--font-weight-extrabold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.ds-testimonial__role { display: block; font-size: 0.875rem; font-weight: 400; }
+
+/* Tile: a grid tile with marks at two corners */
+.ds-testimonial--tile {
+  --ds-mark-size: 60px;
+  min-height: 280px;
+  justify-content: space-between;
+  padding: var(--space-tile);
+}
+.ds-testimonial--tile .ds-testimonial__mark { position: absolute; top: var(--space-5); left: var(--space-5); }
+.ds-testimonial__mark--end { display: none; }
+.ds-testimonial--tile .ds-testimonial__mark--end { display: block; top: auto; left: auto; right: var(--space-5); bottom: var(--space-5); transform: rotate(180deg); }
+.ds-testimonial--tile .ds-testimonial__quote { padding-top: var(--space-7); font-size: 1.125rem; font-weight: var(--font-weight-bold); line-height: 1.4; letter-spacing: 0; }
+
+/* Split: mark and attribution in a side column from lg */
+.ds-testimonial--split { --ds-mark-size: 64px; }
+.ds-testimonial--split .ds-testimonial__quote { font-size: 1.25rem; font-weight: var(--font-weight-bold); line-height: 1.5; }
+
+
+@media (min-width: 1024px) {
+  .ds-testimonial--pull .ds-testimonial__quote { font-size: 2rem; line-height: 1.25; }
+  .ds-testimonial--split {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    column-gap: var(--space-8);
+    align-items: start;
+  }
+  .ds-testimonial--split .ds-testimonial__quote { grid-column: 2; grid-row: 1 / span 2; font-size: 1.5rem; }
+}

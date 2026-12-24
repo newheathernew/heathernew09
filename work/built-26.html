@@ -42,313 +42,6 @@
       content="BUILT 26: a three-station NFC networking experience for MERGE's executive gathering at Salamander Resort. Archetype quiz, Pour &amp; Pair wine pairings, and personalized campfire stories."
     />
     <meta name="twitter:image" content="https://heathernew.com/assets/built26/tm-pour-pair-station.jpg" />
-    <style>
-      :root {
-        --border: 1px solid var(--text-dark);
-        --maroon: #3b1413;
-      }
-
-      body {
-        background-color: #f4f4f4;
-      }
-
-      /* ─── HERO ─────────────────────────────────────────── */
-      .page-hero {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        width: 100%;
-        max-width: 1800px;
-        margin: 0 auto;
-        min-height: 600px;
-      }
-      .hero-title-block {
-        padding: 7vw 4vw 5vw;
-        background: transparent; /* blends with the page bg */
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-      }
-      .hero-visual-block {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        overflow: hidden;
-        min-height: 600px;
-      }
-      @media (max-width: 900px) {
-        .page-hero {
-          grid-template-columns: 1fr;
-          min-height: 0;
-        }
-        /* Chart plus legend needs its natural height; a fixed box clipped it. */
-        .hero-visual-block {
-          min-height: 0;
-          height: auto;
-          overflow: visible;
-          padding: 1rem 0 3rem;
-        }
-      }
-      .hero-title-block h1 {
-        font-size: clamp(2.5rem, 8vw, 8rem);
-        line-height: 0.85;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: -0.04em;
-        margin-bottom: 2rem;
-        max-width: 8ch;
-      }
-      .hero-title-block .subtitle {
-        font-size: clamp(1rem, 1.8vw, 1.4rem);
-        font-weight: 500;
-        line-height: 1.5;
-        max-width: 900px;
-        color: var(--text-dark);
-      }
-
-      /* ─── BAUHAUS GRID ─────────────────────────────────── */
-      .portfolio-section {
-        padding: 0 4vw 4vw 4vw;
-        background-color: #f4f4f4;
-        display: flex;
-        justify-content: center;
-      }
-      .bauhaus-grid {
-        display: grid;
-        grid-template-columns: repeat(8, 1fr);
-        grid-auto-rows: auto;
-        width: 100%;
-        max-width: 1400px;
-        border-top: 1px solid #000;
-        border-left: var(--border);
-        background: #f4f4f4;
-      }
-      .b-tile {
-        container-type: inline-size;
-        border-right: var(--border);
-        border-bottom: var(--border);
-        padding: 2.5rem;
-        position: relative;
-        overflow: hidden;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        transition:
-          background-color 0.4s ease,
-          color 0.4s ease;
-        min-height: 240px;
-      }
-      .b-tile h2 {
-        font-size: clamp(1.8rem, 3vw, 2.5rem);
-        font-weight: 800;
-        line-height: 1.1;
-        margin-bottom: 1rem;
-        letter-spacing: -1px;
-      }
-      .b-tile h3 {
-        font-size: 1.25rem;
-        font-weight: 700;
-        margin-bottom: 0.5rem;
-      }
-      .b-tile .meta {
-        font-size: 0.75rem;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 0.12em;
-        margin-bottom: 0.5rem;
-        display: block;
-      }
-
-      .span-col-1 {
-        grid-column: span 2;
-      }
-      .span-col-2 {
-        grid-column: span 4;
-      }
-      .span-col-3 {
-        grid-column: span 6;
-      }
-      .span-col-4 {
-        grid-column: span 8;
-      }
-      .span-row-2 {
-        grid-row: span 2;
-      }
-
-      .span-col-2-5 {
-        grid-column: span 5;
-      }
-      .span-col-1-5 {
-        grid-column: span 3;
-      }
-
-      /* Compound selector (not just .bg-maroon) so this reliably beats
-         global.css's .b-tile { --tile-bg: var(--light-gray) } default —
-         equal-specificity single-class selectors are order-dependent, and
-         Vite's production build loads global.css's <link> AFTER this
-         page's own inline <style> regardless of their order in source
-         (opposite of dev mode), which was silently resetting this tile
-         back to light gray live while looking correct in dev. */
-      .b-tile.bg-maroon {
-        --tile-bg: var(--maroon);
-        --tile-text: #fff;
-        background-color: var(--tile-bg);
-        color: var(--tile-text);
-      }
-
-      .img-tile {
-        padding: 0;
-        display: block;
-      }
-      .img-tile img,
-      .img-tile video {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-        transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
-      }
-      .img-tile:hover img {
-        transform: scale(1.04);
-      }
-
-      .list-clean {
-        list-style: none;
-        line-height: 2;
-        font-size: 0.9375rem;
-      }
-      .testimonial-quote {
-        font-size: clamp(1.1rem, 1.8vw, 1.4rem);
-        font-style: italic;
-        font-weight: 500;
-        line-height: 1.3;
-        margin-bottom: 1.5rem;
-      }
-      .quote-icon {
-        background-color: var(--quote-color, var(--lime));
-        mask-image: url("data:image/svg+xml,%3Csvg width='265' height='266' viewBox='0 0 265 266' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M82.8125 66.5C55.4779 66.5 33.125 88.9373 33.125 116.375V199.5H115.938V116.375H49.6875C49.6875 97.9316 64.4385 83.125 82.8125 83.125V66.5ZM198.75 66.5C171.415 66.5 149.062 88.9373 149.062 116.375V199.5H231.875V116.375H165.625C165.625 97.9316 180.376 83.125 198.75 83.125V66.5ZM49.6875 133H99.375V182.875H49.6875V133ZM165.625 133H215.312V182.875H165.625V133Z' fill='%23FF7500'/%3E%3C/svg%3E");
-        mask-size: contain;
-        mask-repeat: no-repeat;
-        -webkit-mask-image: url("data:image/svg+xml,%3Csvg width='265' height='266' viewBox='0 0 265 266' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M82.8125 66.5C55.4779 66.5 33.125 88.9373 33.125 116.375V199.5H115.938V116.375H49.6875C49.6875 97.9316 64.4385 83.125 82.8125 83.125V66.5ZM198.75 66.5C171.415 66.5 149.062 88.9373 149.062 116.375V199.5H231.875V116.375H165.625C165.625 97.9316 180.376 83.125 198.75 83.125V66.5ZM49.6875 133H99.375V182.875H49.6875V133ZM165.625 133H215.312V182.875H165.625V133Z' fill='%23FF7500'/%3E%3C/svg%3E");
-        -webkit-mask-size: contain;
-        -webkit-mask-repeat: no-repeat;
-        width: 60px;
-        height: 60px;
-        position: absolute;
-      }
-      .quote-icon.top {
-        top: 1.5rem;
-        left: 1.5rem;
-      }
-      .quote-icon.bottom {
-        bottom: 1.5rem;
-        right: 1.5rem;
-        transform: rotate(180deg);
-      }
-      .quote-text {
-        font-size: 1.125rem;
-        line-height: 1.4;
-        font-weight: 700;
-        margin-bottom: 2rem;
-        padding: 3rem 1rem 0;
-      }
-      .quote-author {
-        font-size: 0.8125rem;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-        margin-top: auto;
-        padding: 0 1rem 1rem;
-      }
-      .quote-author::before {
-        content: '';
-      }
-
-      .fireball-quiz-container {
-        width: 100%;
-        max-width: 600px;
-        aspect-ratio: 1/1;
-        position: relative;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-
-      /* Gallery Bauhaus Blend */
-      .gallery {
-        gap: 0 !important;
-        border-top: var(--border);
-        border-left: var(--border);
-        margin-top: 0 !important;
-      }
-      .gallery-item {
-        border-radius: 0 !important;
-        border-right: var(--border);
-        border-bottom: var(--border);
-      }
-      .gallery-item img {
-        border-radius: 0 !important;
-      }
-      .gallery-item.horizontal.threehoriz {
-        grid-column: span 3;
-      }
-
-      @media (max-width: 1100px) {
-        .bauhaus-grid {
-          grid-template-columns: repeat(2, 1fr);
-        }
-        .span-col-1,
-        .span-col-2,
-        .span-col-3,
-        .span-col-4,
-        .span-col-2-5,
-        .span-col-1-5 {
-          grid-column: span 2;
-        }
-      }
-      @media (max-width: 768px) {
-        #fireball .grid-2,
-        .sensory-container,
-        .gallery {
-          grid-template-columns: 1fr !important;
-        }
-        #sensory-text,
-        #sensory-spec {
-          grid-column: 1 / -1 !important;
-        }
-        .bauhaus-grid > *,
-        .span-col-1,
-        .span-col-2,
-        .span-col-3,
-        .span-col-4,
-        .span-col-2-5,
-        .span-col-1-5,
-        .gallery-item.horizontal,
-        .gallery-item.horizontal.threehoriz {
-          grid-column: 1 / -1 !important;
-        }
-        .span-row-2,
-        .gallery-item.vertical {
-          grid-row: auto !important;
-        }
-        .fireball-quiz-container {
-          max-width: 100% !important;
-          width: 100% !important;
-        }
-        .b-tile {
-          min-width: 0 !important;
-          max-width: 100% !important;
-          box-sizing: border-box;
-        }
-        .b-tile img,
-        .b-tile video,
-        .img-tile img,
-        .img-tile video {
-          max-width: 100% !important;
-          height: auto !important;
-          object-fit: cover;
-        }
-      }
-    </style>
 
   </head>
   <body id="built26-page" class="page-template">
@@ -358,17 +51,17 @@
     </header>
 
     <main id="main-content">
-      <div class="page-hero">
-        <div class="hero-title-block">
-          <h1 class="built-logo"><img src="/assets/built26/built-26-logo.svg" alt="MERGE BUILT 26" width="877" height="252" /></h1>
-          <p class="subtitle">
+      <div class="ds-page-hero built26-hero">
+        <div class="ds-page-hero__text">
+          <h1 class="ds-page-hero__title built-logo"><img src="/assets/built26/built-26-logo.svg" alt="MERGE BUILT 26" width="877" height="252" /></h1>
+          <p class="ds-page-hero__subtitle">
             One badge, three experiences: an NFC networking experience for MERGE's executive
             gathering at Salamander Resort, from a welcome quiz to a wine pairing to a campfire
             tale that knew your name. I took it from a concept to microcontroller prototypes to
             the scaled build, then ran it on site as the concierge.
           </p>
         </div>
-        <div class="hero-visual-block">
+        <div class="ds-page-hero__media">
           <figure class="built26-donut">
             <div class="donut-stage">
               <canvas aria-hidden="true"></canvas>
@@ -389,40 +82,33 @@
         </div>
       </div>
 
-      <div class="portfolio-section">
-        <!-- Breadcrumb placeholder: Heather is choosing the final design. -->
-        <nav class="breadcrumb-cell" aria-label="Breadcrumb">
-          <ol>
-            <li><a href="/">Home</a></li>
-            <li><a href="/work/">Work</a></li>
-            <li aria-current="page">BUILT 26</li>
-          </ol>
-        </nav>
-        <div class="bauhaus-grid">
+      <div class="built26-body">
+        <load src="../src/partials/components/breadcrumb.html" section="Work" section_href="/work/" title="BUILT 26" />
+        <div class="ds-grid">
           <!-- HERO ROW: IMAGE + 2x2 META -->
-          <div id="tile-built26-intro" class="b-tile img-tile span-col-2 span-row-2">
+          <div id="tile-built26-intro" class="ds-image-tile ds-span--half ds-span--tall">
             <img src="/assets/built26/tm-welcome-tap.jpg" alt="A guest touching the framed set of archetype pins beside a welcome touchscreen and Scan Badge Here reader" />
           </div>
-          <div id="tile-built26-client" class="b-tile bg-white span-col-1">
-            <span class="meta">Client</span>
+          <div id="tile-built26-client" class="ds-tile ds-tone--white ds-span--quarter">
+            <span class="ds-tile__meta">Client</span>
             <p><strong>MERGE</strong></p>
           </div>
-          <div id="tile-built26-event" class="b-tile bg-yellow span-col-1">
-            <span class="meta">Event</span>
+          <div id="tile-built26-event" class="ds-tile ds-tone--yellow ds-span--quarter">
+            <span class="ds-tile__meta">Event</span>
             <p><strong>BUILT 2026, Salamander Resort</strong></p>
           </div>
-          <div id="tile-built26-role" class="b-tile bg-dark-teal span-col-1">
-            <span class="meta">Role</span>
+          <div id="tile-built26-role" class="ds-tile ds-tone--dark-teal ds-span--quarter">
+            <span class="ds-tile__meta">Role</span>
             <p><strong>Creative Technologist: UX, software, hardware</strong></p>
           </div>
-          <div id="tile-built26-dates" class="b-tile bg-light-gray span-col-1">
-            <span class="meta">Dates</span>
+          <div id="tile-built26-dates" class="ds-tile ds-tone--light-gray ds-span--quarter">
+            <span class="ds-tile__meta">Dates</span>
             <p><strong>November 1 to 4, 2026</strong></p>
           </div>
 
           <!-- CHALLENGE -->
-          <div id="tile-built26-challenge" class="b-tile bg-orange span-col-4">
-            <h2>A Networking Event Like None Other</h2>
+          <div id="tile-built26-challenge" class="ds-tile ds-tone--orange ds-span--full">
+            <h2 class="ds-tile__title">A Networking Event Like None Other</h2>
             <p style="max-width: 920px; font-size: 1.1875rem; line-height: 1.6">
               MERGE wanted the gathering to connect people in thoughtful ways. Executives have
               seen every conference trick, so for BUILT's second year the technology
@@ -430,27 +116,21 @@
               start talking, stay invisible with no data leaving the room, and hold up for four
               days in a resort with no IT desk.
             </p>
-            <a
-              href="https://merge.ai/built2026"
-              target="_blank"
-              rel="noopener"
-              class="arrow-link"
-              style="color: var(--text-dark)"
-              >See BUILT 2026 on merge.ai <span>→</span></a
+            <a href="https://merge.ai/built2026" target="_blank" rel="noopener" class="ds-tile__link">See BUILT 2026 on merge.ai <span>→</span></a
             >
           </div>
 
           <!-- STATION 1 -->
-          <div id="tile-built26-station1" class="b-tile bg-white span-col-2">
+          <div id="tile-built26-station1" class="ds-tile ds-tone--white ds-span--half">
             <img class="station-icon" src="/assets/built26/hi-icon.png" alt="" width="72" height="68" />
-            <h2>Station 1: Welcome Registration</h2>
+            <h2 class="ds-tile__title">Station 1: Welcome Registration</h2>
             <p>
               Guests tap their badge, get greeted by first name, and answer five quick questions
               written for their role. Their answers reveal one of six archetypes, from The Spark
               to The Connector to The Maker.
             </p>
           </div>
-          <div class="b-tile img-tile span-col-2">
+          <div class="ds-image-tile ds-span--half">
             <img
               src="/assets/built26/tm-welcome-quiz.jpg"
               alt="A guest answering the welcome quiz on a touchscreen, badge resting on the Scan Badge Here reader, with the framed archetype pins beside it"
@@ -459,8 +139,8 @@
           </div>
 
           <!-- THE LOGIC -->
-          <div id="tile-built26-logic" class="b-tile bg-dark-teal span-col-2">
-            <h2>Getting to Know Our Attendees</h2>
+          <div id="tile-built26-logic" class="ds-tile ds-tone--dark-teal ds-span--half">
+            <h2 class="ds-tile__title">Getting to Know Our Attendees</h2>
             <p>
               We started from a base set of five questions, then rewrote them for each attendee's
               title and discipline, so a CMO and a chief medical officer each answered in their own
@@ -477,7 +157,7 @@
               point you toward someone worth meeting.
             </p>
           </div>
-          <div id="tile-built26-pairs" class="b-tile bg-white span-col-2">
+          <div id="tile-built26-pairs" class="ds-tile ds-tone--white ds-span--half">
             <h3>Built to Meet Each Other</h3>
             <p>
               We paired archetypes by personality, so opposites with something to trade found each
@@ -510,15 +190,15 @@
           </div>
 
           <!-- STATION 2 -->
-          <figure id="tile-built26-receipt" class="b-tile span-col-2 receipt-tile">
+          <figure id="tile-built26-receipt" class="ds-image-tile ds-span--half receipt-tile">
             <img
               src="/assets/built26/pour-pair-receipt.png"
               alt="Pour and Pair receipt with the MERGE Built logo: Hi, Phillip. Great choice with the Chardonnay, we hope you like it. You're: The Connector. Seek out: The Maker. Ask them: Who is the most fascinating person you've met here, and why did they stand out? What is a subtle detail about this gathering that most people seem to be missing?"
               loading="lazy"
             />
           </figure>
-          <div id="tile-built26-station2" class="b-tile bg-yellow span-col-2 has-photo">
-            <h2>Station 2: Pour &amp; Pair</h2>
+          <div id="tile-built26-station2" class="ds-tile ds-tone--yellow ds-span--half has-photo">
+            <h2 class="ds-tile__title">Station 2: Pour &amp; Pair</h2>
             <p>
               A tap pours a wine matched to your archetype and prints a receipt: who you are, who
               to seek out, and two questions to ask them. Come back for another glass and it sends
@@ -530,16 +210,16 @@
           </div>
 
           <!-- STATION 2 PHOTOS -->
-          <div class="b-tile img-tile span-col-2 photo-row">
+          <div class="ds-image-tile ds-span--half photo-row">
             <img src="/assets/built26/tm-pour-pair-receipt-print.jpg" alt="A guest tearing off her Pour and Pair receipt as it prints, beside the station touchscreen" loading="lazy" />
           </div>
-          <div class="b-tile img-tile span-col-2 photo-row">
+          <div class="ds-image-tile ds-span--half photo-row">
             <img src="/assets/built26/tm-pour-pair-conversation.jpg" alt="Heather New laughing with Stephanie Trunzo, CEO of MERGE, beside the Pour and Pair station under the patio heaters" loading="lazy" style="object-position: center 30%" />
           </div>
 
           <!-- STATION 3 -->
-          <div id="tile-built26-station3" class="b-tile bg-maroon built-pattern span-col-2">
-            <h2>Station 3: Toasty Tales</h2>
+          <div id="tile-built26-station3" class="ds-tile built-pattern ds-span--half">
+            <h2 class="ds-tile__title">Station 3: Toasty Tales</h2>
             <p>
               At the bonfire, a tap plays a campy, spooky story over the speaker. It knows your
               name, your title and your archetype, and builds the scare around what your archetype
@@ -562,7 +242,7 @@
             </button>
             <audio class="story-audio" src="/assets/built26/heather-toasty-tale.mp3" preload="none"></audio>
           </div>
-          <div class="b-tile img-tile span-col-1" style="background: #000">
+          <div class="ds-image-tile ds-span--quarter" style="--ds-bg: #000">
             <video
               controls
               playsinline
@@ -573,7 +253,7 @@
               <source src="/assets/built26/toasty-tales.mp4" type="video/mp4" />
             </video>
           </div>
-          <figure id="tile-built26-remote" class="b-tile span-col-1 toasty-remote">
+          <figure id="tile-built26-remote" class="ds-image-tile ds-span--quarter toasty-remote">
             <img
               src="/assets/built26/toasty-tales-remote.jpg"
               alt="Toasty Tales remote on a phone: buttons for What is Toasty Tales?, Play one for the group, I dare you, Warm up, Welcome, Something in the trees, Did you hear that?, What was that?, T-t-t-toasty, plus Stop and Replay story"
@@ -586,16 +266,16 @@
           </figure>
 
           <!-- STATION 3 PHOTOS -->
-          <div class="b-tile img-tile span-col-2 photo-row">
+          <div class="ds-image-tile ds-span--half photo-row">
             <img src="/assets/built26/tm-fireside-wide.jpg" alt="The bonfire circle at night in front of the Salamander Resort clubhouse, guests in Adirondack chairs around the fire pit" loading="lazy" />
           </div>
-          <div class="b-tile img-tile span-col-2 photo-row">
+          <div class="ds-image-tile ds-span--half photo-row">
             <img src="/assets/built26/tm-fireside-story.jpg" alt="Guests wrapped in blankets around the fire pit as a host stands by the fireside speaker" loading="lazy" />
           </div>
 
           <!-- TAILORING THE STORIES -->
-          <div id="tile-built26-tailoring" class="b-tile bg-yellow span-col-2">
-            <h2>Every Story Knew Your World</h2>
+          <div id="tile-built26-tailoring" class="ds-tile ds-tone--yellow ds-span--half">
+            <h2 class="ds-tile__title">Every Story Knew Your World</h2>
             <p>
               Before the event, I sorted every registered attendee into one of eight disciplines
               using their title and the event team's guest list. That bucket shaped two things:
@@ -617,7 +297,7 @@
               <div><b>216</b><span>stories</span></div>
             </div>
           </div>
-          <div id="tile-built26-disciplines" class="b-tile bg-white span-col-2">
+          <div id="tile-built26-disciplines" class="ds-tile ds-tone--white ds-span--half">
             <h3>The Eight Disciplines</h3>
             <ul class="discipline-chips">
               <li>Executive &amp; Brand Strategy</li>
@@ -629,7 +309,7 @@
               <li>Media, Publishing &amp; Industry Voices</li>
               <li>Account, Partnership &amp; Delivery</li>
             </ul>
-            <span class="meta" style="margin-top: 1.5rem">Example: Digital, Technology &amp; AI</span>
+            <span class="ds-tile__meta" style="margin-top: 1.5rem">Example: Digital, Technology &amp; AI</span>
             <p><strong>"What technology and AI issue keeps you up at night?"</strong></p>
             <ul class="list-clean keeps-answers">
               <li>Democratizing agentic AI across enterprise workflows while preserving governance</li>
@@ -640,8 +320,8 @@
           </div>
 
           <!-- PROCESS + FLEET -->
-          <div id="tile-built26-process" class="b-tile bg-light-gray span-col-2 span-row-2">
-            <h2>The Decisions That Mattered</h2>
+          <div id="tile-built26-process" class="ds-tile ds-tone--light-gray ds-span--half ds-span--tall">
+            <h2 class="ds-tile__title">The Decisions That Mattered</h2>
             <ul class="list-clean decision-list">
               <li>
                 <strong>Prototype to persuade.</strong> I built the quiz logic as a Lovable.dev demo
@@ -667,10 +347,10 @@
               </li>
             </ul>
           </div>
-          <div class="b-tile img-tile span-col-2">
+          <div class="ds-image-tile ds-span--half">
             <img src="/assets/built26/fireside-enclosure-open.jpg" alt="A fireside station opened up on top of a Sonos Move: the lid lifted to show the PN532 NFC reader mounted underneath, wired down to a Raspberry Pi 5 inside the printed enclosure" loading="lazy" style="object-position: center 4%" />
           </div>
-          <div id="tile-built26-fleet" class="b-tile bg-dark-teal span-col-2">
+          <div id="tile-built26-fleet" class="ds-tile ds-tone--dark-teal ds-span--half">
             <h3>The Fleet</h3>
             <ul class="list-clean">
               <li><strong>7 Raspberry Pis</strong> I sourced, provisioned and programmed, each with a PN532 NFC reader I soldered onto custom-length cables for the scan pads</li>
@@ -684,13 +364,13 @@
           </div>
 
           <!-- PROCESS: THE FLEET LAID OUT -->
-          <div class="b-tile img-tile span-col-4 wide-photo">
+          <div class="ds-image-tile ds-span--full wide-photo">
             <img src="/assets/built26/tech-tabletop.jpg" alt="The whole build laid out on a table around a laptop: Raspberry Pis, red PN532 NFC readers, power supplies and cables, a touchscreen showing Welcome, an LCD reading Station 3, the router and a coffee mug" loading="lazy" />
           </div>
 
           <!-- FIRESIDE ENCLOSURE SKETCH -->
-          <div id="tile-built26-enclosure" class="b-tile bg-white span-col-2">
-            <h2>A Scan Point on Top of the Speaker</h2>
+          <div id="tile-built26-enclosure" class="ds-tile ds-tone--white ds-span--half">
+            <h2 class="ds-tile__title">A Scan Point on Top of the Speaker</h2>
             <p>
               The fireside stations had to hide a Raspberry Pi and an NFC reader without turning the
               Sonos Move into a gadget. I sketched an enclosure that sits on top of the speaker and 3D printed it:
@@ -710,7 +390,7 @@
               </li>
             </ul>
           </div>
-          <figure class="b-tile img-tile span-col-2 sketch-tile">
+          <figure class="ds-image-tile ds-span--half sketch-tile">
             <img
               src="/assets/built26/fireside-enclosure-sketch.jpg"
               alt="Hand sketch of the fireside enclosure: a round box with a Scan Here lid sitting on a Sonos Move, with labeled views of the speaker top, the box bottom's curved cutout, the lid underside with a PN532 mount and fitting rim, and the inside of the box with a Raspberry Pi, a 5V power cord exit and a dome for finger gaps"
@@ -719,7 +399,7 @@
           </figure>
 
           <!-- SCAN SPOTS: 3D MODEL -->
-          <div class="b-tile img-tile span-col-2">
+          <div class="ds-image-tile ds-span--half">
             <img
               src="/assets/built26/scan-spot-model.jpg"
               alt="Slicer screenshot of the Scan Badge Here cap: a dark square with a starburst holding the horseshoe M mark and raised Scan Badge Here lettering, split into three filament parts"
@@ -727,8 +407,8 @@
               style="object-position: right center"
             />
           </div>
-          <div id="tile-built26-scanspots" class="b-tile bg-yellow span-col-2">
-            <h2>Custom Scan Spots</h2>
+          <div id="tile-built26-scanspots" class="ds-tile ds-tone--yellow ds-span--half">
+            <h2 class="ds-tile__title">Custom Scan Spots</h2>
             <p>
               A bare NFC reader is just a circuit board, so I modeled a cap for each one with the
               event's horseshoe mark and a clear "Scan Badge Here." Each cap prints as three parts
@@ -738,74 +418,69 @@
           </div>
 
           <!-- RESULTS -->
-          <div id="tile-built26-results" class="b-tile bg-lime span-col-4">
-            <div class="stat-row">
-              <div><div class="stat-num">216</div><p>personal stories</p></div>
-              <div><div class="stat-num">48</div><p>Toasty Tales plays in one night</p></div>
-              <div><div class="stat-num">79</div><p>completed profiles</p></div>
-              <div><div class="stat-num">21</div><p>Pour &amp; Pair taps</p></div>
+          <div id="tile-built26-results" class="ds-tile ds-tone--lime ds-span--full">
+            <div class="ds-stat-band">
+              <div class="ds-stat"><span class="ds-stat__number">216</span><span class="ds-stat__label">personal stories</span></div>
+              <div class="ds-stat"><span class="ds-stat__number">48</span><span class="ds-stat__label">Toasty Tales plays in one night</span></div>
+              <div class="ds-stat"><span class="ds-stat__number">79</span><span class="ds-stat__label">completed profiles</span></div>
+              <div class="ds-stat"><span class="ds-stat__number">21</span><span class="ds-stat__label">Pour &amp; Pair taps</span></div>
             </div>
           </div>
-          <div
-            class="b-tile span-col-2"
-            style="background-color: #666666; color: #fff; --quote-color: var(--dark-teal); position: relative"
-          >
-            <div class="quote-icon top"></div>
-            <div class="quote-text">"It felt personal and engaging from the moment I arrived."</div>
-            <div class="quote-author">BUILT 2026 attendee</div>
-            <div class="quote-icon bottom"></div>
-          </div>
-          <div
-            class="b-tile bg-dark-teal span-col-2"
-            style="color: #fff; --quote-color: var(--lime); position: relative"
-          >
-            <div class="quote-icon top"></div>
-            <div class="quote-text">
-              "I loved the moments created to network. They were intentional but not forced."
-            </div>
-            <div class="quote-author">BUILT 2026 attendee</div>
-            <div class="quote-icon bottom"></div>
-          </div>
+          <load
+            src="../src/partials/components/testimonial.html"
+            layout="tile"
+            tone="mid-gray"
+            span="half"
+            quote="“It felt personal and engaging from the moment I arrived.”"
+            author="BUILT 2026 attendee"
+            role=""
+          />
+          <load
+            src="../src/partials/components/testimonial.html"
+            layout="tile"
+            tone="dark-teal"
+            span="half"
+            quote="“I loved the moments created to network. They were intentional but not forced.”"
+            author="BUILT 2026 attendee"
+            role=""
+          />
 
           <!-- THE EVENT -->
-          <div class="b-tile img-tile span-col-2">
+          <div class="ds-image-tile ds-span--half">
             <img src="/assets/built26/keynote.jpg" alt="Stephanie Trunzo on the BUILT stage in front of the backlit MERGE Built sign" loading="lazy" />
           </div>
-          <div
-            id="tile-built26-ceo-quote"
-            class="b-tile bg-orange span-col-2"
-            style="color: #fff; --quote-color: var(--maroon, #3b1413); position: relative"
-          >
-            <div class="quote-icon top"></div>
-            <div class="quote-text">
-              "Human connection can be strengthened through intelligent technology."
-            </div>
-            <div class="quote-author">Stephanie Trunzo, CEO, MERGE</div>
-            <div class="quote-icon bottom"></div>
-          </div>
+          <load
+            src="../src/partials/components/testimonial.html"
+            layout="tile"
+            tone="orange"
+            span="half"
+            quote="“Human connection can be strengthened through intelligent technology.”"
+            author="Stephanie Trunzo, CEO, MERGE"
+            role=""
+          />
 
           <!-- DETAILS -->
-          <div class="b-tile img-tile span-col-1"><img src="/assets/built26/tm-horseshoes.jpg" alt="Gold chocolate horseshoes with the MERGE M, wrapped in cellophane and gold ribbon" loading="lazy" /></div>
+          <div class="ds-image-tile ds-span--quarter"><img src="/assets/built26/tm-horseshoes.jpg" alt="Gold chocolate horseshoes with the MERGE M, wrapped in cellophane and gold ribbon" loading="lazy" /></div>
           <!-- Panel photo shows three speakers besides Stephanie: confirm with MERGE before publishing -->
-          <div class="b-tile img-tile span-col-1"><img src="/assets/built26/built-panel.jpg" alt="A BUILT panel discussion on stage, four speakers in white armchairs" loading="lazy" /></div>
-          <div class="b-tile img-tile span-col-1"><img src="/assets/built26/resort-horse.jpg" alt="A horse at the paddock fence at Salamander Resort on a clear autumn afternoon" loading="lazy" /></div>
-          <div class="b-tile img-tile span-col-1"><img src="/assets/built26/resort-fog.jpg" alt="Morning fog over the autumn trees and grounds at Salamander Resort" loading="lazy" /></div>
+          <div class="ds-image-tile ds-span--quarter"><img src="/assets/built26/built-panel.jpg" alt="A BUILT panel discussion on stage, four speakers in white armchairs" loading="lazy" /></div>
+          <div class="ds-image-tile ds-span--quarter"><img src="/assets/built26/resort-horse.jpg" alt="A horse at the paddock fence at Salamander Resort on a clear autumn afternoon" loading="lazy" /></div>
+          <div class="ds-image-tile ds-span--quarter"><img src="/assets/built26/resort-fog.jpg" alt="Morning fog over the autumn trees and grounds at Salamander Resort" loading="lazy" /></div>
 
-          <div class="b-tile img-tile span-col-1"><img src="/assets/built26/tm-archetype-pins.jpg" alt="The framed set of six archetype pins" loading="lazy" /></div>
-          <div class="b-tile img-tile span-col-1"><img src="/assets/built26/tm-m-sign.jpg" alt="A teal MERGE M sign on a stake along an autumn path" loading="lazy" /></div>
-          <div class="b-tile img-tile span-col-1"><img src="/assets/built26/tm-fireside-blanket.jpg" alt="A folded Built blanket on a side table by the fire pit" loading="lazy" /></div>
-          <div class="b-tile img-tile span-col-1"><img src="/assets/built26/tm-flatlay.jpg" alt="Flat lay of the BUILT 26 kit: archetype pins, a gold horseshoe, a Built card and a MERGE card on a gray wool throw" loading="lazy" /></div>
+          <div class="ds-image-tile ds-span--quarter"><img src="/assets/built26/tm-archetype-pins.jpg" alt="The framed set of six archetype pins" loading="lazy" /></div>
+          <div class="ds-image-tile ds-span--quarter"><img src="/assets/built26/tm-m-sign.jpg" alt="A teal MERGE M sign on a stake along an autumn path" loading="lazy" /></div>
+          <div class="ds-image-tile ds-span--quarter"><img src="/assets/built26/tm-fireside-blanket.jpg" alt="A folded Built blanket on a side table by the fire pit" loading="lazy" /></div>
+          <div class="ds-image-tile ds-span--quarter"><img src="/assets/built26/tm-flatlay.jpg" alt="Flat lay of the BUILT 26 kit: archetype pins, a gold horseshoe, a Built card and a MERGE card on a gray wool throw" loading="lazy" /></div>
 
           <!-- GROUP -->
-          <div class="b-tile img-tile span-col-4 group-photo">
+          <div class="ds-image-tile ds-span--full group-photo">
             <img src="/assets/built26/tm-group.jpg" alt="The BUILT 2026 group on stage in front of the backlit MERGE Built sign" loading="lazy" />
           </div>
 
           <!-- CREDITS -->
-          <div id="tile-built26-credits" class="b-tile bg-white span-col-4">
-            <span class="meta">Credits</span>
-            <div class="credits-cols">
-              <div>
+          <div id="tile-built26-credits" class="ds-tile ds-tone--white ds-span--full">
+            <span class="ds-tile__meta">Credits</span>
+            <div class="ds-credits"><div class="ds-credits__columns">
+              <div class="ds-credits__group">
                 <h3>Scan Station Alpha</h3>
                 <ul class="list-clean">
                   <li><strong>Creative Technologist (UX, software, hardware):</strong> Heather New</li>
@@ -813,7 +488,7 @@
                   <li><strong>Copy Editing:</strong> Allison Martin</li>
                 </ul>
               </div>
-              <div>
+              <div class="ds-credits__group">
                 <h3>BUILT 2026</h3>
                 <ul class="list-clean">
                   <li><strong>Host:</strong> Stephanie Trunzo, CEO, MERGE</li>
@@ -828,15 +503,21 @@
                 </ul>
               </div>
             </div>
-            <p class="asset-disclosure">
+            <p class="ds-credits__disclosure">
               Event photography by Taylor Mickal Photography. Photos, video and audio have
               individual credits within the team listed above. For IP
               and usage rights, email <a href="mailto:contact@heathernew.com">contact@heathernew.com</a>
             </p>
-            <nav class="built-series" aria-label="More MERGE work">
-              <a href="/work/generative-portrait-wall"><span>Year one · BUILT 2025</span>&larr; Generative Portrait Wall</a>
-              <a href="/work/built-different"><span>More MERGE work</span>The Modular Website &rarr;</a>
-            </nav>
+            </div>
+            <load
+              src="../src/partials/components/project-pager.html"
+              prev_href="/work/generative-portrait-wall"
+              prev_label="← Year one · BUILT 2025"
+              prev_title="Generative Portrait Wall"
+              next_href="/work/built-different"
+              next_label="More MERGE work →"
+              next_title="The Modular Website"
+            />
           </div>
         </div>
       </div>

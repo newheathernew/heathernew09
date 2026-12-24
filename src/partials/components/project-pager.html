@@ -1,0 +1,11 @@
+<!-- Molecules / Project pager. Args: prev_href, prev_label, prev_title, next_href, next_label, next_title -->
+<nav class="ds-pager" aria-label="More projects">
+  <a class="ds-pager__link" href="{=$prev_href}">
+    <span class="ds-pager__label">{=$prev_label}</span>
+    <span class="ds-pager__title">{=$prev_title}</span>
+  </a>
+  <a class="ds-pager__link ds-pager__link--next" href="{=$next_href}">
+    <span class="ds-pager__label">{=$next_label}</span>
+    <span class="ds-pager__title">{=$next_title}</span>
+  </a>
+</nav>
