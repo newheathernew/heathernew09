@@ -1208,35 +1208,6 @@ body#built-different-page {
   -webkit-mask: url('/assets/merge-m.svg') center / auto 80% no-repeat;
   mask: url('/assets/merge-m.svg') center / auto 80% no-repeat;
 }
-#bd-grid-container {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-content: center;
-  width: 100%;
-  height: 100%;
-  gap: var(--grid-gap);
-}
-.bd-shape-wrapper {
-  position: relative;
-  width: var(--shape-size);
-  height: var(--shape-size);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.bd-shape {
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  transform-origin: center center;
-}
-.bd-shape.circle {
-  border-radius: 50%;
-}
-.bd-shape.square {
-  border-radius: 0;
-}
 @media (max-width: 767px) {
   .bd-hero-visual {
     display: none;
