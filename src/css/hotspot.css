@@ -5,11 +5,6 @@
 #galliprant-page {
   background-color: var(--surface-page);
 }
-.list-clean {
-  list-style: none;
-  line-height: 2;
-  font-size: 0.9375rem;
-}
 
 /* Hero: the flame rises from the media box's floor; on phones it sits
    above the title in a shorter box */
@@ -44,16 +39,11 @@
 .hs-measure {
   max-width: 800px;
 }
-.hs-center {
-  align-items: center;
-  justify-content: center;
-}
-/* The fire and smoke animations draw at 180% of the quiz, so clip them */
+/* The quiz is an Embed tile, which clips its 180% fire and smoke animations */
 .hs-maroon {
   --ds-bg: #3b1413;
   --ds-ink: #fff;
   padding: var(--space-4);
-  overflow: hidden;
 }
 .hs-play-label {
   align-items: center;

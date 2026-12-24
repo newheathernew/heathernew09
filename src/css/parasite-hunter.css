@@ -7,11 +7,6 @@
 body#parasite-page {
   background-color: var(--surface-page);
 }
-.list-clean {
-  list-style: none;
-  line-height: 2;
-  font-size: 0.9375rem;
-}
 
 /* ─── 3D hero ───
    parasite-3d.css sets the scene, logo scale, counter and the hero height
@@ -108,21 +103,6 @@ html {
   align-items: flex-start;
   gap: 1.5rem;
 }
-.ph-facts {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.5rem 3rem;
-  margin: 0;
-  font-size: 0.875rem;
-  font-weight: 700;
-}
-.ph-facts dt {
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-.ph-facts dd {
-  margin: 0;
-}
 .ph-phone {
   align-items: center;
   justify-content: center;
@@ -131,16 +111,6 @@ html {
 }
 .ph-link-sm {
   font-size: 1.1875rem;
-}
-.ph-center {
-  align-items: center;
-  justify-content: center;
-}
-.ph-center-v {
-  justify-content: center;
-}
-.ph-top {
-  justify-content: flex-start;
 }
 .ph-measure {
   max-width: 700px;
@@ -166,31 +136,10 @@ html {
 .ph-tall-min {
   min-height: 400px;
 }
-.ph-statement {
-  max-width: 1000px;
-  font-size: clamp(1.1rem, 2.2vw, 1.8rem);
-  font-weight: 800;
-  line-height: 1.4;
-}
-.ph-statement-sm {
-  font-size: 0.9375rem;
-  font-weight: 700;
-  line-height: 1.4;
-}
 .ph-aside {
   margin-top: 1.5rem;
   font-size: 0.9375rem;
   font-style: italic;
-}
-/* Stats on colored tiles take the tile's ink */
-.ph-stat {
-  --ds-stat-color: currentColor;
-}
-.ph-stat .ds-stat__number {
-  font-size: clamp(3rem, 6vw, 5rem);
-}
-.ph-stat p {
-  font-size: 0.875rem;
 }
 
 /* Character cards */

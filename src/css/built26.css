@@ -5,11 +5,6 @@
 body#built26-page {
   background-color: var(--surface-page);
 }
-.list-clean {
-  list-style: none;
-  line-height: 2;
-  font-size: 0.9375rem;
-}
 
 /* Hero: the event logo is the title, the archetype donut is the media.
    The donut needs its natural height, so the media box never clips it. */
