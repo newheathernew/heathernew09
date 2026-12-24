@@ -69,3 +69,28 @@
     line-height: 1.1;
   }
 }
+
+/* Linked tiles: the whole tile is the link. Nothing recolors on hover;
+   the link text underlines and the arrow slides. */
+a.ds-tile,
+a.ds-tile:hover,
+a.ds-tile:visited,
+a.ds-image-tile,
+a.ds-image-tile:hover {
+  color: var(--ds-ink, var(--text-heading));
+  text-decoration: none;
+  cursor: pointer;
+}
+a.ds-tile:hover .ds-tile__link,
+a.ds-tile:focus-visible .ds-tile__link,
+a.ds-image-tile:hover .ds-image-tile__caption,
+a.ds-image-tile:focus-visible .ds-image-tile__caption {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+}
+a.ds-tile:focus-visible,
+a.ds-image-tile:focus-visible {
+  outline: 3px solid var(--text-dark);
+  outline-offset: 3px;
+}
