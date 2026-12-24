@@ -1,0 +1,116 @@
+/* Mouse + Skate (field note). Hero, breadcrumb, grid, tiles, facts and embed
+   are design system components (src/css/components); this file holds the
+   wordmark, display headlines, the prompt callouts and multi-image tiles. */
+
+body#skate-mouse-page {
+  background-color: var(--surface-page);
+}
+
+.sm-wordmark-line {
+  display: block;
+}
+
+/* Section headlines that run larger than a tile title */
+.sm-display {
+  font-size: clamp(2rem, 4vw, 4rem);
+  line-height: 1;
+}
+.sm-measure {
+  max-width: 80ch;
+}
+
+/* Heather's own prompts, quoted */
+.sm-quote {
+  font-size: 1.1875rem;
+  font-style: italic;
+  font-weight: var(--font-weight-semibold, 600);
+  line-height: 1.4;
+}
+.sm-prompt {
+  padding: var(--space-4);
+  border-radius: 4px;
+  background: var(--text-dark);
+  color: var(--yellow);
+  font-size: 0.9375rem;
+  font-style: italic;
+  line-height: 1.4;
+}
+.sm-prompt strong {
+  display: block;
+  margin-bottom: var(--space-1);
+  color: #fff;
+  font-style: normal;
+}
+
+/* Image tiles that keep the picture's own height instead of cropping */
+.ds-image-tile.sm-natural img {
+  height: auto;
+  object-fit: contain;
+}
+
+/* Three draft renders side by side; stacked on phones */
+.ds-image-tile.sm-trio {
+  flex-direction: row;
+  align-items: center;
+  gap: 1px;
+}
+.ds-image-tile.sm-trio img {
+  flex: 1;
+  min-width: 0;
+  height: auto;
+  object-fit: contain;
+}
+@media (max-width: 767px) {
+  .ds-image-tile.sm-trio {
+    flex-direction: column;
+  }
+}
+
+/* Two screenshots, one above the other */
+.ds-image-tile.sm-stack {
+  display: flex;
+  flex-direction: column;
+}
+.ds-image-tile.sm-stack img {
+  height: 50%;
+}
+
+.sm-timeline {
+  display: block;
+  width: 100%;
+  border-radius: 8px;
+}
+.sm-specs dd {
+  font-size: 1.5rem;
+}
+
+.sm-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Back to top: a leaf of the brand shape */
+.sm-leaf {
+  width: 80px;
+  height: 80px;
+  margin-bottom: var(--space-6);
+  border-radius: 50% 0 50% 50%;
+  background-color: var(--text-dark);
+}
+#tile-mouse-back-top .ds-tile__link {
+  margin-top: auto;
+}
+.sm-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+}
+.sm-links .ds-tile__link {
+  color: var(--lime);
+  font-size: 1.1875rem;
+}
+.sm-links .ds-tile__link + .ds-tile__link {
+  color: var(--yellow);
+}

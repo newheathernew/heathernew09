@@ -1,0 +1,93 @@
+/* Red Lens Reveal (field note). Hero, breadcrumb, grid and tiles are design
+   system components (src/css/components); this file holds the lens
+   experience: the paw prints, the red window and its frame. */
+
+body#elanco-page {
+  background-color: var(--surface-page);
+}
+
+.lens-intro { max-width: 40rem; margin-bottom: 1.5rem; }
+.lens-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem 2rem;
+  padding: 1rem 0 2rem;
+  background: #fff;
+}
+.paw {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: none;
+  transform: rotate(var(--tilt));
+  border-radius: 12px;
+}
+.paw:focus-visible { outline: 3px solid var(--dark-teal, #146068); outline-offset: 6px; }
+.paw svg { display: block; width: 100%; max-width: 260px; margin: 0 auto; }
+.paw-msg {
+  fill: #5fd9e0;
+  font-family: Manrope, sans-serif;
+  font-weight: 700;
+}
+.paw-decoy {
+  fill: none;
+  stroke: #5fd9e0;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.paw-veil { opacity: 0.62; }
+/* The card has no background of its own: the frame is a thick border around
+   an empty hole, and the red window in that hole multiplies with the page. */
+.lens-card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 190px;
+  padding: 14px 14px 46px;
+  pointer-events: none;
+  opacity: 0;
+  filter: none;
+}
+.has-lens .lens-card { opacity: 1; }
+.lens-card.is-gliding { transition: left 0.35s ease, top 0.35s ease; }
+.lens-window {
+  height: 120px;
+  background: #ff0000;
+  mix-blend-mode: multiply;
+}
+.lens-frame {
+  position: absolute;
+  inset: 0;
+  border: 14px solid #12163a;
+  border-bottom-width: 46px;
+  border-radius: 6px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+.lens-label {
+  position: absolute;
+  left: 0;
+  bottom: -38px;
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.125rem;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.lens-stage:not(:hover) .paw { cursor: pointer; }
+@media (hover: none) { .paw { cursor: pointer; } }
+.more-links { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; font-size: 1.5rem; font-weight: 800; }
+.more-links a { color: inherit; }
+@media (max-width: 900px) {
+  .lens-stage { grid-template-columns: repeat(2, 1fr); gap: 2rem 1.25rem; }
+}
+@media (max-width: 600px) {
+  .lens-card { width: 150px; padding: 10px 10px 40px; }
+  .lens-frame { border-width: 10px; border-bottom-width: 40px; }
+  .lens-label { bottom: -33px; font-size: 1rem; }
+  .lens-window { height: 96px; }
+}
+.more-links a:hover {
+  text-decoration: underline;
+}

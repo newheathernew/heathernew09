@@ -20,310 +20,7 @@
     <meta name="apple-mobile-web-app-title" content="HeatherNew" />
     <link rel="manifest" href="/favicon/site.webmanifest" />
     <link rel="stylesheet" href="../src/css/global.css" />
-    <style>
-      :root {
-        /* global.css's shared body/footer rules reference --bg-color — see
-           built-different.html's session notes on why this must be defined
-           here even though this page also sets its own literal body color. */
-        --bg-color: #f4f4f4;
-        --border: 1px solid var(--text-dark);
-      }
-
-      body {
-        background-color: #f4f4f4;
-      }
-
-      /* ─── HERO ─────────────────────────────────────────── */
-      .hero-title-block {
-        width: 100%;
-        padding: 7vw 4vw 5vw;
-        background: #f4f4f4;
-      }
-      .hero-title-block h1 {
-        font-size: clamp(2.5rem, 8vw, 8rem);
-        line-height: 0.85;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: -0.04em;
-        margin-bottom: 2rem;
-        max-width: 12ch;
-      }
-      .hero-title-block .subtitle {
-        font-size: clamp(1rem, 1.8vw, 1.4rem);
-        font-weight: 500;
-        line-height: 1.5;
-        max-width: 900px;
-        color: var(--text-dark);
-      }
-
-      /* ─── BAUHAUS GRID ─────────────────────────────────── */
-      .portfolio-section {
-        padding: 0;
-        background-color: #f4f4f4;
-        display: flex;
-        justify-content: center;
-      }
-      .bauhaus-grid {
-        display: grid;
-        grid-template-columns: repeat(8, 1fr);
-        grid-auto-rows: auto;
-        width: 100%;
-        max-width: 1400px;
-        border-top: 1px solid #000;
-        border-left: var(--border);
-        background: #f4f4f4;
-      }
-      .b-tile {
-        container-type: inline-size;
-        border-right: var(--border);
-        border-bottom: var(--border);
-        padding: 2.5rem;
-        position: relative;
-        overflow: hidden;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        transition:
-          background-color 0.4s ease,
-          color 0.4s ease;
-        min-height: 240px;
-      }
-      .b-tile h2 {
-        font-size: clamp(1.8rem, 3vw, 2.5rem);
-        font-weight: 800;
-        line-height: 1.1;
-        margin-bottom: 1rem;
-        letter-spacing: -1px;
-      }
-      .b-tile h3 {
-        font-size: 1.25rem;
-        font-weight: 700;
-        margin-bottom: 0.5rem;
-      }
-      .b-tile .meta {
-        font-size: 0.75rem;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 0.12em;
-        margin-bottom: 0.5rem;
-        display: block;
-      }
-
-      .span-col-1 {
-        grid-column: span 2;
-      }
-      .span-col-2 {
-        grid-column: span 4;
-      }
-      .span-col-3 {
-        grid-column: span 6;
-      }
-      .span-col-4 {
-        grid-column: span 8;
-      }
-      .span-row-2 {
-        grid-row: span 2;
-      }
-      .span-col-1-5 {
-        grid-column: span 3;
-      }
-      .span-col-2-5 {
-        grid-column: span 5;
-      }
-
-      .img-tile {
-        padding: 0;
-        display: block;
-      }
-      .img-tile img,
-      .img-tile video {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-        transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
-      }
-      .img-tile:hover img {
-        transform: scale(1.04);
-      }
-
-      .pull-quote {
-        font-size: clamp(1.2rem, 2.5vw, 2.2rem);
-        font-weight: 800;
-        line-height: 1.1;
-        letter-spacing: -0.02em;
-      }
-      /* Phones: a 38px quote beside an 80px quote mark left "understanding"
-         wider than the space; size it to fit (inline style needs !important). */
-      @media (max-width: 768px) {
-        #tile-roadshow-quote .pull-quote {
-          font-size: 1.625rem !important;
-          min-width: 0;
-        }
-        #tile-roadshow-quote > div > div:first-child {
-          width: 52px !important;
-          height: 52px !important;
-        }
-        #tile-roadshow-quote > div {
-          gap: 1rem !important;
-        }
-      }
-      .story-text {
-        font-size: 1.125rem;
-        line-height: 1.6;
-      }
-
-      /* Sticker Styles */
-      .sticker {
-        width: 85%;
-        height: auto;
-        margin: auto;
-        filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.2));
-        transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-      }
-      .sticker:hover {
-        transform: scale(1.1) rotate(0deg) !important;
-      }
-
-      /* Swatch Sequential Animation */
-      .fan-gif {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-        opacity: 0;
-        transition: opacity 0.3s ease;
-      }
-      .fan-gif.active {
-        opacity: 1;
-      }
-
-      /* Birdhouse Container */
-      .birdhouse {
-        background: var(--teal);
-        position: relative;
-        overflow: hidden;
-        cursor: crosshair;
-        padding: 0 !important;
-        min-height: 240px;
-      }
-      .birdhouse-instructions {
-        position: absolute;
-        bottom: 15px;
-        width: 100%;
-        text-align: center;
-        font-size: 0.6875rem;
-        color: rgba(255, 255, 255, 0.9);
-        pointer-events: none;
-        font-weight: 800;
-        text-transform: uppercase;
-        z-index: 10;
-        letter-spacing: 0.1em;
-      }
-      .flying-bird {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 96px;
-        height: 96px;
-        margin-left: -48px;
-        margin-top: -48px;
-        pointer-events: none;
-        will-change: transform;
-        filter: drop-shadow(0 10px 5px rgba(0, 0, 0, 0.1));
-      }
-      .bird {
-        width: 100%;
-        height: 100%;
-        background-repeat: no-repeat;
-        background-position: left center;
-        background-size: 864px 96px;
-        animation: playBird 0.4s steps(9) infinite;
-        transition: transform 0.2s ease-out;
-      }
-      .color-default,
-      .color-orange {
-        background-image: url('https://studio.heather.codes/images/bird-orange.png');
-      }
-      .color-purple {
-        background-image: url('https://studio.heather.codes/images/bird-orange.png');
-        filter: hue-rotate(240deg) saturate(1.5);
-      }
-      .color-green {
-        background-image: url('https://studio.heather.codes/images/bird-orange.png');
-        filter: hue-rotate(100deg) saturate(2);
-      }
-      @keyframes playBird {
-        100% {
-          background-position: -864px;
-        }
-      }
-
-      /* Iframe (16:9 LOCKED) */
-      .game-iframe-container {
-        width: 100%;
-        aspect-ratio: 16/9;
-        min-height: 400px;
-        border: none;
-        background: #000;
-        display: block;
-      }
-
-      @media (max-width: 900px) {
-        .game-iframe-container {
-          min-height: 300px;
-        }
-      }
-
-      .cta-button {
-        display: inline-block;
-        padding: 1.2rem 2.5rem;
-        background: var(--text-dark);
-        color: #fff;
-        text-transform: uppercase;
-        font-weight: 800;
-        text-decoration: none;
-        letter-spacing: 0.1em;
-        transition: all 0.3s ease;
-        border: 2px solid var(--text-dark);
-      }
-      .cta-button:hover {
-        background: transparent;
-        color: var(--text-dark);
-        transform: translateY(-3px);
-      }
-
-      @media (max-width: 1100px) {
-        .bauhaus-grid {
-          grid-template-columns: repeat(2, 1fr);
-        }
-        .span-col-1,
-        .span-col-2,
-        .span-col-3,
-        .span-col-4,
-        .span-col-1-5,
-        .span-col-2-5 {
-          grid-column: span 2;
-        }
-      }
-      @media (max-width: 768px) {
-        .bauhaus-grid {
-          grid-template-columns: 1fr;
-        }
-        .span-col-1,
-        .span-col-2,
-        .span-col-3,
-        .span-col-4,
-        .span-col-1-5,
-        .span-col-2-5 {
-          grid-column: span 1;
-        }
-        .span-row-2 {
-          grid-row: span 1;
-        }
-      }
-    </style>
+    <link rel="stylesheet" href="../src/css/which-swatch.css" />
 
     <link rel="canonical" href="https://heathernew.com/field-notes/which-swatch" />
     <meta property="og:type" content="website" />
@@ -350,7 +47,7 @@
     <meta name="twitter:image" content="https://heathernew.com/assets/og/studio-roadshow.jpg" />
     <meta name="twitter:image:alt" content="A vintage teal van on a winding road with the line Thank you for being a Van of MERGE Studio" />
   </head>
-  <body id="roadshow-page" class="page-template">
+  <body id="roadshow-page">
     <a href="#main-content" class="skip-to-content">Skip to main content</a>
 
     <header class="site-header">
@@ -358,182 +55,117 @@
     </header>
 
     <main id="main-content">
-      <div class="hero-title-block">
-        <h1>Which Swatch</h1>
-        <p class="subtitle">
-          A high-velocity hexcode trivia game built to engage the MERGE Chicago office during the
-          week-long vendor Roadshow.
-        </p>
-      </div>
+      <header class="ds-page-hero ws-hero">
+        <div class="ds-page-hero__text">
+          <p class="ds-page-hero__eyebrow">Field note · MERGE Studio</p>
+          <h1 class="ds-page-hero__title">Which Swatch</h1>
+          <p class="ds-page-hero__subtitle">
+            A high-velocity hexcode trivia game built to engage the MERGE Chicago office during the
+            week-long vendor Roadshow.
+          </p>
+        </div>
+        <div class="ds-page-hero__media">
+          <img
+            class="ws-hero-sticker"
+            src="/assets/studio/studio-roadshow-sticker.png"
+            alt="Studio Roadshow Sticker"
+          />
+        </div>
+      </header>
 
-      <div class="portfolio-section">
-        <!-- Breadcrumb placeholder: Heather is choosing the final design. -->
-        <nav class="breadcrumb-cell" aria-label="Breadcrumb">
-          <ol>
-            <li><a href="/">Home</a></li>
-            <li><a href="/field-notes/">Field Notes</a></li>
-            <li aria-current="page">Which Swatch</li>
-          </ol>
-        </nav>
-        <div class="bauhaus-grid">
-          <!-- HERO ROW: STICKER IMAGE + META + THE SPARK -->
-          <div
-            id="tile-roadshow-hero"
-            class="b-tile bg-light-gray span-col-2 span-row-2"
-            style="overflow: visible; display: flex; align-items: center; justify-content: center"
-          >
-            <img
-              src="/assets/studio/studio-roadshow-sticker.png"
-              alt="Studio Roadshow Sticker"
-              style="
-                width: 110%;
-                transform: rotate(-6deg) translateY(-30px);
-                filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.15));
-              "
-            />
-          </div>
-          <div id="tile-roadshow-company" class="b-tile bg-white span-col-1">
-            <span class="meta">Company</span>
+      <div class="ds-page-body">
+        <load src="../src/partials/components/breadcrumb.html" section="Field Notes" section_href="/field-notes/" title="Which Swatch" />
+        <div class="ds-grid">
+          <!-- ROW 1: FACTS + BIRDHOUSE -->
+          <div id="tile-roadshow-company" class="ds-tile ds-tone--white ds-span--quarter ds-tile--top">
+            <span class="ds-tile__meta">Company</span>
             <p><strong>MERGE Studio</strong></p>
           </div>
-          <div id="tile-roadshow-event" class="b-tile bg-yellow span-col-1">
-            <span class="meta">Event</span>
+          <div id="tile-roadshow-event" class="ds-tile ds-tone--yellow ds-span--quarter ds-tile--top">
+            <span class="ds-tile__meta">Event</span>
             <p><strong>Studio Roadshow</strong></p>
           </div>
-          <div id="tile-roadshow-spark" class="b-tile bg-orange span-col-2 span-row-2">
-            <h3 aria-level="2">One week. Jam-packed vendors.</h3>
-            <p class="story-text">
-              Studio was looking for fun things we could build to engage people. We had one week in
-              the Chicago office filled with vendors like Shutterstock and Getty. It was an
-              exploration of print materials and clever products we can offer clients.
-            </p>
+          <div id="tile-roadshow-role" class="ds-tile ds-tone--dark-teal ds-span--quarter ds-tile--top">
+            <span class="ds-tile__meta">Role</span>
+            <p><strong>UX &amp; Tech</strong></p>
           </div>
-          <div id="tile-roadshow-role" class="b-tile bg-dark-teal span-col-1">
-            <span class="meta">Role</span>
-            <p><strong>UX & Tech</strong></p>
-          </div>
-          <div id="tile-roadshow-birdhouse" class="b-tile birdhouse span-col-1" id="birdhouse">
+          <div id="tile-roadshow-birdhouse" class="ds-tile ds-tone--teal ds-span--quarter ws-birdhouse">
             <div class="flying-bird" id="flying-bird">
               <div class="bird color-default" id="bird"></div>
             </div>
           </div>
 
-          <!-- CONSOLIDATED INTRO ROW -->
-          <div id="tile-roadshow-quote" class="b-tile bg-white span-col-2">
-            <div style="display: flex; gap: 1.5rem; align-items: flex-start">
-              <div
-                style="
-                  flex-shrink: 0;
-                  width: 80px;
-                  height: 80px;
-                  background-image: url(&quot;data:image/svg+xml,%3Csvg width='265' height='266' viewBox='0 0 265 266' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M82.8125 66.5C55.4779 66.5 33.125 88.9373 33.125 116.375V199.5H115.938V116.375H49.6875C49.6875 97.9316 64.4385 83.125 82.8125 83.125V66.5ZM198.75 66.5C171.415 66.5 149.062 88.9373 149.062 116.375V199.5H231.875V116.375H165.625C165.625 97.9316 180.376 83.125 198.75 83.125V66.5ZM49.6875 133H99.375V182.875H49.6875V133ZM165.625 133H215.312V182.875H165.625V133Z' fill='%23FF7500'/%3E%3C/svg%3E&quot;);
-                  background-size: contain;
-                  background-repeat: no-repeat;
-                "
-              ></div>
-              <p
-                class="pull-quote"
-                style="
-                  color: var(--text-dark);
-                  font-size: 2.375rem;
-                  line-height: 1.05;
-                  letter-spacing: -0.02em;
-                "
-              >
-                By understanding colors a trained eye can identify the color by the code!
-              </p>
-            </div>
+          <!-- ROW 2: THE SPARK + THE DRILL -->
+          <div id="tile-roadshow-spark" class="ds-tile ds-tone--orange ds-span--half">
+            <h2 class="ds-tile__title">One week. Jam-packed vendors.</h2>
+            <p>
+              Studio was looking for fun things we could build to engage people. We had one week in
+              the Chicago office filled with vendors like Shutterstock and Getty. It was an
+              exploration of print materials and clever products we can offer clients.
+            </p>
           </div>
-          <div id="tile-roadshow-drill" class="b-tile bg-white span-col-2">
-            <h3>Know the drill?</h3>
-            <p class="story-text" style="font-size: 0.9375rem; line-height: 1.5">
-              Hey everyone! We all know the drill, right? RGB for digital, CMYK for print.<br /><br />
+          <div id="tile-roadshow-drill" class="ds-tile ds-tone--white ds-span--half">
+            <h2 class="ds-tile__title">Know the drill?</h2>
+            <p>Hey everyone! We all know the drill, right? RGB for digital, CMYK for print.</p>
+            <p>
               Hex codes, spot colors, client brand guides... making sure that perfect 'Crimson Fire'
               red doesn't turn into 'Muddy Maroon' when it hits the press. It's crucial, it's
               detailed... and let's be honest, sometimes it feels like a pop quiz we didn't study
-              for.<br /><br />
-              What if we could turn that daily color challenge into a game?
+              for.
+            </p>
+            <p>What if we could turn that daily color challenge into a game?</p>
+          </div>
+
+          <!-- ROW 3: THE IDEA -->
+          <div id="tile-roadshow-quote" class="ds-tile ds-tone--white ds-span--full ds-tile--middle">
+            <p class="ds-statement">
+              By understanding colors a trained eye can identify the color by the code!
             </p>
           </div>
 
-          <!-- LIVE GAME IFRAME (16:9 LOCKED) -->
-          <div
-            id="tile-roadshow-game-iframe"
-            class="b-tile span-col-4 bg-dark-gray"
-            style="padding: 0; min-height: auto"
-          >
+          <!-- ROW 4: LIVE GAME (16:9) + PLAY -->
+          <div id="tile-roadshow-game-iframe" class="ds-embed ds-tone--dark-gray ds-span--full">
             <iframe
               src="https://studio.heather.codes/"
-              class="game-iframe-container"
+              class="ws-game"
               title="Which Swatch Game"
             ></iframe>
           </div>
           <a
+            id="tile-roadshow-play-cta"
+            class="ds-tile ds-tone--yellow ds-span--full ds-tile--middle"
             href="https://studio.heather.codes/"
             target="_blank"
             rel="noopener"
-            class="b-tile bg-yellow span-col-4"
-            id="tile-roadshow-play-cta"
-            style="
-              min-height: 120px;
-              flex-direction: row;
-              justify-content: space-between;
-              align-items: center;
-              padding: 2rem 4rem;
-              text-decoration: none;
-            "
           >
-            <h3>Ready to test your eye?</h3>
-            <span class="cta-button">Play the Game Fullscreen</span>
+            <h2 class="ds-tile__title">Ready to test your eye?</h2>
+            <span class="ds-tile__link">Play the game fullscreen <span aria-hidden="true">→</span></span>
           </a>
 
-          <!-- AI ACCELERATION STORY (RESTACKED) -->
-          <div id="tile-roadshow-workflow" class="b-tile bg-light-gray span-col-2">
-            <h3 aria-level="2">Prompt-to-Spreadsheet</h3>
-            <p class="story-text">
+          <!-- ROW 5: AI ACCELERATION -->
+          <div id="tile-roadshow-workflow" class="ds-tile ds-tone--light-gray ds-span--half">
+            <h2 class="ds-tile__title">Prompt-to-Spreadsheet</h2>
+            <p>
               I asked Gemini to collect all client name swatches into a spreadsheet. This AI pivot
               moved us from data collection to build in hours, proving that AI is the ultimate
               scrappy toolkit.
             </p>
           </div>
-          <div
-            id="tile-roadshow-gemini-prompt"
-            class="b-tile img-tile span-col-2 span-row-2 bg-ai-process"
-          >
+          <figure id="tile-roadshow-gemini-prompt" class="ds-image-tile ds-span--half ds-span--tall">
             <img
               src="/assets/studio/2026-03-29_1029_code-hexcode-gemini-blue-gold.png"
               alt="Gemini Prompt for Swatches"
             />
-          </div>
-          <div
-            id="tile-roadshow-swatch-video"
-            class="b-tile img-tile span-col-2"
-            style="background: var(--teal)"
-          >
-            <video
-              controls
-              playsinline
-              muted
-              loop
-              style="width: 100%; height: 100%; object-fit: contain"
-            >
+          </figure>
+          <figure id="tile-roadshow-swatch-video" class="ds-image-tile ds-image-tile--on-color ds-tone--teal ds-span--half">
+            <video controls playsinline muted loop>
               <source src="/assets/studio/2026-03-29_1036_swatch-sheet.mp4" type="video/mp4" />
             </video>
-          </div>
+          </figure>
 
-          <!-- TEAM & ANIMATION -->
-          <div
-            id="tile-roadshow-swatch-animation"
-            class="b-tile bg-white span-col-2"
-            style="
-              display: flex;
-              align-items: center;
-              justify-content: center;
-              padding: 1rem;
-              position: relative;
-            "
-          >
-            <div class="swatch-fan-container" style="position: relative; width: 100%; height: 100%">
+          <!-- ROW 6: TEAM + ANIMATION -->
+          <div id="tile-roadshow-swatch-animation" class="ds-tile ds-tone--white ds-span--half ws-fan">
+            <div class="swatch-fan-container">
               <img
                 src="/assets/studio/swatch-fan.webp"
                 class="fan-gif"
@@ -550,134 +182,77 @@
               />
             </div>
           </div>
-          <div id="tile-roadshow-ui-animation" class="b-tile bg-white span-col-2">
-            <span class="meta">Collaborators</span>
-            <h3 aria-level="2">UI & Animation</h3>
-            <p class="story-text">
+          <div id="tile-roadshow-ui-animation" class="ds-tile ds-tone--white ds-span--half">
+            <span class="ds-tile__meta">Collaborators</span>
+            <h2 class="ds-tile__title">UI &amp; Animation</h2>
+            <p>
               Worked with <strong>Jack</strong> on UI. <strong>Amy McVey</strong> provided copy.
               Jack animated a bird flap, and I used AI to generate CSS paths.
             </p>
-            <p class="story-text" style="margin-top: 1rem; font-style: italic; font-size: 0.875rem">
-              The upside-down bird stayed for the jest of it.
-            </p>
+            <p class="ws-aside">The upside-down bird stayed for the jest of it.</p>
           </div>
 
-          <!-- AUDIO & LIME HEADLINE -->
-          <div id="tile-roadshow-audio" class="b-tile bg-dark-teal span-col-2">
-            <h3 aria-level="2">Dave's Audio Bits</h3>
-            <p class="story-text">
+          <!-- ROW 7: AUDIO + HEADLINE -->
+          <div id="tile-roadshow-audio" class="ds-tile ds-tone--dark-teal ds-span--half">
+            <h2 class="ds-tile__title">Dave's Audio Bits</h2>
+            <p>
               Dave matched the vibe with audio triggers for correct/incorrect answers, turning a
-              simple quiz into a visceral experience. He also animated the **swatch fan**.
+              simple quiz into a visceral experience. He also animated the <strong>swatch fan</strong>.
             </p>
-            <audio controls style="width: 100%; margin-top: auto">
+            <audio controls class="ws-audio">
               <source
-                src="/assets/studio/MERGE Studio Game Music - 4_22_25, 4.10 PM.mp3"
+                src="/assets/studio/MERGE Studio Game Music - 4_22_25, 4.10 PM.mp3"
                 type="audio/mpeg"
               />
             </audio>
           </div>
-          <div
-            id="tile-roadshow-headline"
-            class="b-tile bg-lime span-col-2"
-            style="justify-content: center; align-items: center; text-align: center; padding: 2rem"
-          >
-            <h2
-              style="
-                color: var(--dark-teal);
-                text-transform: uppercase;
-                font-size: clamp(2rem, 4.5vw, 4.5rem);
-                line-height: 0.9;
-                letter-spacing: -0.04em;
-              "
-            >
-              Swatches, Hexcodes and Brands, Oh My!
-            </h2>
+          <div id="tile-roadshow-headline" class="ds-tile ds-tone--lime ds-span--half ds-tile--center">
+            <p class="ds-statement">Swatches, Hexcodes and Brands, Oh My!</p>
           </div>
 
-          <!-- REVEAL & HEADER IMAGE ROW (40/60 Split) -->
-          <div id="tile-roadshow-reveal" class="b-tile bg-yellow span-col-1-5">
-            <h3 aria-level="2">"Score 6 or more, nice work!"</h3>
-            <p class="story-text" style="font-size: 0.9375rem">
+          <!-- ROW 8: REVEAL (40/60 at desktop) -->
+          <div id="tile-roadshow-reveal" class="ds-tile ds-tone--yellow ds-span--half">
+            <h2 class="ds-tile__title">"Score 6 or more, nice work!"</h2>
+            <p>
               Mirrored to the break room display. Correct answers earned points, but mistakes cost
               you. High-stakes office trivia.
             </p>
           </div>
-          <div id="tile-roadshow-reveal-img" class="b-tile img-tile span-col-2-5">
+          <figure id="tile-roadshow-reveal-img" class="ds-image-tile ds-span--half">
             <img
               src="/assets/studio/website-header-merge-studio.png"
               alt="Studio Roadshow Headline"
             />
+          </figure>
+
+          <!-- ROW 9: IMPACT + STICKERS -->
+          <load src="../src/partials/components/testimonial.html" layout="tile" tone="dark-gray" span="half" quote="This project became my gateway into not just designing the flow, but building these experiences." author="Heather New" role="" />
+          <div id="tile-roadshow-sticker-top10" class="ds-tile ds-tone--white ds-span--quarter ws-sticker-tile">
+            <img src="/assets/studio/top-10-sticker.png" class="ws-sticker" style="--tilt: -8deg" alt="Top 10" />
+          </div>
+          <div id="tile-roadshow-sticker-minute" class="ds-tile ds-tone--white ds-span--quarter ws-sticker-tile">
+            <img src="/assets/studio/one-minute-sticker.png" class="ws-sticker" style="--tilt: 5deg" alt="One Minute" />
           </div>
 
-          <!-- STICKERS & IMPACT ROW -->
-          <div id="tile-roadshow-impact" class="b-tile bg-dark-gray span-col-2">
-            <div style="display: flex; gap: 1.5rem; align-items: flex-start">
-              <div
-                style="
-                  flex-shrink: 0;
-                  width: 80px;
-                  height: 80px;
-                  background-image: url(&quot;data:image/svg+xml,%3Csvg width='265' height='266' viewBox='0 0 265 266' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M82.8125 66.5C55.4779 66.5 33.125 88.9373 33.125 116.375V199.5H115.938V116.375H49.6875C49.6875 97.9316 64.4385 83.125 82.8125 83.125V66.5ZM198.75 66.5C171.415 66.5 149.062 88.9373 149.062 116.375V199.5H231.875V116.375H165.625C165.625 97.9316 180.376 83.125 198.75 83.125V66.5ZM49.6875 133H99.375V182.875H49.6875V133ZM165.625 133H215.312V182.875H165.625V133Z' fill='%23FF7500'/%3E%3C/svg%3E&quot;);
-                  background-size: contain;
-                  background-repeat: no-repeat;
-                "
-              ></div>
-              <div>
-                <p class="pull-quote" style="font-size: 1.375rem; color: #fff; line-height: 1.2">
-                  "This project became my gateway into not just designing the flow, but building
-                  these experiences."
-                </p>
-                <p class="quote-credit" style="margin-top: 1rem; font-size: 0.8125rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-lime)">Heather New</p>
+          <!-- ROW 10: CREDITS -->
+          <div id="tile-roadshow-credits" class="ds-tile ds-tone--white ds-span--full">
+            <span class="ds-tile__meta">The Launch Squad</span>
+            <div class="ds-credits">
+              <div class="ds-credits__columns">
+                <div class="ds-credits__group">
+                  <ul class="ds-list">
+                    <li><strong>Heather New:</strong> UX, Tech &amp; QR Wheel Cover</li>
+                    <li><strong>Jack:</strong> UI &amp; Animation</li>
+                    <li><strong>Jody Flaherty:</strong> Road, Clouds &amp; Van Design</li>
+                  </ul>
+                </div>
+                <div class="ds-credits__group">
+                  <ul class="ds-list">
+                    <li><strong>Amy McVey:</strong> Copywriting</li>
+                    <li><strong>David Merriman:</strong> Audio Design &amp; Swatch Fan</li>
+                  </ul>
+                </div>
               </div>
-            </div>
-          </div>
-          <div
-            id="tile-roadshow-sticker-top10"
-            class="b-tile bg-white span-col-1"
-            style="display: flex; align-items: center; justify-content: center; padding: 1rem"
-          >
-            <img
-              src="/assets/studio/top-10-sticker.png"
-              class="sticker"
-              style="transform: rotate(-8deg)"
-              alt="Top 10"
-            />
-          </div>
-          <div
-            id="tile-roadshow-sticker-minute"
-            class="b-tile bg-white span-col-1"
-            style="display: flex; align-items: center; justify-content: center; padding: 1rem"
-          >
-            <img
-              src="/assets/studio/one-minute-sticker.png"
-              class="sticker"
-              style="transform: rotate(5deg)"
-              alt="One Minute"
-            />
-          </div>
-
-          <!-- CREDITS -->
-          <div id="tile-roadshow-credits" class="b-tile bg-white span-col-4">
-            <span class="meta" style="color: var(--dark-teal)">The Launch Squad</span>
-            <div style="display: flex; flex-wrap: wrap; gap: 4rem; margin-top: 1rem">
-              <ul class="list-clean">
-                <li>
-                  <strong style="color: var(--dark-teal)">Heather New:</strong> UX, Tech & QR Wheel
-                  Cover
-                </li>
-                <li><strong style="color: var(--text-orange)">Jack:</strong> UI & Animation</li>
-                <li>
-                  <strong style="color: var(--dark-teal)">Jody Flaherty:</strong> Road, Clouds & Van
-                  Design
-                </li>
-              </ul>
-              <ul class="list-clean">
-                <li><strong style="color: var(--dark-teal)">Amy McVey:</strong> Copywriting</li>
-                <li>
-                  <strong style="color: var(--dark-teal)">David Merriman:</strong> Audio Design &
-                  Swatch Fan
-                </li>
-              </ul>
             </div>
           </div>
         </div>
@@ -688,7 +263,7 @@
     <script type="module" src="../src/js/site-core.js" defer></script>
     <script>
       document.addEventListener('DOMContentLoaded', () => {
-        const birdhouse = document.getElementById('birdhouse');
+        const birdhouse = document.getElementById('tile-roadshow-birdhouse');
         const flyingBird = document.getElementById('flying-bird');
         const bird = document.getElementById('bird');
         if (birdhouse && flyingBird && bird) {

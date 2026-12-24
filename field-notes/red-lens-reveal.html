@@ -19,233 +19,7 @@
     <meta name="apple-mobile-web-app-title" content="HeatherNew" />
     <link rel="manifest" href="/favicon/site.webmanifest" />
     <link rel="stylesheet" href="../src/css/global.css" />
-    <link rel="stylesheet" href="../src/css/template.css" />
-    <style>
-      :root {
-        --bg-color: #f4f4f4;
-      }
-
-      body {
-        background-color: var(--bg-color);
-      }
-
-      .portfolio-section {
-        padding: 4rem 2vw 8rem;
-        background-color: var(--bg-color);
-        display: flex;
-        justify-content: center;
-      }
-
-      .bauhaus-grid {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        grid-auto-rows: minmax(240px, auto);
-        width: 100%;
-        max-width: 1400px;
-        border-top: 1px solid #000;
-        border-left: 1px solid var(--text-dark);
-        background: var(--bg-color);
-      }
-
-      .b-tile {
-        container-type: inline-size;
-        border-right: 1px solid var(--text-dark);
-        border-bottom: 1px solid var(--text-dark);
-        padding: 2.5rem;
-        position: relative;
-        overflow: hidden;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-      }
-
-      .b-tile h2 {
-        font-size: 2.5rem;
-        font-weight: 800;
-        line-height: 1.1;
-        margin-bottom: 1rem;
-        text-transform: uppercase;
-        letter-spacing: -1px;
-      }
-
-      .b-tile h3 {
-        font-size: 1.25rem;
-        font-weight: 600;
-        margin-bottom: 0.5rem;
-        text-transform: uppercase;
-      }
-
-      .b-tile p {
-        font-size: 1.125rem;
-        line-height: 1.6;
-      }
-
-      .b-tile .meta {
-        font-size: 0.875rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        margin-bottom: 1rem;
-        display: inline-block;
-      }
-
-      .span-col-2 {
-        grid-column: span 2;
-      }
-      .span-col-3 {
-        grid-column: span 3;
-      }
-      .span-col-4 {
-        grid-column: span 4;
-      }
-      .span-row-2 {
-        grid-row: span 2;
-      }
-
-      @media (max-width: 900px) {
-        .bauhaus-grid {
-          grid-template-columns: repeat(2, 1fr);
-        }
-        .span-col-3,
-        .span-col-4 {
-          grid-column: span 2;
-        }
-      }
-
-      @media (max-width: 768px) {
-        .bauhaus-grid {
-          grid-template-columns: 1fr;
-        }
-        .span-col-2,
-        .span-col-3,
-        .span-col-4 {
-          grid-column: span 1;
-        }
-        .span-row-2 {
-          grid-row: span 1;
-        }
-      }
-
-      .bg-soft-black {
-        --tile-bg: var(--dark-gray, #333333);
-        --tile-text: var(--lime);
-        background-color: var(--tile-bg);
-        color: var(--tile-text);
-      }
-
-      .img-tile {
-        padding: 0;
-        display: block;
-      }
-      .img-tile img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-      }
-
-      .hero-mini {
-        padding: 8rem 2rem 4rem;
-        text-align: center;
-        background: var(--dark-teal);
-        color: white;
-      }
-      .hero-mini h1 {
-        font-size: clamp(3rem, 8vw, 5rem);
-        font-weight: 800;
-        letter-spacing: -3px;
-        line-height: 0.9;
-        text-transform: uppercase;
-      }
-
-      /* Red lens reveal */
-      .hero-sub { margin: 1rem auto 0; max-width: 40rem; font-weight: 600; opacity: 0.9; }
-      .lens-tile { background: #fff; padding: 2.5rem; }
-      .lens-intro { max-width: 40rem; margin-bottom: 1.5rem; }
-      .lens-stage {
-        position: relative;
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 2.5rem 2rem;
-        padding: 1rem 0 2rem;
-        background: #fff;
-      }
-      .paw {
-        appearance: none;
-        background: none;
-        border: 0;
-        padding: 0;
-        cursor: none;
-        transform: rotate(var(--tilt));
-        border-radius: 12px;
-      }
-      .paw:focus-visible { outline: 3px solid var(--dark-teal, #146068); outline-offset: 6px; }
-      .paw svg { display: block; width: 100%; max-width: 260px; margin: 0 auto; }
-      .paw-msg {
-        fill: #5fd9e0;
-        font-family: Manrope, sans-serif;
-        font-weight: 700;
-      }
-      .paw-decoy {
-        fill: none;
-        stroke: #5fd9e0;
-        stroke-width: 2.4;
-        stroke-linecap: round;
-      }
-      .paw-veil { opacity: 0.62; }
-      /* The card has no background of its own: the frame is a thick border around
-         an empty hole, and the red window in that hole multiplies with the page. */
-      .lens-card {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 190px;
-        padding: 14px 14px 46px;
-        pointer-events: none;
-        opacity: 0;
-        filter: none;
-      }
-      .has-lens .lens-card { opacity: 1; }
-      .lens-card.is-gliding { transition: left 0.35s ease, top 0.35s ease; }
-      .lens-window {
-        height: 120px;
-        background: #ff0000;
-        mix-blend-mode: multiply;
-      }
-      .lens-frame {
-        position: absolute;
-        inset: 0;
-        border: 14px solid #12163a;
-        border-bottom-width: 46px;
-        border-radius: 6px;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-      }
-      .lens-label {
-        position: absolute;
-        left: 0;
-        bottom: -38px;
-        color: #fff;
-        font-weight: 800;
-        font-size: 1.125rem;
-        letter-spacing: -0.02em;
-        white-space: nowrap;
-      }
-      .lens-stage:not(:hover) .paw { cursor: pointer; }
-      @media (hover: none) { .paw { cursor: pointer; } }
-      .lens-video video { width: 100%; height: 100%; object-fit: cover; display: block; }
-      .more-links { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; font-size: 1.5rem; font-weight: 800; }
-      .more-links a { color: inherit; }
-      @media (max-width: 900px) {
-        .lens-stage { grid-template-columns: repeat(2, 1fr); gap: 2rem 1.25rem; }
-      }
-      @media (max-width: 600px) {
-        .lens-tile { padding: 1.5rem 1rem; }
-        .lens-card { width: 150px; padding: 10px 10px 40px; }
-        .lens-frame { border-width: 10px; border-bottom-width: 40px; }
-        .lens-label { bottom: -33px; font-size: 1rem; }
-        .lens-window { height: 96px; }
-      }
-    </style>
+    <link rel="stylesheet" href="../src/css/red-lens.css" />
 
     <link rel="canonical" href="https://heathernew.com/field-notes/red-lens-reveal" />
     <meta property="og:type" content="website" />
@@ -279,9 +53,15 @@
     </header>
 
     <main id="main-content">
-      <header class="hero-mini">
-        <h1>Red Lens Reveal</h1>
-        <p class="hero-sub">Color theory as the interaction. A red lens, a red texture, and a message only you can find.</p>
+      <header class="ds-page-hero">
+        <div class="ds-page-hero__text">
+          <p class="ds-page-hero__eyebrow">Field note · Elanco</p>
+          <h1 class="ds-page-hero__title">Red Lens Reveal</h1>
+          <p class="ds-page-hero__subtitle">Color theory as the interaction. A red lens, a red texture, and a message only you can find.</p>
+        </div>
+        <div class="ds-page-hero__media">
+          <img src="/video/elanco/red-lens-reveal-poster.jpg" alt="The big reveal card held over the red Decode for the Details circles on the Go Beyond wall" />
+        </div>
       </header>
 
       <!-- Shared paint for the paw prints: Heather's red speckle, and the paw shape. -->
@@ -304,20 +84,13 @@
         </defs>
       </svg>
 
-      <div class="portfolio-section">
-        <!-- Breadcrumb placeholder: Heather is choosing the final design. -->
-        <nav class="breadcrumb-cell" aria-label="Breadcrumb">
-          <ol>
-            <li><a href="/">Home</a></li>
-            <li><a href="/field-notes/">Field Notes</a></li>
-            <li aria-current="page">Red Lens Reveal</li>
-          </ol>
-        </nav>
-        <div class="bauhaus-grid">
+      <div class="ds-page-body">
+        <load src="../src/partials/components/breadcrumb.html" section="Field Notes" section_href="/field-notes/" title="Red Lens Reveal" />
+        <div class="ds-grid">
           <!-- THE EXPERIENCE -->
-          <section id="tile-lens-stage" class="b-tile span-col-4 lens-tile" aria-labelledby="lens-heading">
+          <section id="tile-lens-stage" class="ds-tile ds-tone--white ds-span--full ds-tile--top lens-tile" aria-labelledby="lens-heading">
             <div class="lens-intro">
-              <h2 id="lens-heading">Follow the clues</h2>
+              <h2 id="lens-heading" class="ds-tile__title">Follow the clues</h2>
               <p>
                 Move the red lens over a paw print to read its message. On a phone, tap a paw.
               </p>
@@ -397,17 +170,17 @@
           </section>
 
           <!-- HOW IT WORKS -->
-          <div id="tile-lens-theory" class="b-tile bg-soft-black span-col-2">
-            <h2>Red cancels red</h2>
+          <div id="tile-lens-theory" class="ds-tile ds-tone--dark-gray ds-span--half">
+            <h2 class="ds-tile__title">Red cancels red</h2>
             <p>
               Through a red filter, red and white both read as the same flat red, so the speckle
               disappears. Cyan reflects almost no red light, so the hidden words go dark and jump
               out. No screens, no app, no batteries: ink and a lens.
             </p>
           </div>
-          <div id="tile-lens-gpe" class="b-tile bg-white span-col-2">
-            <span class="meta">GPE 2025, Pet Protect New Product Showcase</span>
-            <h2>A true crime mini booth</h2>
+          <div id="tile-lens-gpe" class="ds-tile ds-tone--white ds-span--half">
+            <span class="ds-tile__meta">GPE 2025, Pet Protect New Product Showcase</span>
+            <h2 class="ds-tile__title">A true crime mini booth</h2>
             <p>
               Elanco rebranded its line of seven vet-formulated supplements as Pet Protect and
               launched it in the New Product Showcase, in front of international and domestic
@@ -417,7 +190,7 @@
           </div>
 
           <!-- THE IDEA, AT VMX -->
-          <div id="tile-lens-video" class="b-tile img-tile span-col-1 span-row-2 lens-video">
+          <div id="tile-lens-video" class="ds-image-tile ds-span--quarter ds-span--tall">
             <video
               src="/video/elanco/red-lens-reveal-clip.mp4"
               poster="/video/elanco/red-lens-reveal-poster.jpg"
@@ -428,16 +201,16 @@
               aria-label="Holding The big reveal card over the red Decode for the Details circles on the Go Beyond wall"
             ></video>
           </div>
-          <div id="tile-lens-vmx" class="b-tile bg-dark-teal span-col-1 span-row-2">
-            <span class="meta">VMX 2026, Go Beyond wall</span>
-            <h2>Decode for the details</h2>
+          <div id="tile-lens-vmx" class="ds-tile ds-tone--dark-teal ds-span--quarter ds-span--tall">
+            <span class="ds-tile__meta">VMX 2026, Go Beyond wall</span>
+            <h2 class="ds-tile__title">Decode for the details</h2>
             <p>
               My color theory concept carried over to the Go Beyond wall. Four red circles held the
               answers, and The big reveal card sat in a holder beside them, waiting for the next
               curious hand.
             </p>
           </div>
-          <div id="tile-lens-wall-img" class="b-tile img-tile span-col-2 span-row-2">
+          <div id="tile-lens-wall-img" class="ds-image-tile ds-span--half ds-span--tall">
             <img
               src="/assets/para/red-lens-reveal-go-beyond-wall.JPEG"
               alt="A visitor holds The big reveal card up to the Consumer section of Elanco's Go Beyond with Innovations in Pet Health wall"
@@ -445,8 +218,8 @@
           </div>
 
           <!-- MORE ELANCO -->
-          <div id="tile-elanco-more-projects" class="b-tile bg-teal span-col-4">
-            <h2>More for Elanco</h2>
+          <div id="tile-elanco-more-projects" class="ds-tile ds-tone--teal ds-span--full">
+            <h2 class="ds-tile__title">More for Elanco</h2>
             <p class="more-links">
               <a href="/work/parasite-hunter">Parasite Hunter</a>
               <a href="/work/hotspot">Wall of Flame</a>
