@@ -126,16 +126,31 @@ body#grace-page {
   }
 }
 
-
 /* Hidden archive days stay hidden, even the failed tiles that set display: flex */
-.gallery-grid > [hidden] { display: none !important; }
-.gallery-more {
-  display: block; margin: 1.5rem auto 0; font: inherit; font-weight: 800; font-size: 0.9375rem;
-  letter-spacing: 0.04em; text-transform: uppercase; padding: 0.875rem 2rem;
-  border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer;
+.gallery-grid > [hidden] {
+  display: none !important;
 }
-.gallery-more:hover { background: #111; color: #fff; }
-.gallery-more[hidden] { display: none; }
+.gallery-more {
+  display: block;
+  margin: 1.5rem auto 0;
+  font: inherit;
+  font-weight: 800;
+  font-size: 0.9375rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.875rem 2rem;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.gallery-more:hover {
+  background: #111;
+  color: #fff;
+}
+.gallery-more[hidden] {
+  display: none;
+}
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
@@ -237,7 +252,6 @@ body#grace-page {
   text-align: center;
   padding: 2rem;
 }
-
 
 /* Lightbox */
 .lightbox {

@@ -25,7 +25,6 @@
     <link rel="stylesheet" href="/src/css/global.css" />
     <link rel="stylesheet" href="/src/css/grace.css" />
 
-
     <link rel="canonical" href="https://heathernew.com/field-notes/grace-morning-practice" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Heather New" />
@@ -35,7 +34,10 @@
       property="og:description"
       content="The Practice, every morning, Grace draws something. An archive of every day since April 2026, generated locally, autonomously, without an audience in mind."
     />
-    <meta property="og:image" content="https://heathernew.com/assets/og/grace-morning-practice.jpg" />
+    <meta
+      property="og:image"
+      content="https://heathernew.com/assets/og/grace-morning-practice.jpg"
+    />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
@@ -48,8 +50,14 @@
       name="twitter:description"
       content="The Practice, every morning, Grace draws something. An archive of every day since April 2026, generated locally, autonomously, without an audience in mind."
     />
-    <meta name="twitter:image" content="https://heathernew.com/assets/og/grace-morning-practice.jpg" />
-    <meta name="twitter:image:alt" content="Eight of Grace's morning drawings from April to November 2026 in a grid" />
+    <meta
+      name="twitter:image"
+      content="https://heathernew.com/assets/og/grace-morning-practice.jpg"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="Eight of Grace's morning drawings from April to November 2026 in a grid"
+    />
   </head>
   <body id="grace-page">
     <a href="#main-content" class="skip-to-content">Skip to main content</a>
@@ -77,7 +85,12 @@
       </header>
 
       <div class="ds-page-body">
-        <load src="../src/partials/components/breadcrumb.html" section="Field Notes" section_href="/field-notes/" title="Grace's Morning Practice" />
+        <load
+          src="../src/partials/components/breadcrumb.html"
+          section="Field Notes"
+          section_href="/field-notes/"
+          title="Grace's Morning Practice"
+        />
         <div class="ds-grid">
           <!-- ROW 1: THE NUMBERS (filled in by the archive script) -->
           <div id="tile-grace-stats" class="ds-tile ds-tone--white ds-span--full">
@@ -144,20 +157,29 @@
           </div>
 
           <!-- INKTOBER (October only; the script reveals it) -->
-          <section id="inktober-fest" class="ds-tile ds-tone--white ds-span--full gm-gallery" hidden>
+          <section
+            id="inktober-fest"
+            class="ds-tile ds-tone--white ds-span--full gm-gallery"
+            hidden
+          >
             <h2 class="ds-tile__title gm-display">Inktober</h2>
             <p>
               For all of October, Grace trades her usual photographic style for pure black-and-white
               ink illustration, one official Inktober prompt word a day, drawn as the single,
               undivided focus of the frame. Same practice, same 6:45am ritual, a different set of
               rules for the month. Follow along with the wider challenge on
-              <a href="https://www.reddit.com/r/Inktober/" target="_blank" rel="noopener">r/Inktober</a>.
+              <a href="https://www.reddit.com/r/Inktober/" target="_blank" rel="noopener"
+                >r/Inktober</a
+              >.
             </p>
             <div class="gallery-grid" id="inktober-grid"></div>
           </section>
 
           <!-- THE DAILY ARCHIVE -->
-          <section id="tile-grace-archive" class="ds-tile ds-tone--light-gray ds-span--full gm-gallery">
+          <section
+            id="tile-grace-archive"
+            class="ds-tile ds-tone--light-gray ds-span--full gm-gallery"
+          >
             <h2 class="ds-tile__title">The Daily Archive</h2>
             <p>
               Below is the complete archive of Grace's morning practice, newest first. Each tile
@@ -165,15 +187,26 @@
               the underlying narrative.
             </p>
             <div class="gallery-grid" id="gallery-grid"></div>
-            <button type="button" class="gallery-more" id="gallery-more" hidden>Show more days</button>
+            <button type="button" class="gallery-more" id="gallery-more" hidden>
+              Show more days
+            </button>
           </section>
 
           <!-- THE DASHBOARD -->
-          <div id="tile-grace-dashboard" class="ds-tile ds-tone--white ds-span--full ds-tile--middle">
+          <div
+            id="tile-grace-dashboard"
+            class="ds-tile ds-tone--white ds-span--full ds-tile--middle"
+          >
             <h2 class="ds-tile__title gm-display">The Dashboard</h2>
           </div>
-          <figure id="tile-grace-robot" class="ds-image-tile ds-image-tile--on-color ds-tone--dark-gray ds-span--half">
-            <img src="/assets/grace-robot-pushed.png" alt="Robot image pushed to perfection twice" />
+          <figure
+            id="tile-grace-robot"
+            class="ds-image-tile ds-image-tile--on-color ds-tone--dark-gray ds-span--half"
+          >
+            <img
+              src="/assets/grace-robot-pushed.png"
+              alt="Robot image pushed to perfection twice"
+            />
           </figure>
           <div id="tile-grace-pushed" class="ds-tile ds-tone--yellow ds-span--half">
             <h3>Pushed to Perfection (x2)</h3>
@@ -201,7 +234,10 @@
           </div>
 
           <!-- PAULA'S CRITIQUES -->
-          <div id="tile-grace-critiques" class="ds-tile ds-tone--white ds-span--full ds-tile--middle">
+          <div
+            id="tile-grace-critiques"
+            class="ds-tile ds-tone--white ds-span--full ds-tile--middle"
+          >
             <h2 class="ds-tile__title gm-display">
               AI (Paula) critiquing<br />
               AI's (Grace's)<br />
@@ -210,24 +246,47 @@
           </div>
           <div id="tile-grace-mosaic" class="ds-tile ds-tone--white ds-span--full gm-mosaic">
             <div class="quote-grid">
-              <div class="quote-cell ds-tone--orange qc-huge"><span>Missing the concept entirely.</span></div>
-              <div class="quote-cell ds-tone--dark-gray qc-large"><span>Defaulted into a generic gauge cluster.</span></div>
-              <div class="quote-cell ds-tone--lime qc-huge"><span>A generic polished shot.</span></div>
-              <div class="quote-cell ds-tone--dark-teal qc-large"><span>The glow overwhelms the reflection concept.</span></div>
-              <div class="quote-cell ds-tone--yellow qc-huge"><span>Completely missing the point.</span></div>
-              <div class="quote-cell ds-tone--teal qc-medium"><span>The gradient concept lands, but the brushwork was lost.</span></div>
-              <div class="quote-cell ds-tone--light-gray qc-large"><span>Reads as a clean photorealistic render.</span></div>
-              <div class="quote-cell ds-tone--lime qc-huge"><span>The prompt was completely ignored.</span></div>
-              <div class="quote-cell ds-tone--orange qc-large"><span>Failed to implement any physical controls.</span></div>
-              <div class="quote-cell ds-tone--yellow qc-huge"><span>There is no secret mechanism.</span></div>
-              <div class="quote-cell ds-tone--teal qc-large"><span>Missing the central 'future tech' element.</span></div>
-              <div class="quote-cell ds-tone--dark-teal qc-large"><span>Resulting in a significantly different aesthetic.</span></div>
+              <div class="quote-cell ds-tone--orange qc-huge">
+                <span>Missing the concept entirely.</span>
+              </div>
+              <div class="quote-cell ds-tone--dark-gray qc-large">
+                <span>Defaulted into a generic gauge cluster.</span>
+              </div>
+              <div class="quote-cell ds-tone--lime qc-huge">
+                <span>A generic polished shot.</span>
+              </div>
+              <div class="quote-cell ds-tone--dark-teal qc-large">
+                <span>The glow overwhelms the reflection concept.</span>
+              </div>
+              <div class="quote-cell ds-tone--yellow qc-huge">
+                <span>Completely missing the point.</span>
+              </div>
+              <div class="quote-cell ds-tone--teal qc-medium">
+                <span>The gradient concept lands, but the brushwork was lost.</span>
+              </div>
+              <div class="quote-cell ds-tone--light-gray qc-large">
+                <span>Reads as a clean photorealistic render.</span>
+              </div>
+              <div class="quote-cell ds-tone--lime qc-huge">
+                <span>The prompt was completely ignored.</span>
+              </div>
+              <div class="quote-cell ds-tone--orange qc-large">
+                <span>Failed to implement any physical controls.</span>
+              </div>
+              <div class="quote-cell ds-tone--yellow qc-huge">
+                <span>There is no secret mechanism.</span>
+              </div>
+              <div class="quote-cell ds-tone--teal qc-large">
+                <span>Missing the central 'future tech' element.</span>
+              </div>
+              <div class="quote-cell ds-tone--dark-teal qc-large">
+                <span>Resulting in a significantly different aesthetic.</span>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </main>
-
 
     <div
       class="lightbox"

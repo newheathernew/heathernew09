@@ -20,7 +20,6 @@
     <link rel="stylesheet" href="/src/css/global.css" />
     <link rel="stylesheet" href="/src/css/comfyui-sd.css" />
 
-
     <link rel="canonical" href="https://heathernew.com/field-notes/comfyui-sd" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Heather New" />
@@ -44,7 +43,10 @@
       content="Deconstructing Diffusion, A technical look at how ComfyUI and Stable Diffusion work under the hood."
     />
     <meta name="twitter:image" content="https://heathernew.com/assets/og/comfyui-sd.jpg" />
-    <meta name="twitter:image:alt" content="A ComfyUI render of a glowing orange mechanical keyboard" />
+    <meta
+      name="twitter:image:alt"
+      content="A ComfyUI render of a glowing orange mechanical keyboard"
+    />
   </head>
   <body id="comfyui-page">
     <a href="#main-content" class="skip-to-content">Skip to main content</a>
@@ -67,27 +69,53 @@
           </p>
         </div>
         <div class="ds-page-hero__media">
-          <img src="/assets/comfyui/final.png" alt="Final generated image of a futuristic cyberdeck" />
+          <img
+            src="/assets/comfyui/final.png"
+            alt="Final generated image of a futuristic cyberdeck"
+          />
         </div>
       </header>
 
       <div class="ds-page-body">
-        <load src="../src/partials/components/breadcrumb.html" section="Field Notes" section_href="/field-notes/" title="Deconstructing Diffusion" />
+        <load
+          src="../src/partials/components/breadcrumb.html"
+          section="Field Notes"
+          section_href="/field-notes/"
+          title="Deconstructing Diffusion"
+        />
         <div class="ds-grid">
           <!-- STEPS: picture and text swap sides each row -->
           <figure id="tile-diffusion-step-01" class="ds-image-tile ds-span--half">
             <img src="/assets/comfyui/step_01.png" alt="Step 01: Pure Noise" />
           </figure>
-          <div id="tile-diffusion-step-01-text" class="ds-tile ds-tone--white ds-span--half ds-tile--top">
+          <div
+            id="tile-diffusion-step-01-text"
+            class="ds-tile ds-tone--white ds-span--half ds-tile--top"
+          >
             <span class="ds-tile__meta">Step 01</span>
             <h2 class="ds-tile__title">The Latent Seed</h2>
-            <p>Everything starts with noise. In Stable Diffusion, we don't work with pixels immediately. Instead, we initialize a <strong>Latent Space</strong>, a compressed representation of an image. At Step 01, this is just a matrix of random numbers (Gaussian noise). The "Seed" you hear about is just the starting configuration of this randomness.</p>
+            <p>
+              Everything starts with noise. In Stable Diffusion, we don't work with pixels
+              immediately. Instead, we initialize a <strong>Latent Space</strong>, a compressed
+              representation of an image. At Step 01, this is just a matrix of random numbers
+              (Gaussian noise). The "Seed" you hear about is just the starting configuration of this
+              randomness.
+            </p>
           </div>
           <div class="ds-grid__group dc-swap">
-            <div id="tile-diffusion-step-10-text" class="ds-tile ds-tone--white ds-span--half ds-tile--top">
+            <div
+              id="tile-diffusion-step-10-text"
+              class="ds-tile ds-tone--white ds-span--half ds-tile--top"
+            >
               <span class="ds-tile__meta">Step 10</span>
               <h2 class="ds-tile__title">The U-Net Loop</h2>
-              <p>This is where the heavy lifting happens. A neural network called the <strong>U-Net</strong> takes that noise and the text prompt you provided. It's been trained to predict what noise needs to be <em>subtracted</em> from the image to move it closer to your description. By Step 10, you can see large structural forms starting to emerge from the chaos.</p>
+              <p>
+                This is where the heavy lifting happens. A neural network called the
+                <strong>U-Net</strong> takes that noise and the text prompt you provided. It's been
+                trained to predict what noise needs to be <em>subtracted</em> from the image to move
+                it closer to your description. By Step 10, you can see large structural forms
+                starting to emerge from the chaos.
+              </p>
             </div>
             <figure id="tile-diffusion-step-10" class="ds-image-tile ds-span--half">
               <img src="/assets/comfyui/step_10.png" alt="Step 10: Early Denoising" />
@@ -96,16 +124,32 @@
           <figure id="tile-diffusion-step-20" class="ds-image-tile ds-span--half">
             <img src="/assets/comfyui/step_20.png" alt="Step 20: Refining Details" />
           </figure>
-          <div id="tile-diffusion-step-20-text" class="ds-tile ds-tone--white ds-span--half ds-tile--top">
+          <div
+            id="tile-diffusion-step-20-text"
+            class="ds-tile ds-tone--white ds-span--half ds-tile--top"
+          >
             <span class="ds-tile__meta">Step 20</span>
             <h2 class="ds-tile__title">Attention to Detail</h2>
-            <p>As the denoising loop continues, the model moves from broad shapes to specific textures. Using a mechanism called <strong>Cross-Attention</strong>, the U-Net looks back at your prompt (e.g., "translucent orange casing") and ensures those concepts are physically manifesting in the latent representation.</p>
+            <p>
+              As the denoising loop continues, the model moves from broad shapes to specific
+              textures. Using a mechanism called <strong>Cross-Attention</strong>, the U-Net looks
+              back at your prompt (e.g., "translucent orange casing") and ensures those concepts are
+              physically manifesting in the latent representation.
+            </p>
           </div>
           <div class="ds-grid__group dc-swap">
-            <div id="tile-diffusion-step-30-text" class="ds-tile ds-tone--white ds-span--half ds-tile--top">
+            <div
+              id="tile-diffusion-step-30-text"
+              class="ds-tile ds-tone--white ds-span--half ds-tile--top"
+            >
               <span class="ds-tile__meta">Step 30</span>
               <h2 class="ds-tile__title">The VAE Handshake</h2>
-              <p>The final step is the most critical for human eyes. All the denoising happened in a mathematical 4x8x128 latent space. To see it as a 1024x1024 image, we use the <strong>VAE Decoder</strong>. It "uncompresses" the latent math back into the colorful pixels we recognize.</p>
+              <p>
+                The final step is the most critical for human eyes. All the denoising happened in a
+                mathematical 4x8x128 latent space. To see it as a 1024x1024 image, we use the
+                <strong>VAE Decoder</strong>. It "uncompresses" the latent math back into the
+                colorful pixels we recognize.
+              </p>
             </div>
             <figure id="tile-diffusion-step-30" class="ds-image-tile ds-span--half">
               <img src="/assets/comfyui/step_30.png" alt="Step 30: Final Decode" />
@@ -113,7 +157,10 @@
           </div>
 
           <!-- THE ENGINE -->
-          <div id="tile-diffusion-engine" class="ds-tile ds-tone--dark-teal ds-span--half ds-tile--top">
+          <div
+            id="tile-diffusion-engine"
+            class="ds-tile ds-tone--dark-teal ds-span--half ds-tile--top"
+          >
             <span class="ds-tile__meta">The Engine</span>
             <h2 class="ds-tile__title">Juggernaut XL</h2>
             <p>
@@ -134,11 +181,17 @@
 
           <!-- THE WORKFLOW -->
           <figure id="tile-diffusion-workflow" class="ds-image-tile ds-span--full dc-natural">
-            <img src="/assets/comfyui/workflow-nodes.png" alt="ComfyUI node-based workflow for diffusion visualization" />
+            <img
+              src="/assets/comfyui/workflow-nodes.png"
+              alt="ComfyUI node-based workflow for diffusion visualization"
+            />
           </figure>
 
           <!-- THE STACK -->
-          <div id="tile-diffusion-stack" class="ds-tile ds-tone--light-gray ds-span--half ds-tile--top">
+          <div
+            id="tile-diffusion-stack"
+            class="ds-tile ds-tone--light-gray ds-span--half ds-tile--top"
+          >
             <span class="ds-tile__meta">The Stack</span>
             <h2 class="ds-tile__title">Local AI Infrastructure</h2>
             <p>
@@ -153,7 +206,10 @@
               <li>Orchestration: Python &middot; Custom JSON Workflows</li>
             </ul>
           </div>
-          <div id="tile-diffusion-backend" class="ds-tile ds-tone--white ds-span--half ds-tile--middle">
+          <div
+            id="tile-diffusion-backend"
+            class="ds-tile ds-tone--white ds-span--half ds-tile--middle"
+          >
             <p class="ds-statement">
               By treating ComfyUI as a programmable backend rather than just a UI, I was able to
               automate the capture of internal latent states. This approach turns a generative model
@@ -191,7 +247,6 @@ workflow[ksampler_id] = {
         </div>
       </div>
     </main>
-
 
     <div id="footer-trigger">
       <load src="../src/partials/footer.html" />
