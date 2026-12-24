@@ -48,6 +48,13 @@
   height: 100%;
   object-fit: cover;
 }
+/* Diagrams and drawings: show all of it, at tile padding */
+.ds-page-hero__media--contain {
+  padding: var(--space-6);
+}
+.ds-page-hero__media--contain img {
+  object-fit: contain;
+}
 
 /* Process steps: a row of tiles on the grid; on phones they stack */
 .ds-process-steps {

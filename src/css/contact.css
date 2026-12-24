@@ -1,0 +1,24 @@
+/* Contact. Hero, breadcrumb, grid, tiles, form and testimonials are design
+   system components (src/css/components); this file sizes the shapes in the
+   hero and the contact handles. */
+
+body#contact-page {
+  background-color: var(--surface-page);
+}
+
+.ct-hero .ds-page-hero__media {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 320px;
+}
+
+/* Handles read as small headings, in the tile's own ink */
+.ct-handle {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: var(--font-weight-extrabold);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
