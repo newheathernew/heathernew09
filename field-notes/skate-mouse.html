@@ -38,308 +38,13 @@
     <meta name="apple-mobile-web-app-title" content="HeatherNew" />
     <link rel="manifest" href="/favicon/site.webmanifest" />
     <!-- Import GSAP for high-performance elevated motion -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 
     <link rel="stylesheet" href="/src/css/global.css" />
-    <style>
-      :root {
-        --bg-color: #f4f4f4;
-        --grid-gap: 30px;
-        --shape-size: 35px;
-        --derby-red: #a72218;
-        --filament-red: #e63946;
-        --filament-blue: #1d3557;
-      }
-
-      * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-
-      body {
-        background-color: var(--bg-color);
-        color: var(--text-dark);
-        font-family: 'Manrope', sans-serif;
-        overflow-x: hidden;
-      }
-
-      /* --- HERO --- */
-      .hero {
-        display: grid;
-        grid-template-columns: 1fr 2fr;
-        width: 100%;
-        max-width: 1800px;
-        margin: 0 auto;
-        min-height: 60vh;
-        border-bottom: 1px solid var(--text-dark);
-      }
-
-      .hero-title-block {
-        grid-column: 1;
-        background-color: var(--bg-color);
-        padding: 7vw 4vw;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-      }
-
-      .hero-title-block h1 {
-        font-size: 8vw;
-        line-height: 0.85;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: -0.04em;
-        white-space: nowrap;
-      }
-
-      .wordmark-line {
-        display: block;
-      }
-
-      .hero-visual-block {
-        grid-column: 2;
-        background-color: var(--bg-color);
-        position: relative;
-        overflow: hidden;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-
-      .hero-visual-block img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-
-      /* --- PORTFOLIO GRID --- */
-      .portfolio-section {
-        padding: 4rem 2vw 8rem;
-        display: flex;
-        justify-content: center;
-      }
-
-      .bauhaus-grid {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        grid-auto-rows: minmax(240px, auto);
-        width: 100%;
-        max-width: 1400px;
-        border-top: 1px solid #000;
-        border-left: 1px solid var(--text-dark);
-      }
-
-      .b-tile {
-        container-type: inline-size;
-        border-right: 1px solid var(--text-dark);
-        border-bottom: 1px solid var(--text-dark);
-        padding: 2.5rem;
-        position: relative;
-        overflow: hidden;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-      }
-
-      div.b-tile:not(:has(a)) {
-        cursor: default;
-      }
-
-      .span-col-2 {
-        grid-column: span 2;
-      }
-      .span-col-3 {
-        grid-column: span 3;
-      }
-      .span-col-4 {
-        grid-column: span 4;
-      }
-      .span-row-2 {
-        grid-row: span 2;
-      }
-
-      .b-tile h2 {
-        font-size: 2.5rem;
-        font-weight: 800;
-        line-height: 1.1;
-        margin-bottom: 1rem;
-        text-transform: uppercase;
-        letter-spacing: -1px;
-      }
-
-      .b-tile h3 {
-        font-size: 1.25rem;
-        font-weight: 600;
-        margin-bottom: 0.5rem;
-        text-transform: uppercase;
-      }
-
-      .b-tile p {
-        font-size: 1.125rem;
-        line-height: 1.6;
-        font-weight: 400;
-      }
-
-      .b-tile .meta {
-        font-size: 0.875rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        margin-bottom: 1rem;
-        display: inline-block;
-      }
-
-      .bg-white {
-        background-color: #ffffff;
-      }
-      .bg-black {
-        background-color: #111111;
-        color: var(--lime);
-      }
-      .bg-teal {
-        background-color: var(--teal);
-      }
-      .bg-dark-teal {
-        background-color: var(--dark-teal);
-        color: #fff;
-      }
-      .bg-yellow {
-        background-color: var(--yellow);
-      }
-      .bg-orange {
-        background-color: var(--orange);
-      }
-      .bg-lime {
-        background-color: var(--lime);
-      }
-      .bg-light-gray {
-        background-color: var(--light-gray);
-      }
-      .bg-mid-gray {
-        background-color: var(--mid-gray);
-        color: #fff;
-      }
-
-      .img-tile {
-        padding: 0;
-        display: block;
-      }
-      .img-tile img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
-      }
-      a.img-tile:hover img,
-      .img-tile:has(a):hover img {
-        transform: scale(1.05);
-      }
-
-      a.b-tile,
-      a.b-tile:hover,
-      a.b-tile:focus-visible {
-        color: inherit;
-        text-decoration: none;
-      }
-      a.b-tile,
-      a.b-tile * {
-        cursor: pointer;
-      }
-      a.b-tile:hover .arrow-link,
-      a.b-tile:hover .tile-link-text,
-      a.b-tile:focus-visible .arrow-link,
-      a.b-tile:focus-visible .tile-link-text {
-        text-decoration: underline;
-        text-underline-offset: 4px;
-        text-decoration-thickness: 2px;
-      }
-      .arrow-link span,
-      .tile-link-text span {
-        display: inline-block;
-      }
-      a.b-tile:focus-visible {
-        outline: 3px solid var(--text-dark);
-        outline-offset: 3px;
-      }
-
-      .arrow-link {
-        display: inline-block;
-        margin-top: auto;
-        font-weight: 800;
-        font-size: 1.5rem;
-        text-decoration: none;
-        color: inherit;
-      }
-      .arrow-link span {
-        display: inline-block;
-        transition: transform 0.3s ease;
-      }
-      .b-tile:hover .arrow-link span {
-        transform: translateX(10px);
-      }
-
-      @media (max-width: 900px) {
-        .hero {
-          grid-template-columns: 1fr;
-          height: auto;
-          min-height: 100vh;
-        }
-        .hero-title-block {
-          grid-column: 1;
-          order: 2;
-          padding: 8vw 4vw;
-          border-right: none;
-          border-bottom: none;
-        }
-        .hero-title-block h1 {
-          font-size: 14vw;
-        }
-        .hero-visual-block {
-          grid-column: 1;
-          order: 1;
-          min-height: 50vh;
-          border-bottom: 1px solid var(--text-dark);
-        }
-        .bauhaus-grid {
-          grid-template-columns: repeat(2, 1fr);
-        }
-        .span-col-3,
-        .span-col-4 {
-          grid-column: span 2;
-        }
-      }
-      @media (max-width: 768px) {
-        .bauhaus-grid {
-          grid-template-columns: 1fr;
-        }
-        .span-col-2,
-        .span-col-3,
-        .span-col-4 {
-          grid-column: span 1;
-        }
-        .span-row-2 {
-          grid-row: span 1;
-          min-height: 300px;
-        }
-        .mobile-stack {
-          flex-direction: column !important;
-        }
-        .mobile-stack > div,
-        .mobile-stack > img {
-          width: 100% !important;
-          height: auto !important;
-          flex: none !important;
-        }
-      }
-      .skip-to-content {
-        display: none;
-      }
-    </style>
+    <link rel="stylesheet" href="/src/css/skate-mouse.css" />
 
     <link rel="canonical" href="https://heathernew.com/field-notes/skate-mouse" />
   </head>
-  <body>
+  <body id="skate-mouse-page">
     <a href="#main-content" class="skip-to-content">Skip to main content</a>
     <!--Nav Menu-->
     <header class="site-header">
@@ -347,79 +52,58 @@
     </header>
 
     <main id="main-content">
-      <header class="hero">
-        <div class="hero-title-block">
-          <h1>
-            <span class="wordmark-line">MOUSE</span><span class="wordmark-line">+ SKATE</span>
+      <header class="ds-page-hero sm-hero">
+        <div class="ds-page-hero__text">
+          <p class="ds-page-hero__eyebrow">Field note · 3D printing</p>
+          <h1 class="ds-page-hero__title">
+            <span class="sm-wordmark-line">Mouse</span><span class="sm-wordmark-line">+ Skate</span>
           </h1>
-          <p
-            style="
-              font-size: 1.25rem;
-              line-height: 1.6;
-              color: #444;
-              max-width: 600px;
-              margin-top: 2rem;
-            "
-          >
+          <p class="ds-page-hero__subtitle">
             I created this mouse concept as a fun way to connect my love for skating and my agility
             around a computer. You'll find it in my footer peeking out and responding to your
             movement around the page. Now it's become a real life thing thanks to AI, a labor day
             weekend and my 3d printer. Check out the process below. Yes, it rolls.
           </p>
         </div>
-        <div class="hero-visual-block">
+        <div class="ds-page-hero__media">
           <img src="/assets/rollermouse-B8N_3DBK.jpg" alt="Magic Mouse Skate High-Res Render" />
         </div>
       </header>
 
-      <div class="portfolio-section">
-        <div class="bauhaus-grid">
-          <!-- 1. Intro (span-col-4, Teal bg) -->
-          <div class="b-tile bg-dark-teal span-col-4" style="justify-content: center">
-            <h2 style="font-size: 4rem; color: #fff">
-              3d printed Rolling<br />Mini Quad Roller Skate
-            </h2>
-            <p style="font-size: 1.125rem; line-height: 1.6; max-width: 80ch">
+      <div class="ds-page-body">
+        <load src="../src/partials/components/breadcrumb.html" section="Field Notes" section_href="/field-notes/" title="Mouse + Skate" />
+        <div class="ds-grid">
+          <!-- ROW 1: INTRO -->
+          <div id="tile-mouse-intro" class="ds-tile ds-tone--dark-teal ds-span--full ds-tile--middle">
+            <h2 class="ds-tile__title sm-display">3d printed Rolling<br />Mini Quad Roller Skate</h2>
+            <p class="sm-measure">
               Transform the sleek, minimalist Apple Magic Mouse into a fully functional
               (aesthetically and mechanically) mini quad roller skate. Driven by a rapid, iterative
               CAD workflow using OpenSCAD for parametric precision.
             </p>
           </div>
 
-          <!-- 2. Final Photos (Two span-col-2 images) -->
-          <div class="b-tile img-tile span-col-2">
+          <!-- ROW 2: FINISHED SKATE -->
+          <figure id="tile-mouse-final-top" class="ds-image-tile ds-span--half">
             <img src="/assets/magic-mouse/Left Column.png" alt="Finished skate top" />
-          </div>
-          <div class="b-tile img-tile span-col-2">
+          </figure>
+          <figure id="tile-mouse-final-bottom" class="ds-image-tile ds-span--half">
             <img src="/assets/magic-mouse/Right Column.png" alt="Finished skate bottom" />
-          </div>
+          </figure>
 
-          <!-- 3. Key Wins (span-col-1) -->
-          <div class="b-tile bg-yellow" style="justify-content: center">
-            <h3 style="margin-bottom: 1.5rem; font-size: 1.5rem; font-weight: 800">KEY WINS</h3>
-            <ul
-              style="
-                list-style: none;
-                display: flex;
-                flex-direction: column;
-                gap: 1rem;
-                font-size: 1.125rem;
-                font-weight: 600;
-              "
-            >
-              <li>&bull; Zero-Support Geometry</li>
-              <li>&bull; Mechanical Glue-Assembly</li>
-              <li>&bull; Self-Gapping Glue Nuts</li>
-              <li>&bull; Flawless Fitment</li>
+          <!-- ROW 3: KEY WINS, PROCESS, GLUE NUTS -->
+          <div id="tile-mouse-wins" class="ds-tile ds-tone--yellow ds-span--quarter ds-tile--middle">
+            <h2 class="ds-tile__title">Key wins</h2>
+            <ul class="ds-list">
+              <li>Zero-Support Geometry</li>
+              <li>Mechanical Glue-Assembly</li>
+              <li>Self-Gapping Glue Nuts</li>
+              <li>Flawless Fitment</li>
             </ul>
           </div>
-
-          <!-- 4. The Process (span-col-2) -->
-          <div class="b-tile bg-light-gray span-col-2" style="justify-content: center">
-            <div>
-              <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem">THE PROCESS</h2>
-            </div>
-            <p style="margin-bottom: 1rem">
+          <div id="tile-mouse-process" class="ds-tile ds-tone--light-gray ds-span--half ds-tile--middle">
+            <h2 class="ds-tile__title">The process</h2>
+            <p>
               <strong>Parametric Coding:</strong> Building every component via mathematical
               variables, allowing us to instantly scale, slam, and stretch the design.
             </p>
@@ -428,210 +112,117 @@
               top of the plate to exactly cradle the mouse's curvature for a gapless, snap-in fit.
             </p>
           </div>
-
-          <!-- 5. Self-Gapping (span-col-1) -->
-          <div class="b-tile bg-orange" style="justify-content: center">
-            <h2 style="font-size: 2rem">SELF-GAPPING<br />GLUE NUTS</h2>
-            <p style="font-size: 1rem; line-height: 1.5">
+          <div id="tile-mouse-glue-nuts" class="ds-tile ds-tone--orange ds-span--quarter ds-tile--middle">
+            <h2 class="ds-tile__title">Self-gapping<br />glue nuts</h2>
+            <p>
               A custom hollowed hex nut caps the axle to an exact depth, automatically leaving a
               perfect 0.8mm gap for the wheel to spin freely.
             </p>
           </div>
 
-          <!-- 7. The Evolution (span-col-4) -->
-          <div
-            class="b-tile bg-white span-col-4"
-            style="display: flex; justify-content: center; align-items: center; padding: 0"
-          >
-            <h2 style="font-size: 3rem; margin: 0; text-align: center; width: 100%">
-              The Evolution: Human + AI Pair Programming
-            </h2>
+          <!-- ROW 4: THE EVOLUTION -->
+          <div id="tile-mouse-evolution" class="ds-tile ds-tone--white ds-span--full ds-tile--center">
+            <h2 class="ds-tile__title sm-display">The Evolution: Human + AI Pair Programming</h2>
           </div>
 
-          <!-- 8. First Draft Row -->
-          <div class="b-tile bg-teal span-col-2" style="justify-content: center">
-            <h3 style="margin: 1rem 0 0.5rem 0">THE First Draft</h3>
-            <p style="font-size: 1rem">
+          <!-- ROW 5: FIRST DRAFT -->
+          <div id="tile-mouse-first-draft" class="ds-tile ds-tone--teal ds-span--half ds-tile--middle">
+            <h3>The first draft</h3>
+            <p>
               Our initial block-in of the skate geometry. Before any aggressive styling, dropping,
               or 3D cupping was applied, we established the basic proportions.
             </p>
           </div>
-          <div class="b-tile img-tile span-col-1">
+          <figure id="tile-mouse-width" class="ds-image-tile ds-span--quarter">
             <img src="/assets/magic-mouse/width-measure.png" alt="Width measure" />
-          </div>
-          <div class="b-tile img-tile span-col-1">
+          </figure>
+          <figure id="tile-mouse-length" class="ds-image-tile ds-span--quarter">
             <img src="/assets/magic-mouse/length-measure.png" alt="Length measure" />
-          </div>
+          </figure>
+          <figure id="tile-mouse-draft-renders" class="ds-image-tile ds-span--full sm-trio">
+            <img src="/assets/magic-mouse/First Draft Render 1.png" alt="Draft set 1" />
+            <img src="/assets/magic-mouse/First Draft Render 2.png" alt="Draft set 2" />
+            <img src="/assets/magic-mouse/First Draft Render 3.png" alt="Draft set 3" />
+          </figure>
 
-          <!-- 9. image_set_draft (1400) -->
-          <div
-            class="b-tile img-tile span-col-4 mobile-stack"
-            style="display: flex; flex-direction: row; gap: 1px"
-          >
-            <img
-              src="/assets/magic-mouse/First Draft Render 1.png"
-              alt="Draft set 1"
-              style="flex: 1; object-fit: contain; height: auto"
-            />
-            <img
-              src="/assets/magic-mouse/First Draft Render 2.png"
-              alt="Draft set 2"
-              style="flex: 1; object-fit: contain; height: auto"
-            />
-            <img
-              src="/assets/magic-mouse/First Draft Render 3.png"
-              alt="Draft set 3"
-              style="flex: 1; object-fit: contain; height: auto"
-            />
-          </div>
-
-          <!-- 10. real-skate-reference -->
-          <div class="b-tile bg-yellow span-col-2" style="justify-content: center">
-            <h3 style="margin: 1rem 0 0.5rem 0; color: #111">Visual Grounding</h3>
-            <p style="font-size: 1rem; color: #111; margin-bottom: 1rem">
+          <!-- ROW 6: VISUAL GROUNDING -->
+          <div id="tile-mouse-grounding" class="ds-tile ds-tone--yellow ds-span--half ds-tile--middle">
+            <h3>Visual Grounding</h3>
+            <p>
               Why upload photos? Providing real-world references gives the AI instant geometric
               context. Instead of struggling to describe complex spatial relationships, these
               photographs of my actual roller derby skates grounded the AI in authentic proportions
               and aggressive stance profiles.
             </p>
-            <div
-              style="
-                background-color: #111;
-                color: var(--yellow);
-                padding: 1rem;
-                border-radius: 4px;
-                font-style: italic;
-                font-size: 0.9375rem;
-                line-height: 1.4;
-              "
-            >
-              <strong style="color: #fff; display: block; margin-bottom: 0.25rem"
-                >Prompt Callout:</strong
-              >
+            <div class="sm-prompt">
+              <strong>Prompt Callout:</strong>
               "something i noticed is the toe stop angles directly down right now... let's only look
               at the toe stop here. it's angled out, maybe 45degree angle not straight down..."
             </div>
           </div>
-          <div class="b-tile img-tile span-col-2">
-            <img
-              src="/assets/magic-mouse/Toe Stop Angle Reference.png"
-              alt="Toe Stop Angle Reference"
-            />
-          </div>
-
-          <!-- 11. real-skate-row -->
-          <div class="b-tile img-tile span-col-2">
+          <figure id="tile-mouse-toe-ref" class="ds-image-tile ds-span--half">
+            <img src="/assets/magic-mouse/Toe Stop Angle Reference.png" alt="Toe Stop Angle Reference" />
+          </figure>
+          <figure id="tile-mouse-skate-left" class="ds-image-tile ds-span--half">
             <img src="/assets/magic-mouse/left skate.png" alt="Left skate" />
-          </div>
-          <div class="b-tile img-tile span-col-2">
+          </figure>
+          <figure id="tile-mouse-skate-right" class="ds-image-tile ds-span--half">
             <img src="/assets/magic-mouse/right-skate.png" alt="Right skate" />
-          </div>
+          </figure>
 
-          <!-- 12. reference-scad -->
-          <div class="b-tile bg-white span-col-2" style="justify-content: center">
-            <h3 style="margin: 1rem 0 0.5rem 0; color: #111">Applying the Reference</h3>
-            <p style="font-size: 1rem; color: #111">
+          <!-- ROW 7: APPLYING THE REFERENCE -->
+          <div id="tile-mouse-reference" class="ds-tile ds-tone--white ds-span--half ds-tile--middle">
+            <h3>Applying the Reference</h3>
+            <p>
               Directly applying the geometry from the skate photos, the AI iteratively pitched the
               toe stop boss forward and flattened the rubber wedge to match the derby profile. The
               base block was aggressively slimmed down into a sleek, skeletal silhouette.
             </p>
           </div>
-          <div class="b-tile img-tile span-col-2">
+          <figure id="tile-mouse-scad" class="ds-image-tile ds-span--half">
             <img src="/assets/magic-mouse/scad-colors.png" alt="Toe Stop Pitch Update 1" />
-          </div>
+          </figure>
+          <figure id="tile-mouse-toestop-print" class="ds-image-tile ds-span--full sm-natural">
+            <img src="/assets/magic-mouse/toestop-render-print.png" alt="Toe Stop Pitch Update 2" />
+          </figure>
+          <figure id="tile-mouse-big-print" class="ds-image-tile ds-span--full sm-natural">
+            <img src="/assets/magic-mouse/big-print-test.png" alt="Skeletal Silhouette 2 & 3" />
+          </figure>
 
-          <!-- 13. row -->
-          <div class="b-tile img-tile span-col-4">
-            <img
-              src="/assets/magic-mouse/toestop-render-print.png"
-              alt="Toe Stop Pitch Update 2"
-              style="width: 100%; height: auto; display: block; object-fit: contain"
-            />
+          <!-- ROW 8: COMMUNICATING TO THE AI -->
+          <div id="tile-mouse-communicating" class="ds-tile ds-tone--dark-teal ds-span--half ds-tile--middle">
+            <p class="sm-quote">
+              "Printing different versions showed us where we needed to dial in the different
+              areas. Scaling for a mouse to look exactly as I wanted was a balance between size,
+              width, length. There is also a delicate curve to the mouse and rails to match.”
+            </p>
+            <h3>Communicating to the AI</h3>
+            <p>
+              Often the results would be as I asked, often the solutions the AI proposed would add
+              additional hurdles. The solution was a balancing act between what I was directing
+              and what it was interpreting. I took many screenshots and circled areas in markup to
+              direct and clarify which section I wanted edited.
+            </p>
+            <p>
+              To prevent messy 3D printer supports from ruining the center cradle, we carved a
+              massive "Skeleton Window" entirely through the block. This completely eliminated
+              blind overhangs while saving material. Each test print I adjusted whether the skate
+              would print wheels down or wheels up. The final print was wheels up, this gave the
+              bottom of the plate a perfect finish.
+            </p>
           </div>
+          <figure id="tile-mouse-slivers" class="ds-image-tile ds-span--half sm-stack">
+            <img src="/assets/magic-mouse/2026-09-05_0211_screenshot_slivers.png" alt="Sliver Removal" />
+            <img src="/assets/magic-mouse/2026-09-05_0218_screenshot.png" alt="Skeleton Window" />
+          </figure>
 
-          <!-- 14. big-print-row -->
-          <div class="b-tile img-tile span-col-4">
-            <img
-              src="/assets/magic-mouse/big-print-test.png"
-              alt="Skeletal Silhouette 2 & 3"
-              style="width: 100%; height: auto; display: block; object-fit: contain"
-            />
-          </div>
-
-          <!-- 15. teal-polish -->
-          <div
-            class="b-tile bg-dark-teal span-col-2"
-            style="
-              color: white;
-              display: flex;
-              flex-direction: column;
-              justify-content: center;
-              gap: 2rem;
-            "
-          >
-            <div>
-              <p
-                style="
-                  font-size: 1.125rem;
-                  line-height: 1.5;
-                  color: rgba(255, 255, 255, 0.9);
-                  font-style: italic;
-                  margin-top: 1rem;
-                "
-              >
-                "Printing different versions showed us where we needed to dial in the different
-                areas. Scaling for a mouse to look exactly as I wanted was a balance between size,
-                width, length. There is also a delicate curve to the mouse and rails to match.”
-              </p>
-            </div>
-            <div>
-              <h3 style="margin: 0 0 0.5rem 0; color: #fff">Communicating to the AI</h3>
-              <p style="font-size: 1rem; color: #fff; margin-bottom: 1rem">
-                Often the results would be as I asked, often the solutions the AI proposed would add
-                additional hurtles. The solution was a balancing act between what I was directing
-                and what it was interpreting. I took many screenshots and circled areas in markup to
-                direct and clarify which section I wanted edited.
-              </p>
-              <p style="font-size: 1rem; color: #fff">
-                To prevent messy 3D printer supports from ruining the center cradle, we carved a
-                massive "Skeleton Window" entirely through the block. This completely eliminated
-                blind overhangs while saving material. Each test print I adjusted wether the skate
-                would print wheels down or wheels up. The final print was wheels up, this gave the
-                bottom of the plate a perfect finish.
-              </p>
-            </div>
-          </div>
-          <div class="b-tile img-tile span-col-2" style="display: flex; flex-direction: column">
-            <img
-              src="/assets/magic-mouse/2026-09-05_0211_screenshot_slivers.png"
-              alt="Sliver Removal"
-              style="height: 50%"
-            />
-            <img
-              src="/assets/magic-mouse/2026-09-05_0218_screenshot.png"
-              alt="Skeleton Window"
-              style="height: 50%"
-            />
-          </div>
-
-          <!-- 16. orange-row-skate -->
-          <div class="b-tile bg-orange span-col-2" style="justify-content: center">
-            <p
-              style="
-                font-style: italic;
-                font-size: 1.1875rem;
-                font-weight: 600;
-                margin: 0 0 2rem 0;
-                line-height: 1.4;
-                color: #111;
-              "
-            >
+          <!-- ROW 9: REFINING THE DESIGN -->
+          <div id="tile-mouse-refining" class="ds-tile ds-tone--orange ds-span--half ds-tile--middle">
+            <p class="sm-quote">
               "i can't wait to print this! i printed v13... it probably has an hour left."
             </p>
-            <h3 style="margin-bottom: 0.5rem; font-size: 1.5rem; color: #111">
-              Refining the design
-            </h3>
-            <p style="font-size: 1.0625rem; line-height: 1.5; color: #111">
+            <h3>Refining the design</h3>
+            <p>
               Moving from digital to physical. These early test prints confirmed our overall
               geometry but immediately highlighted areas where the printer struggled with overhangs
               and thin walls. Supplying the AI with these images helped me establish my intent and
@@ -639,69 +230,36 @@
               right but also front to back to nest it with the black rails perfectly.
             </p>
           </div>
-          <div class="b-tile img-tile span-col-2">
+          <figure id="tile-mouse-blue-print" class="ds-image-tile ds-span--half">
             <img src="/assets/magic-mouse/light-blue-test-print.png" alt="Test Print Check 2" />
-          </div>
+          </figure>
 
-          <!-- 17. Gray Row -->
-          <div
-            class="b-tile bg-light-gray span-col-4 mobile-stack"
-            style="display: flex; flex-direction: row; padding: 0"
-          >
-            <div style="width: 500px">
-              <img
-                src="/assets/magic-mouse/gray-scale-print.png"
-                alt="Gap in Bolt Fix"
-                style="width: 100%; height: auto; display: block; object-fit: contain"
-              />
-            </div>
-            <div
-              style="
-                flex: 1;
-                padding: 2.5rem;
-                display: flex;
-                flex-direction: column;
-                justify-content: center;
-              "
-            >
-              <p
-                style="
-                  font-style: italic;
-                  font-size: 1.1875rem;
-                  font-weight: 600;
-                  margin: 0 0 2rem 0;
-                  line-height: 1.4;
-                  color: #111;
-                "
-              >
-                "to print in place multi colors this small thing would take 11 hours and waste a lot
-                of filament. I envision being able to push the toe stop bolt into a hole and glue
-                it."
-              </p>
-              <h3 style="margin: 1rem 0 0.5rem 0">The Mechanical Pivot</h3>
-              <p style="font-size: 1.0625rem; line-height: 1.5">
-                Rather than wasting 11 hours and spools of filament on automated AMS color swaps, we
-                re-architected the CAD for modular glue-assembly. We engineered precise 6.4mm anchor
-                holes, bare axles, and slip-over nuts so the skate could be assembled by hand
-                perfectly.
-              </p>
-            </div>
+          <!-- ROW 10: THE MECHANICAL PIVOT -->
+          <figure id="tile-mouse-gray-print" class="ds-image-tile ds-image-tile--on-color ds-tone--light-gray ds-span--half">
+            <img src="/assets/magic-mouse/gray-scale-print.png" alt="Gap in Bolt Fix" />
+          </figure>
+          <div id="tile-mouse-pivot" class="ds-tile ds-tone--light-gray ds-span--half ds-tile--middle">
+            <p class="sm-quote">
+              "to print in place multi colors this small thing would take 11 hours and waste a lot
+              of filament. I envision being able to push the toe stop bolt into a hole and glue
+              it."
+            </p>
+            <h3>The Mechanical Pivot</h3>
+            <p>
+              Rather than wasting 11 hours and spools of filament on automated AMS color swaps, we
+              re-architected the CAD for modular glue-assembly. We engineered precise 6.4mm anchor
+              holes, bare axles, and slip-over nuts so the skate could be assembled by hand
+              perfectly.
+            </p>
           </div>
+          <figure id="tile-mouse-versions-1" class="ds-image-tile ds-span--full sm-natural">
+            <img src="/assets/magic-mouse/3d-print-versions_1.jpg" alt="3D Print Versions 1" />
+          </figure>
 
-          <div class="b-tile img-tile span-col-4">
-            <img
-              src="/assets/magic-mouse/3d-print-versions_1.jpg"
-              alt="3D Print Versions 1"
-              style="width: 100%; height: auto; display: block; object-fit: contain"
-            />
-          </div>
-
-          <!-- 18. White row (Version History & Final Stats) -->
-          <div class="b-tile bg-white span-col-2" style="justify-content: center">
-            <div>
-              <h2>Version History</h2>
-            </div>
-            <p style="font-size: 1.0625rem; margin-bottom: 1.5rem">
+          <!-- ROW 11: VERSION HISTORY + FINAL STATS -->
+          <div id="tile-mouse-versions" class="ds-tile ds-tone--white ds-span--half ds-tile--middle">
+            <h2 class="ds-tile__title">Version History</h2>
+            <p>
               We rapidly progressed through 21 major iterations.<br />
               V1-V3 established base geometry.<br />
               V6-V8 chopped the plate down to exactly 77x36mm.<br />
@@ -711,118 +269,52 @@
               V21 was our final version. It includes printing in place with swappable wide body
               wheels.
             </p>
-            <div>
-              <img
-                src="/assets/magic-mouse/version-history-print.png"
-                alt="Iteration timeline"
-                style="width: 100%; border-radius: 8px"
-              />
-            </div>
+            <img class="sm-timeline" src="/assets/magic-mouse/version-history-print.png" alt="Iteration timeline" />
           </div>
+          <div id="tile-mouse-v21" class="ds-tile ds-tone--teal ds-span--half ds-tile--middle">
+            <h2 class="ds-tile__title sm-display">V21 THICC GIRL<br />WHEELS EDITION</h2>
+            <dl class="ds-facts sm-specs">
+              <div><dt>Plate</dt><dd>77mm × 36mm</dd></div>
+              <div><dt>Wheelbase</dt><dd>58mm</dd></div>
+              <div><dt>Wheels</dt><dd>22mm Ø × 18mm W</dd></div>
+              <div><dt>Toe Stop</dt><dd>35° tilt, 22mm Ø</dd></div>
+            </dl>
+          </div>
+          <figure id="tile-mouse-versions-2" class="ds-image-tile ds-span--full sm-natural">
+            <img src="/assets/magic-mouse/3d-print-versions_2.jpg" alt="3D Print Versions 2" />
+          </figure>
 
-          <div class="b-tile bg-teal span-col-2" style="justify-content: center">
-            <div>
-              <h2 style="font-size: 3rem; color: #111; line-height: 1.1">
-                V21 THICC GIRL<br />WHEELS EDITION
-              </h2>
-            </div>
-            <div style="display: flex; flex-direction: column; gap: 2rem; margin-top: 2rem">
-              <div style="display: flex; gap: 1rem">
-                <div style="flex: 1">
-                  <h3 style="font-size: 1.1875rem; margin-bottom: 0.5rem">Plate</h3>
-                  <p style="font-weight: 700; font-size: 1.5rem; color: #111">77mm × 36mm</p>
-                </div>
-                <div style="flex: 1">
-                  <h3 style="font-size: 1.1875rem; margin-bottom: 0.5rem">Wheelbase</h3>
-                  <p style="font-weight: 700; font-size: 1.5rem; color: #111">58mm</p>
-                </div>
-              </div>
-              <div style="display: flex; gap: 1rem">
-                <div style="flex: 1">
-                  <h3 style="font-size: 1.1875rem; margin-bottom: 0.5rem">Wheels</h3>
-                  <p style="font-weight: 700; font-size: 1.5rem; color: #111">22mm Ø × 18mm W</p>
-                </div>
-                <div style="flex: 1">
-                  <h3 style="font-size: 1.1875rem; margin-bottom: 0.5rem">Toe Stop</h3>
-                  <p style="font-weight: 700; font-size: 1.5rem; color: #111">35° tilt, 22mm Ø</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="b-tile img-tile span-col-4">
-            <img
-              src="/assets/magic-mouse/3d-print-versions_2.jpg"
-              alt="3D Print Versions 2"
-              style="width: 100%; height: auto; display: block; object-fit: contain"
-            />
-          </div>
-
-          <!-- 19. Paton-heather row -->
-          <div class="b-tile img-tile span-col-2" style="background-color: #fcfcf4">
-            <img
-              src="/assets/magic-mouse/paton.png"
-              alt="V17 Assembly Render"
-              style="object-fit: contain; padding: 2rem"
-            />
-          </div>
-          <div class="b-tile img-tile span-col-2">
+          <!-- ROW 12: ASSEMBLY -->
+          <figure id="tile-mouse-paton" class="ds-image-tile ds-image-tile--on-color ds-tone--white ds-span--half">
+            <img src="/assets/magic-mouse/paton.png" alt="V17 Assembly Render" />
+          </figure>
+          <figure id="tile-mouse-peeling" class="ds-image-tile ds-span--half">
             <img src="/assets/magic-mouse/Heather-peeling.png" alt="Heather peeling" />
-          </div>
+          </figure>
 
-          <!-- 20. finished-mouse-video -->
-          <div class="b-tile img-tile span-col-4" style="background-color: var(--teal)">
+          <!-- ROW 13: IT ROLLS -->
+          <div id="tile-mouse-video" class="ds-embed ds-tone--teal ds-span--full">
             <video
+              class="sm-video"
               src="/assets/magic-mouse/mouse-skate-video.mp4"
               controls
               autoplay
               muted
               playsinline
-              style="object-fit: cover; width: 100%; height: 100%"
             ></video>
           </div>
 
-          <!-- 21. Back to Top / Let's Connect -->
-          <a
-            href="#main-content"
-            class="b-tile bg-lime"
-            id="tile-derby-back-top"
-            style="text-decoration: none"
-          >
-            <div
-              style="
-                width: 80px;
-                height: 80px;
-                border-radius: 50% 0 50% 50%;
-                background-color: var(--text-dark);
-                margin-bottom: 2rem;
-              "
-            ></div>
-            <span class="arrow-link" style="margin-top: auto">Back to Top <span>↑</span></span>
+          <!-- ROW 14: BACK TO TOP + KEEP ROLLING -->
+          <a id="tile-mouse-back-top" class="ds-tile ds-tone--lime ds-span--quarter" href="#main-content">
+            <div class="sm-leaf" aria-hidden="true"></div>
+            <span class="ds-tile__link">Back to Top <span aria-hidden="true">↑</span></span>
           </a>
-
-          <div class="b-tile bg-dark-teal span-col-3">
-            <h2 style="font-size: 4rem; letter-spacing: -2px; margin-top: 1rem; color: #fff">
-              Keep Rolling.
-            </h2>
-            <div style="display: flex; gap: 2rem; margin-top: 2rem; flex-wrap: wrap">
-              <a
-                href="mailto:heather@heathernew.com"
-                target="_blank"
-                rel="noopener"
-                class="arrow-link"
-                style="color: var(--lime); font-size: 1.1875rem"
-                >Email Me <span>→</span></a
-              >
-              <a
-                href="https://linkedin.com/in/newheather"
-                target="_blank"
-                rel="noopener"
-                class="arrow-link"
-                style="color: var(--yellow); font-size: 1.1875rem"
-                >LinkedIn <span>→</span></a
-              >
-            </div>
+          <div id="tile-mouse-keep-rolling" class="ds-tile ds-tone--dark-teal ds-span--three-quarter">
+            <h2 class="ds-tile__title sm-display">Keep Rolling.</h2>
+            <p class="sm-links">
+              <a class="ds-tile__link" href="mailto:heather@heathernew.com">Email Me <span aria-hidden="true">→</span></a>
+              <a class="ds-tile__link" href="https://linkedin.com/in/newheather" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">→</span></a>
+            </p>
           </div>
         </div>
       </div>
