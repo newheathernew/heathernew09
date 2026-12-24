@@ -20,19 +20,27 @@
 }
 /* A tile always fills its column, never more: a tile with an aspect ratio
    is not stretched by the grid, so its 240px minimum height set its width */
-.ds-grid > * {
+.ds-grid > *,
+.ds-grid__group > * {
   min-width: 0;
   width: 100%;
+}
+/* A group holds tiles that sit on the desktop grid as usual but can be
+   reordered as one stack on phones (the page sets the order) */
+.ds-grid__group {
+  display: contents;
 }
 
 @media (min-width: 768px) {
   .ds-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .ds-grid > * {
+  .ds-grid > *,
+  .ds-grid__group > * {
     grid-column: span 2;
   }
-  .ds-grid > .ds-span--quarter {
+  .ds-grid > .ds-span--quarter,
+  .ds-grid__group > .ds-span--quarter {
     grid-column: span 1;
   }
 }
@@ -42,19 +50,25 @@
     grid-template-columns: repeat(8, minmax(0, 1fr));
   }
   .ds-grid > *,
-  .ds-grid > .ds-span--quarter {
+  .ds-grid__group > *,
+  .ds-grid > .ds-span--quarter,
+  .ds-grid__group > .ds-span--quarter {
     grid-column: span 2;
   }
-  .ds-grid > .ds-span--half {
+  .ds-grid > .ds-span--half,
+  .ds-grid__group > .ds-span--half {
     grid-column: span 4;
   }
-  .ds-grid > .ds-span--three-quarter {
+  .ds-grid > .ds-span--three-quarter,
+  .ds-grid__group > .ds-span--three-quarter {
     grid-column: span 6;
   }
-  .ds-grid > .ds-span--full {
+  .ds-grid > .ds-span--full,
+  .ds-grid__group > .ds-span--full {
     grid-column: span 8;
   }
-  .ds-grid > .ds-span--tall {
+  .ds-grid > .ds-span--tall,
+  .ds-grid__group > .ds-span--tall {
     grid-row: span 2;
   }
 }

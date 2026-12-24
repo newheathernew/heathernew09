@@ -25,702 +25,13 @@
     <!-- Import GSAP for high-performance elevated motion -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 
-    <!-- Shared header/nav-overlay/footer chrome (.site-header, .pages-nav-icon,
-         .pages-menu-overlay, .footer-section, etc.) lives only in global.css —
-         this page's own <style> below only covers its hero/grid layout, not
-         the shared chrome. Linked BEFORE the inline block (not after, like
-         most other pages) specifically so this page's own .b-tile and other
-         overlapping rules still win by normal cascade order — global.css
-         defines .b-tile too, with different values. Restored 2026-09-23
-         after being accidentally dropped along with a stale build-output
-         CSS bundle that had been silently providing this chrome. -->
+    <!-- global.css carries the shared chrome and the design system components;
+         homepage.css holds only what is particular to this page (hero, a few tiles). -->
     <link rel="stylesheet" href="/src/css/global.css" />
+    <link rel="stylesheet" href="/src/css/homepage.css" />
 
-    <style>
-      :root {
-        --bg-color: #f4f4f4;
-        --grid-gap: 30px;
-        --shape-size: 35px;
-      }
-
-      * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-
-      body {
-        background-color: var(--bg-color);
-        color: var(--text-dark);
-        font-family: 'Manrope', sans-serif;
-        overflow-x: hidden;
-      }
-
-      /* --- HERO SECTION --- */
-      .hero {
-        position: relative;
-        width: 100%;
-        max-width: 1800px;
-        margin: 0 auto;
-        height: 70vh;
-        max-height: 760px;
-        min-height: 500px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        overflow: hidden;
-        background-color: var(--bg-color);
-      }
-
-      #grid-container {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        align-content: center;
-        width: 100%;
-        height: 100%;
-        padding: 40px;
-        gap: var(--grid-gap);
-      }
-
-      .hero-overlay {
-        position: absolute;
-        top: 50%;
-        left: 4vw;
-        transform: translateY(-50%);
-        text-align: left;
-        background: rgba(244, 244, 244, 0.9);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        padding: 3.5rem;
-        border-radius: 0;
-        box-shadow: 15px 15px 0px rgba(0, 0, 0, 0.08);
-        pointer-events: none;
-        border: 2px solid var(--text-dark);
-        z-index: 100;
-        max-width: 650px;
-      }
-
-      .hero-overlay h1 {
-        font-size: 3rem; /* 48px: the full-sentence headline needs H2 size to fit */
-        color: var(--text-dark);
-        margin-bottom: 1.5rem;
-        letter-spacing: -2px;
-        font-weight: 800;
-        line-height: 1;
-      }
-
-      .hero-overlay h2 {
-        font-size: 1.5rem;
-        color: var(--dark-teal);
-        margin-bottom: 1.5rem;
-        font-weight: 800;
-      }
-
-      .hero-overlay p {
-        font-size: 1.125rem; /* 18px */
-        color: #333;
-        line-height: 1.6;
-        font-weight: 600;
-      }
-
-      /* --- SHAPE COMPONENTS --- */
-      .shape-wrapper {
-        position: relative;
-        width: var(--shape-size);
-        height: var(--shape-size);
-        display: flex;
-        justify-content: center;
-        align-items: center;
-      }
-
-      .shape {
-        width: 100%;
-        height: 100%;
-        position: absolute;
-        transform-origin: center center;
-        will-change: transform, border-radius;
-        transform: translateZ(0);
-        cursor: pointer;
-      }
-
-      .shape.circle {
-        border-radius: 50%;
-      }
-      .shape.square {
-        border-radius: 0%;
-      }
-
-      /* --- STRICT BAUHAUS GRID SECTION --- */
-      .portfolio-section {
-        padding: 4rem 2vw 2rem;
-        background-color: var(--bg-color);
-        display: flex;
-        justify-content: center;
-      }
-
-      .bauhaus-grid {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        grid-auto-rows: minmax(240px, auto);
-        width: 100%;
-        max-width: 1400px;
-        /* The defining borders of the structural grid */
-        border-top: 1px solid #000;
-        border-left: 1px solid var(--text-dark);
-        background: var(--bg-color);
-      }
-
-      .b-tile {
-        /* Enables scaling child typography based on container width */
-        container-type: inline-size;
-        border-right: 1px solid var(--text-dark);
-        border-bottom: 1px solid var(--text-dark);
-        padding: 2.5rem;
-        position: relative;
-        overflow: hidden;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        transition:
-          background-color 0.4s ease,
-          color 0.4s ease;
-        /* Default inversion vars for tiles with no bg-* class */
-        --tile-bg: var(--bg-color);
-        --tile-text: var(--text-dark);
-      }
-
-      /* Grid Spans */
-      .span-col-2 {
-        grid-column: span 2;
-      }
-      .span-col-3 {
-        grid-column: span 3;
-      }
-      .span-col-4 {
-        grid-column: span 4;
-      }
-      .span-row-2 {
-        grid-row: span 2;
-      }
-
-      /* Mobile adjustments */
-      @media (max-width: 900px) {
-        .bauhaus-grid {
-          grid-template-columns: repeat(2, 1fr);
-        }
-        .span-col-3,
-        .span-col-4 {
-          grid-column: span 2;
-        }
-        .hero-overlay {
-          left: 20px;
-          right: 20px;
-          max-width: calc(100vw - 40px);
-          padding: 2rem;
-        }
-        .hero-overlay h1 {
-          font-size: 2rem;
-        }
-      }
-      @media (max-width: 768px) {
-        .bauhaus-grid {
-          grid-template-columns: 1fr;
-        }
-        .span-col-2,
-        .span-col-3,
-        .span-col-4 {
-          grid-column: span 1;
-        }
-        .span-row-2 {
-          grid-row: span 1;
-          min-height: 300px;
-        }
-      }
-
-      /* Groups that keep the desktop grid but reorder on phones. */
-      .home-cluster {
-        display: contents;
-      }
-      /* Desktop: the Zen Garden text comes first in the markup (so phones read text, then
-         picture), but sits on the right with the tree picture on the left, in row 3 under
-         BUILT 26's two rows. */
-      @media (min-width: 901px) {
-        #tile-home-tree-illustration {
-          grid-area: 3 / 1 / 4 / 3;
-        }
-        #tile-home-tree-intro {
-          grid-area: 3 / 3 / 4 / 5;
-        }
-        /* The photo keeps its proportions (691 x 777 at 1440); the BUILT 26 text
-           beside it stretches to match. */
-        #tile-home-built26-photo {
-          aspect-ratio: 8 / 9;
-        }
-      }
-      @media (max-width: 768px) {
-        .home-cluster {
-          display: flex;
-          flex-direction: column;
-        }
-        .home-cluster > * {
-          min-height: 240px;
-        }
-        #tile-home-parasite-game-intro { order: 1; }
-        #tile-home-parasite-intro { order: 2; }
-        #tile-home-parasite-boom { order: 3; }
-        #tile-home-results { order: 4; }
-        #tile-home-parasite-leaderboard { order: 5; }
-        #tile-home-comic-intro { order: 6; }
-        #tile-home-parasite-dalmatian { order: 7; }
-        #tile-home-swatch-link { order: 1; }
-        #tile-home-swatch-img { order: 2; }
-        #tile-home-derby-throwback { order: 3; }
-        #tile-home-command-z { order: 4; }
-      }
-
-      /* Tile Content Typography */
-      .b-tile h2 {
-        font-size: 2.5rem;
-        font-weight: 800;
-        line-height: 1.1;
-        margin-bottom: 1rem;
-        text-transform: uppercase;
-        letter-spacing: -1px;
-      }
-
-      .b-tile h3 {
-        font-size: 1.25rem;
-        font-weight: 600;
-        margin-bottom: 0.5rem;
-        text-transform: uppercase;
-      }
-
-      .b-tile p {
-        font-size: 1.125rem;
-        line-height: 1.6;
-        font-weight: 400;
-      }
-
-      .b-tile .meta {
-        font-size: 0.875rem; /* 14px */
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-      }
-
-      /* Background Colors, define --tile-bg / --tile-text for hover inversion */
-      .bg-white {
-        --tile-bg: #ffffff;
-        --tile-text: var(--text-dark);
-        background-color: var(--tile-bg);
-        color: var(--tile-text);
-      }
-      .bg-teal {
-        --tile-bg: var(--teal);
-        --tile-text: #111111;
-        background-color: var(--tile-bg);
-        color: var(--tile-text);
-      }
-      .bg-dark-teal {
-        --tile-bg: var(--dark-teal);
-        --tile-text: #fff;
-        background-color: var(--tile-bg);
-        color: var(--tile-text);
-      }
-      .bg-yellow {
-        --tile-bg: var(--yellow);
-        --tile-text: var(--text-dark);
-        background-color: var(--tile-bg);
-        color: var(--tile-text);
-      }
-      .bg-orange {
-        --tile-bg: var(--orange);
-        --tile-text: #111111;
-        background-color: var(--tile-bg);
-        color: var(--tile-text);
-      }
-      .bg-lime {
-        --tile-bg: var(--lime);
-        --tile-text: var(--text-dark);
-        background-color: var(--tile-bg);
-        color: var(--tile-text);
-      }
-      .bg-light-gray {
-        --tile-bg: var(--light-gray);
-        --tile-text: var(--text-dark);
-        background-color: var(--tile-bg);
-        color: var(--tile-text);
-      }
-      .bg-mid-gray {
-        --tile-bg: var(--mid-gray);
-        --tile-text: var(--text-dark);
-        background-color: var(--tile-bg);
-        color: var(--tile-text);
-      }
-
-      /* Image Tiles */
-      .img-tile {
-        padding: 0;
-        display: block;
-      }
-      .img-tile img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
-      }
-      a.img-tile:hover img,
-      .img-tile:has(a):hover img {
-        transform: scale(1.05);
-      }
-
-      /* Remove default link styling from tile anchors */
-      a.b-tile {
-        text-decoration: none;
-        color: inherit;
-      }
-
-      /* Menu button labels. The homepage does not resolve src/css/global.css,
-         so these have to live here too or both words render at once. */
-      .pages-nav-icon {
-        border: none;
-        font: inherit;
-        width: auto;
-        min-width: 92px;
-        padding: 0 1.5rem;
-      }
-      #nav-hamburger-icon {
-        position: static;
-        width: auto;
-        height: auto;
-      }
-      #nav-hamburger-icon .nav-label,
-      #nav-hamburger-icon.active .nav-label {
-        position: static;
-        width: auto;
-        height: auto;
-        background: none;
-        border-radius: 0;
-        transform: none;
-        opacity: 1;
-        color: var(--white, #fff);
-        font-family: inherit;
-        font-weight: 800;
-        font-size: 0.875rem;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        line-height: 1;
-        white-space: nowrap;
-      }
-      #nav-hamburger-icon .nav-label-open,
-      #nav-hamburger-icon .nav-label-close {
-        display: none;
-      }
-      #nav-hamburger-icon .nav-label-open {
-        display: inline-block;
-      }
-      .pages-nav-icon.active #nav-hamburger-icon .nav-label-open {
-        display: none;
-      }
-      .pages-nav-icon.active #nav-hamburger-icon .nav-label-close {
-        display: inline-block;
-      }
-      .pages-nav-icon:focus-visible {
-        outline: 3px solid var(--lime, #b2f81d);
-        outline-offset: -6px;
-      }
-
-      /* Ten nav items at 1.2rem need roughly 830px of height; a laptop viewport is
-         often under 800px, so the last items were cut off. Scoped to the overlay id
-         because global.css, nav.css and header.css all define .pages-main-nav a and
-         the winner depends on bundle order. */
-      #pages-overlay .pages-menu-content {
-        overflow-y: auto;
-      }
-
-      @media (min-width: 769px) and (max-width: 1280px) {
-        #pages-overlay .pages-menu-content {
-          padding: 88px 48px;
-        }
-        #pages-overlay .pages-main-nav {
-          gap: 0.15rem;
-        }
-        #pages-overlay .pages-main-nav a {
-          font-size: 1.0625rem; /* 17px */
-          padding: 0.6rem 0;
-        }
-      }
-
-      @media (min-width: 769px) and (max-height: 900px) {
-        #pages-overlay .pages-menu-content {
-          padding: 64px 48px;
-          justify-content: center;
-        }
-        #pages-overlay .pages-main-nav {
-          gap: 0.1rem;
-        }
-        #pages-overlay .pages-main-nav a {
-          font-size: 1.0625rem; /* 17px */
-          padding: 0.55rem 0;
-        }
-      }
-
-      /* Idea block: the circle is a real button. Clicking it turns the idea
-         (circle) into the built thing (square) and flips the tile to lime. */
-      .idea-circle {
-        border: none;
-        padding: 0;
-        appearance: none;
-        background-color: var(--bg-color);
-        cursor: pointer;
-        transition:
-          transform 0.4s ease,
-          border-radius 0.4s ease,
-          background-color 0.4s ease;
-      }
-      .idea-circle:focus-visible {
-        outline: 3px solid var(--text-dark);
-        outline-offset: 4px;
-      }
-      .idea-block.is-active {
-        background-color: var(--lime);
-      }
-      .idea-block.is-active .idea-circle {
-        transform: rotate(45deg) scale(1.15);
-        border-radius: 10px;
-        background-color: var(--text-dark);
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .idea-circle {
-          transition: none;
-        }
-        .idea-block.is-active .idea-circle {
-          transform: none;
-        }
-      }
-
-      /* The tile itself is the link now, so the base a / a:hover colours would
-         recolour the whole cell. Tile anchors never take link colouring. */
-      a.b-tile,
-      a.b-tile:hover,
-      a.b-tile:focus-visible {
-        color: var(--tile-text, inherit);
-      }
-
-      /* Hover: nothing moves. The whole cell is the link, so it takes a pointer
-         cursor, and the tile's own link text underlines to show where it goes. */
-      a.b-tile,
-      a.b-tile * {
-        cursor: pointer;
-      }
-      a.arrow-link:hover,
-      a.arrow-link:focus-visible,
-      a.b-tile:hover .arrow-link,
-      a.b-tile:hover .tile-link-text,
-      a.b-tile:focus-visible .arrow-link,
-      a.b-tile:focus-visible .tile-link-text {
-        text-decoration: underline;
-        text-underline-offset: 4px;
-        text-decoration-thickness: 2px;
-      }
-      /* The arrow stays out of the underline: a parent's decoration does not
-         span an atomic inline, so inline-block lets the glyph sit clear of it. */
-      .arrow-link span,
-      .tile-link-text span {
-        display: inline-block;
-      }
-      a.b-tile:focus-visible {
-        outline: 3px solid var(--text-dark);
-        outline-offset: 3px;
-      }
-
-      .arrow-link {
-        /* inline-block, not inline-flex: a flex item cannot escape the
-           parent underline, an atomic inline can. */
-        display: inline-block;
-        margin-top: auto;
-        font-weight: 800;
-        font-size: 1.5rem;
-        text-decoration: none;
-        color: inherit;
-      }
-      .arrow-link span {
-        display: inline-block;
-        transition: transform 0.3s ease;
-      }
-      .b-tile:hover .arrow-link span {
-        transform: translateX(10px);
-      }
-
-      /* Graphic Elements within tiles */
-      .bauhaus-circle {
-        width: 80px;
-        height: 80px;
-        border-radius: 50%;
-        background-color: var(--text-dark);
-        margin-bottom: 2rem;
-      }
-      .bauhaus-square {
-        width: 80px;
-        height: 80px;
-        background-color: #fff;
-        margin-bottom: 2rem;
-      }
-
-      /* Testimonials Bauhaus Style */
-      .testimonial-card {
-        transition:
-          background-color 0.1s steps(1),
-          color 0.1s steps(1);
-        min-height: 280px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-      }
-      .quote-icon {
-        background-color: var(--quote-color, var(--orange));
-        mask-image: url("data:image/svg+xml,%3Csvg width='265' height='266' viewBox='0 0 265 266' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M82.8125 66.5C55.4779 66.5 33.125 88.9373 33.125 116.375V199.5H115.938V116.375H49.6875C49.6875 97.9316 64.4385 83.125 82.8125 83.125V66.5ZM198.75 66.5C171.415 66.5 149.062 88.9373 149.062 116.375V199.5H231.875V116.375H165.625C165.625 97.9316 180.376 83.125 198.75 83.125V66.5ZM49.6875 133H99.375V182.875H49.6875V133ZM165.625 133H215.312V182.875H165.625V133Z' fill='%23FF7500'/%3E%3C/svg%3E");
-        mask-size: contain;
-        mask-repeat: no-repeat;
-        -webkit-mask-image: url("data:image/svg+xml,%3Csvg width='265' height='266' viewBox='0 0 265 266' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M82.8125 66.5C55.4779 66.5 33.125 88.9373 33.125 116.375V199.5H115.938V116.375H49.6875C49.6875 97.9316 64.4385 83.125 82.8125 83.125V66.5ZM198.75 66.5C171.415 66.5 149.062 88.9373 149.062 116.375V199.5H231.875V116.375H165.625C165.625 97.9316 180.376 83.125 198.75 83.125V66.5ZM49.6875 133H99.375V182.875H49.6875V133ZM165.625 133H215.312V182.875H165.625V133Z' fill='%23FF7500'/%3E%3C/svg%3E");
-        -webkit-mask-size: contain;
-        -webkit-mask-repeat: no-repeat;
-        transition: background-color 0.1s steps(1);
-        width: 60px;
-        height: 60px;
-        position: absolute;
-      }
-      .quote-icon.top {
-        top: 1.5rem;
-        left: 1.5rem;
-      }
-      .quote-icon.bottom {
-        bottom: 1.5rem;
-        right: 1.5rem;
-        transform: rotate(180deg);
-      }
-
-      .quote-text {
-        font-size: 1.125rem; /* 18px */
-        line-height: 1.4;
-        font-weight: 700;
-        margin-bottom: 2rem;
-        padding: 3rem 1rem 0;
-      }
-      .quote-author {
-        font-size: 0.8125rem; /* 13px */
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-        margin-top: auto;
-        padding: 0 1rem 1rem;
-      }
-      .quote-author::before {
-        content: '';
-      }
-
-      .site-header {
-        position: static !important;
-      }
-      .b-tile-fullimage {
-        border-right: 1px solid var(--text-dark);
-        border-bottom: 1px solid var(--text-dark);
-        overflow: hidden;
-        display: flex;
-        flex-direction: column;
-      }
-      .img-text {
-        padding: 0;
-        display: block;
-      }
-      img.scully {
-        position: absolute;
-        right: 0;
-        bottom: 0;
-        height: 100%;
-        width: auto;
-        z-index: 0;
-      }
-
-      h3.sculls {
-        position: relative;
-        z-index: 1;
-      }
-      .b-tile a {
-        text-decoration: none;
-      }
-      .hot-spot-audio button {
-        background-color: #f6bb0f;
-        font-weight: 800;
-        text-transform: uppercase;
-        color: #000;
-        border: 0;
-      }
-      .which-swatch-tile {
-      }
-      @media (max-width: 600px) {
-        .which-swatch-tile {
-        }
-        html,
-        body {
-          max-width: 100%;
-          overflow-x: hidden;
-        }
-      }
-
-      /* Match every other page: below 768px the drawer becomes a full-width,
-         centre-aligned menu with larger touch targets. */
-      @media (max-width: 768px) {
-        #pages-overlay .pages-menu-content {
-          max-width: 100%;
-          min-width: 100%;
-          padding: 80px 30px;
-          align-items: center;
-          justify-content: center;
-          clip-path: none !important;
-          -webkit-clip-path: none !important;
-        }
-        #pages-overlay .pages-main-nav {
-          align-items: center;
-          text-align: center;
-        }
-        #pages-overlay .pages-main-nav {
-          gap: 0;
-        }
-        #pages-overlay .pages-main-nav a {
-          font-size: 1.25rem;
-          padding: 0.6rem 0;
-          justify-content: center;
-        }
-      }
-
-      /* Mobile: one column, every cell full width, and the menu button sized
-         to its label. Duplicated here because this page has its own CSS. */
-      @media (max-width: 768px) {
-        .bauhaus-grid {
-          grid-template-columns: 1fr !important;
-        }
-        .bauhaus-grid > * {
-          grid-column: 1 / -1 !important;
-          grid-row: auto !important;
-        }
-        .pages-nav-icon {
-          width: auto !important;
-          height: 60px;
-          min-width: 88px;
-          padding: 0 1.25rem;
-        }
-      }
-    
-      @media print {
-        a.skip-to-content,
-        .motion-control {
-          display: none !important;
-        }
-      }
-</style>
     <script type="module" src="/src/js/site-core.js"></script>
+    <script type="module" src="/src/js/components/audio-sampler.js"></script>
 
     <link rel="canonical" href="https://heathernew.com/" />
     <meta property="og:type" content="website" />
@@ -766,440 +77,229 @@
         </div>
       </header>
 
-      <!-- Structural Bauhaus Grid Section -->
-      <div class="portfolio-section">
-        <div class="bauhaus-grid">
-          <!-- Row 1: BUILT 26, the latest project -->
-          <a
-            href="/work/built-26"
-            class="b-tile bg-dark-teal span-col-2 span-row-2"
-            id="tile-home-built26-intro"
-            style="text-decoration: none"
-          >
-            <h2>BUILT 26: Scan Station Alpha</h2>
-            <p>
-              One badge, three experiences. An NFC networking experience for MERGE's executive
-              gathering at Salamander Resort, from a welcome quiz to a wine pairing to a campfire
-              tale that knew your name.
-            </p>
-            <span class="arrow-link" style="margin-top: 1.5rem">View Project <span>→</span></span>
+      <div class="ds-page-body home-body">
+        <div class="ds-grid">
+          <!-- BUILT 26, the latest project -->
+          <a href="/work/built-26" id="tile-home-built26-intro" class="ds-tile ds-tone--dark-teal ds-span--half ds-span--tall">
+            <div>
+              <h2 class="ds-tile__title">BUILT 26: Scan Station Alpha</h2>
+              <p>
+                One badge, three experiences. An NFC networking experience for MERGE's executive
+                gathering at Salamander Resort, from a welcome quiz to a wine pairing to a campfire
+                tale that knew your name.
+              </p>
+            </div>
+            <span class="ds-tile__link">View Project <span>→</span></span>
           </a>
-          <a
-            id="tile-home-built26-photo"
-            href="/work/built-26"
-            class="b-tile img-tile span-col-2 span-row-2"
-          >
-            <img
-              src="/assets/built26/tm-pour-pair-station.jpg"
-              alt="A guest at the Pour and Pair wine station at BUILT 2026, photo by Taylor Mickal Photography"
-              class="img-responsive"
-            />
+          <a href="/work/built-26" id="tile-home-built26-photo" class="ds-image-tile ds-span--half ds-span--tall">
+            <img src="/assets/built26/tm-pour-pair-station.jpg" alt="A guest at the Pour and Pair wine station at BUILT 2026, photo by Taylor Mickal Photography" />
           </a>
 
-          <!-- Row 4 -->
-          <a
-            href="/work/decision-tree"
-            class="b-tile bg-orange span-col-2"
-            id="tile-home-tree-intro"
-            style="text-decoration: none"
-          >
-            <h2>Interactive<br />Zen Garden</h2>
-            <p>
-              We added a beautiful looping digital experience to encourage conversation, to help
-              digest the message. At any time an attendee can tap and start interacting with the
-              decision tree revealing UI elements that present dermatology options for their
-              patients.
-            </p>
-            <span class="arrow-link" style="margin-top: 1.5rem">View Project <span>→</span></span>
+          <!-- Decision Tree: text first in the markup, picture on the left on desktop -->
+          <a href="/work/decision-tree" id="tile-home-tree-intro" class="ds-tile ds-tone--orange ds-span--half">
+            <div>
+              <h2 class="ds-tile__title">Interactive<br />Zen Garden</h2>
+              <p>
+                We added a beautiful looping digital experience to encourage conversation, to help
+                digest the message. At any time an attendee can tap and start interacting with the
+                decision tree revealing UI elements that present dermatology options for their
+                patients.
+              </p>
+            </div>
+            <span class="ds-tile__link">View Project <span>→</span></span>
+          </a>
+          <a href="/work/decision-tree" id="tile-home-tree-illustration" class="ds-image-tile ds-span--half">
+            <img src="/assets/tree/framed-bonzai.jpg" alt="The bonsai decision tree illustration, framed" />
           </a>
 
-
-          <!-- Row 5 -->
-          <a
-            id="tile-home-tree-illustration"
-            href="/work/decision-tree"
-            class="b-tile img-tile span-col-2"
-          >
-            <img
-              src="/assets/tree/framed-bonzai.jpg"
-              alt="The bonsai decision tree illustration, framed"
-              class="img-responsive"
-            />
-          </a>
-
-
-
-          <!-- Parasite Hunter group. Invisible on desktop (display: contents); on phones
-               it becomes a column so the game intro can lead. -->
-          <div class="home-cluster" id="cluster-parasite">
-            <!-- Parasite Hunter -->
-            <a
-              href="/work/parasite-hunter"
-              class="b-tile span-col-2 bg-light-gray"
-              id="tile-home-parasite-intro"
-              style="text-decoration: none"
-            >
-              <div>
-                <h2>Parasite Hunter: a web-based AR game</h2>
-              </div>
+          <!-- Parasite Hunter: on phones the game intro leads -->
+          <div class="ds-grid__group home-cluster" id="cluster-parasite">
+            <a href="/work/parasite-hunter" id="tile-home-parasite-intro" class="ds-tile ds-tone--light-gray ds-span--half">
+              <h2 class="ds-tile__title">Parasite Hunter: a web-based AR game</h2>
               <p>
                 A web app using QR Code targets spun up in augmented reality, on their own phones gave
                 them a new way to interact and learn with parasites swarming all over the tradeshow
                 floor, including our competitors booths.
               </p>
-              <span class="arrow-link">View Project <span>→</span></span>
+              <span class="ds-tile__link">View Project <span>→</span></span>
             </a>
-
-            <div
-              id="tile-home-parasite-boom"
-              class="b-tile bg-lime"
-              style="align-items: center; justify-content: center"
-            >
-              <img
-                src="/assets/boom-background-FmVagfXb-FmVagfXb.png"
-                alt="Boom"
-                class="img-responsive"
-              />
-              <img
-                src="/assets/motion/hookworm.webp"
-                data-animated
-                alt="Hookworm animation from game"
-                class="img-responsive"
-              />
+            <div id="tile-home-parasite-boom" class="ds-image-tile ds-image-tile--on-color ds-tone--lime ds-span--quarter home-boom">
+              <img src="/assets/boom-background-FmVagfXb-FmVagfXb.png" alt="Boom" />
+              <img src="/assets/motion/hookworm.webp" data-animated alt="Hookworm animation from game" />
             </div>
-
-            <!-- Row 3 -->
-            <a
-              href="/work/parasite-hunter"
-              class="b-tile img-tile"
-              id="tile-home-parasite-leaderboard"
-              style="text-decoration: none"
-            >
-              <img
-                src="/assets/parasite-hunter-leaderboard-BBffJhyN-BBffJhyN.png"
-                alt="Parasite Hunter Leaderboard"
-                class="img-responsive"
-              />
+            <a href="/work/parasite-hunter" id="tile-home-parasite-leaderboard" class="ds-image-tile ds-span--quarter">
+              <img src="/assets/parasite-hunter-leaderboard-BBffJhyN-BBffJhyN.png" alt="Parasite Hunter Leaderboard" />
             </a>
-
-            <!-- Row 2 -->
-            <div id="tile-home-results" class="b-tile bg-yellow span-row-2">
-              <h3 style="margin-bottom: 1.5rem">Results</h3>
-              <p>
-                <span style="font-size: 3em">80,000</span><br />parasites caught during WVC and VMX,
-                serving up 80,000 impressions on Credelio Quattros effectiveness
-              </p>
-              <p>
-                <span style="font-size: 3em">5,994</span><br />parasites were caught by one person,
-                maxing out our leaderboard!
-              </p>
+            <div id="tile-home-results" class="ds-tile ds-tone--yellow ds-span--quarter ds-span--tall">
+              <h3>Results</h3>
+              <div class="ds-stat">
+                <span class="ds-stat__number">80,000</span>
+                <span class="ds-stat__label">parasites caught during WVC and VMX, serving up 80,000 impressions on Credelio Quattros effectiveness</span>
+              </div>
+              <div class="ds-stat">
+                <span class="ds-stat__number">5,994</span>
+                <span class="ds-stat__label">parasites were caught by one person, maxing out our leaderboard!</span>
+              </div>
               <h3>Awarded Best Booth at WVC 2026</h3>
             </div>
-
-            <a
-              href="/work/parasite-hunter"
-              class="b-tile-fullimage span-col-2 span-row-2 img-tile"
-              id="tile-home-parasite-game-intro"
-              style="text-decoration: none"
-            >
-              <img
-                src="/assets/parasite-hunter-game-introscreen-CiuYj-AX-CiuYj-AX.png"
-                alt="Parasite Hunter Game Introscreen"
-                class="img-responsive"
-              />
+            <a href="/work/parasite-hunter" id="tile-home-parasite-game-intro" class="ds-image-tile ds-span--half ds-span--tall">
+              <img src="/assets/parasite-hunter-game-introscreen-CiuYj-AX-CiuYj-AX.png" alt="Parasite Hunter Game Introscreen" />
             </a>
-
-            <a
-              id="tile-home-comic-intro"
-              href="/work/parasite-hunter#tile-para-flipbook"
-              class="b-tile bg-white"
-            >
-              <h3 style="font-size: 1.5rem; margin-bottom: 1rem">Interactive Comic Book (2024)</h3>
-              <p style="font-size: 0.9375rem; margin-bottom: 1rem">
-                We helped the product launch of Credelio Quattro. The Power of Four active ingredients
-                = 6 types of parasites are annihilated, even the tricky ones, tapeworms!
-              </p>
-              <p style="font-size: 0.9375rem; margin-bottom: 1rem">
-                The comic book introduces their powers. The original experience was on a kiosk with a
-                large touch screen tv, with page turns.<!--I have created an interactive experience with the content to display the illustrations with a bit more impact.-->
-              </p>
-              <span class="arrow-link" style="font-size: 1rem; color: var(--dark-teal)"
-                >View Project <span>→</span></span
-              >
-            </a>
-
-            <div id="tile-home-parasite-dalmatian" class="b-tile bg-dark-teal">
-              <img
-                src="/assets/dalmation-illustration-g0jaRDlk-g0jaRDlk.png"
-                alt="Dalmatian Illustration"
-                class="img-responsive"
-              />
-            </div>
-          </div>
-
-          <div id="tile-home-hotspot-audio" class="b-tile bg-light-gray hot-spot-audio">
-            <h3>Hot Spot Audio Bit</h3>
-
-            <audio id="enflameAudio" src="/assets/hotspot/audio/enflame.mp3" preload="auto"></audio>
-
-            <button
-              id="audioControlBtn"
-              class="bauhaus-circle"
-              style="background-color: var(--orange)"
-              onclick="toggleAudio()"
-            >
-              Play
-            </button>
-
-            <script>
-              function toggleAudio() {
-                const audio = document.getElementById('enflameAudio');
-                const btn = document.getElementById('audioControlBtn');
-
-                if (audio.paused) {
-                  // 1. Immediately tell the user we are working on it
-                  btn.innerText = 'Loading...';
-
-                  // 2. Play the audio and handle the delay properly
-                  let playPromise = audio.play();
-
-                  if (playPromise !== undefined) {
-                    playPromise
-                      .then(() => {
-                        // 3. Audio has successfully started playing
-                        btn.innerText = 'Pause';
-                      })
-                      .catch((error) => {
-                        // Fallback in case the browser breaks it or the file is missing
-                        console.error('Audio playback failed:', error);
-                        btn.innerText = 'Play';
-                      });
-                  }
-                } else {
-                  // Pause the audio
-                  audio.pause();
-                  btn.innerText = 'Play';
-                }
-              }
-            </script>
-          </div>
-
-          <a
-            id="tile-home-hotspot-ball"
-            href="/work/hotspot"
-            class="b-tile img-tile hover-invert"
-            style="display: block"
-          >
-            <img
-              src="/assets/hot-spot-interactive-Bmds_bCs-CfoEWYCo.png"
-              alt="Hot Spot Interactive"
-              class="img-responsive"
-            />
-          </a>
-
-          <!-- Row 7: Spatial Design Break -->
-          <a
-            href="/work/built-different"
-            class="b-tile bg-lime"
-            id="tile-home-built-different-link"
-            style="text-decoration: none"
-          >
-            <div>
-              <img
-                src="/assets/merge/404/404-M.webp"
-                data-animated
-                alt="M that flaps like its steps are arms and flap."
-                class="img-responsive"
-              />
-            </div>
-
-            <div class="tile-link-text">
-              <h3 style="margin-top: 2rem">MMMMMore here <span>→</span></h3>
-            </div>
-          </a>
-
-          <div id="tile-home-merge-erg" class="b-tile img-tile bg-mid-gray">
-            <img
-              src="/assets/merge-erg-logo-design-C-VZaCKA-C-VZaCKA.png"
-              alt="MERGE ERG Logo Design"
-              class="img-responsive"
-              style="width: 100%; height: 100%; object-fit: cover"
-            />
-          </div>
-
-          <!-- Row 8 & 9: Complex Intersection -->
-          <div id="tile-home-recognition" class="b-tile bg-dark-teal">
-            <img
-              src="/assets/certificates-manager-viSzoR3Z.png"
-              alt="M@M Certificate Magic Makers"
-              class="img-responsive"
-            />
-            <h4 style="font-size: 0.9em">Promoted to Studio Manager</h4>
-            <h5 style="opacity: 0.9; font-size: 0.8em">Magic Maker<br />Shining Star</h5>
-            <img
-              src="/assets/certificates-magic-maker-OCulcF1H.png"
-              alt="M@M Certificate Magic Makers"
-              class="img-responsive"
-            />
-          </div>
-
-          <a
-            id="tile-home-biomarin-quiz"
-            href="/work/biomarin"
-            class="b-tile bg-orange span-col-2"
-          >
-            <h2>Race Against the Plates: kiosk quiz</h2>
-            <p style="max-width: 400px">
-              With Achondroplasia you only have a certain amount of time to act while bones are
-              still growing, Doctors were able to test their knowledge while racing against the
-              clock.
-            </p>
-            <span class="arrow-link">View Project <span>→</span></span>
-          </a>
-
-          <a
-            href="/work/biomarin"
-            class="b-tile bg-yellow"
-            id="tile-home-biomarin-learning"
-            style="text-decoration: none"
-          >
-            <div class="tile-link-text">
-              <img
-                src="/assets/skele-bones-CseBdNWT.png"
-                alt="Gamified Learning Biomarin"
-                class="scully"
-              />
-              <h3 class="sculls">Gamified<br />Learning <span>→</span></h3>
-            </div>
-          </a>
-
-
-
-          <!-- Derby / ⌘+Z / Which Swatch row. On phones Which Swatch comes first. -->
-          <div class="home-cluster" id="cluster-swatch">
-            <!-- Row 10: Staccato Finish -->
-            <a
-              href="/about/roller-derby"
-              class="b-tile img-tile bg-white"
-              id="tile-home-derby-throwback"
-              style="text-decoration: none"
-            >
-              <img
-                src="/assets/roller-derby-throwback-5XF6oyq5-5XF6oyq5.png"
-                alt="Roller Derby Throwback"
-                class="img-responsive"
-              />
-            </a>
-
-            <!-- Scalable ⌘+Z Tile -->
-            <div
-              id="tile-home-command-z"
-              class="b-tile bg-yellow"
-              style="display: flex; align-items: center; justify-content: center; padding: 0"
-            >
-              <div style="text-align: center">
-                <div
-                  style="
-                    font-size: 40cqi;
-                    font-weight: 800;
-                    line-height: 0.8;
-                    letter-spacing: -0.05em;
-                    color: var(--text-dark);
-                  "
-                >
-                  ⌘+Z
-                </div>
+            <a href="/work/parasite-hunter#tile-para-flipbook" id="tile-home-comic-intro" class="ds-tile ds-tone--white ds-span--quarter">
+              <div>
+                <h3>Interactive Comic Book (2024)</h3>
+                <p>
+                  We helped the product launch of Credelio Quattro. The Power of Four active ingredients
+                  = 6 types of parasites are annihilated, even the tricky ones, tapeworms!
+                </p>
+                <p>
+                  The comic book introduces their powers. The original experience was on a kiosk with a
+                  large touch screen tv, with page turns.
+                </p>
               </div>
-            </div>
-
-            <a
-              href="/field-notes/which-swatch"
-              class="b-tile bg-lime"
-              id="tile-home-swatch-link"
-              style="text-decoration: none"
-            >
-              <h3 style="font-size: 1.5em">Which Swatch?</h3>
-              <span class="arrow-link">View Project <span>→</span></span>
+              <span class="ds-tile__link home-link--small">View Project <span>→</span></span>
             </a>
-
-            <a
-              href="/field-notes/which-swatch"
-              class="b-tile img-tile bg-mid-gray"
-              id="tile-home-swatch-img"
-              style="text-decoration: none"
-            >
-              <img
-                src="/assets/studio-roadshow-Rm6eGY1z-Rm6eGY1z.png"
-                alt="Studio Roadshow"
-                class="img-responsive"
-              />
-            </a>
-          </div>
-
-          <!-- Row 11: Testimonials Header -->
-          <div id="tile-home-testimonials-header" class="b-tile span-col-4 bg-white">
-            <h2 style="font-size: clamp(2rem, 5vw, 4rem); margin-bottom: 0">What People Say</h2>
-          </div>
-
-          <!-- Dynamic Testimonial Grid Injection -->
-          <div id="testimonials-container" style="display: contents"></div>
-
-          <!-- Row 12 (Footer/Contact Area) -->
-          <div id="tile-home-connect" class="b-tile bg-dark-teal span-col-3">
-            <h2 style="font-size: 4rem; letter-spacing: -2px; margin-top: 1rem">
-              design for function
-            </h2>
-            <div style="display: flex; gap: 2rem; margin-top: 2rem; flex-wrap: wrap">
-              <a
-                href="mailto:contact@heathernew.com"
-                target="_blank"
-                rel="noopener"
-                class="arrow-link"
-                style="color: var(--lime); font-size: 1.1875rem"
-                >Email Me <span>→</span></a
-              >
-              <a
-                href="https://linkedin.com/in/newheather"
-                target="_blank"
-                rel="noopener"
-                class="arrow-link"
-                style="color: var(--yellow); font-size: 1.1875rem"
-                >LinkedIn <span>→</span></a
-              >
-              <a
-                href="https://github.com/newheathernew"
-                target="_blank"
-                rel="noopener"
-                class="arrow-link"
-                style="color: #fff; font-size: 1.1875rem"
-                >GitHub <span>→</span></a
-              >
+            <div id="tile-home-parasite-dalmatian" class="ds-image-tile ds-image-tile--on-color ds-tone--dark-teal ds-span--quarter">
+              <img src="/assets/dalmation-illustration-g0jaRDlk-g0jaRDlk.png" alt="Dalmatian Illustration" />
             </div>
           </div>
 
-          <div
-            id="tile-home-idea-block"
-            class="b-tile bg-orange idea-block"
-            style="transition: background-color 0.4s ease"
-          >
-            <button
-              type="button"
-              class="bauhaus-circle idea-circle"
-              aria-pressed="false"
-              aria-label="Build the idea"
-            ></button>
-            <p
-              class="idea-text"
-              style="
-                font-size: 1.125rem;
-                font-weight: 700;
-                margin-top: 1.5rem;
-                line-height: 1.3;
-                transition: color 0.4s ease;
-              "
-            >
-              I can take an idea, concept it out and build to completion.
-            </p>
+          <load src="src/partials/components/audio-sampler.html" title="Hot Spot Audio Bit" audio="/assets/hotspot/audio/enflame.mp3" tone="light-gray" />
+          <a href="/work/hotspot" id="tile-home-hotspot-ball" class="ds-image-tile ds-span--quarter">
+            <img src="/assets/hot-spot-interactive-Bmds_bCs-CfoEWYCo.png" alt="Hot Spot Interactive" />
+          </a>
+          <a href="/work/built-different" id="tile-home-built-different-link" class="ds-image-tile ds-image-tile--on-color ds-tone--lime ds-span--quarter">
+            <img src="/assets/merge/404/404-M.webp" data-animated alt="M that flaps like its steps are arms and flap." />
+            <span class="ds-image-tile__caption">MMMMMore here <span>→</span></span>
+          </a>
+          <div id="tile-home-merge-erg" class="ds-image-tile ds-tone--mid-gray ds-span--quarter">
+            <img src="/assets/merge-erg-logo-design-C-VZaCKA-C-VZaCKA.png" alt="MERGE ERG Logo Design" />
+          </div>
+
+          <div id="tile-home-recognition" class="ds-image-tile ds-image-tile--on-color ds-tone--dark-teal ds-span--quarter">
+            <img src="/assets/certificates-manager-viSzoR3Z.png" alt="M@M Certificate Magic Makers" />
+            <p class="ds-image-tile__caption">Promoted to Studio Manager<br /><span class="home-caption-sub">Magic Maker, Shining Star</span></p>
+            <img src="/assets/certificates-magic-maker-OCulcF1H.png" alt="M@M Certificate Magic Makers" />
+          </div>
+          <a href="/work/biomarin" id="tile-home-biomarin-quiz" class="ds-tile ds-tone--orange ds-span--half">
+            <div>
+              <h2 class="ds-tile__title">Race Against the Plates: kiosk quiz</h2>
+              <p>
+                With Achondroplasia you only have a certain amount of time to act while bones are
+                still growing, Doctors were able to test their knowledge while racing against the
+                clock.
+              </p>
+            </div>
+            <span class="ds-tile__link">View Project <span>→</span></span>
+          </a>
+          <a href="/work/biomarin" id="tile-home-biomarin-learning" class="ds-tile ds-tone--yellow ds-span--quarter home-scully">
+            <img src="/assets/skele-bones-CseBdNWT.png" alt="Gamified Learning Biomarin" class="scully" />
+            <h3 class="ds-tile__link sculls">Gamified<br />Learning <span>→</span></h3>
+          </a>
+
+          <!-- Derby, Command Z, Which Swatch: on phones Which Swatch comes first -->
+          <div class="ds-grid__group home-cluster" id="cluster-swatch">
+            <a href="/about/roller-derby" id="tile-home-derby-throwback" class="ds-image-tile ds-tone--white ds-span--quarter">
+              <img src="/assets/roller-derby-throwback-5XF6oyq5-5XF6oyq5.png" alt="Roller Derby Throwback" />
+            </a>
+            <div id="tile-home-command-z" class="ds-tile ds-tone--yellow ds-span--quarter home-cmdz">
+              <span>⌘+Z</span>
+            </div>
+            <a href="/field-notes/which-swatch" id="tile-home-swatch-link" class="ds-tile ds-tone--lime ds-span--quarter">
+              <h3 class="ds-tile__title">Which Swatch?</h3>
+              <span class="ds-tile__link">View Project <span>→</span></span>
+            </a>
+            <a href="/field-notes/which-swatch" id="tile-home-swatch-img" class="ds-image-tile ds-tone--mid-gray ds-span--quarter">
+              <img src="/assets/studio-roadshow-Rm6eGY1z-Rm6eGY1z.png" alt="Studio Roadshow" />
+            </a>
+          </div>
+
+          <div id="tile-home-testimonials-header" class="ds-tile ds-tone--white ds-span--full home-say">
+            <h2 class="ds-tile__title">What People Say</h2>
+          </div>
+          <load
+            src="src/partials/components/testimonial.html"
+            layout="tile"
+            tone="dark-teal"
+            span="quarter"
+            quote="Your work is simply lovely. You have captured the vision that I have for the website."
+            author="Dr. APH"
+            role=""
+          />
+          <load
+            src="src/partials/components/testimonial.html"
+            layout="tile"
+            tone="mid-gray"
+            span="quarter"
+            quote="Heather, You Rock! You have a heart of gold, and I love working with you."
+            author="J.W."
+            role=""
+          />
+          <load
+            src="src/partials/components/testimonial.html"
+            layout="tile"
+            tone="yellow"
+            span="quarter"
+            quote="Heather, You are SUCH a badass!"
+            author="J.W."
+            role=""
+          />
+          <load
+            src="src/partials/components/testimonial.html"
+            layout="tile"
+            tone="light-gray"
+            span="quarter"
+            quote="I love working with you! I know that you can always find a good solution."
+            author="S.S."
+            role=""
+          />
+          <load
+            src="src/partials/components/testimonial.html"
+            layout="tile"
+            tone="teal"
+            span="quarter"
+            quote="Grateful for not making me feel like an idiot when I ask dumb tech questions."
+            author="J.Wo."
+            role=""
+          />
+          <load
+            src="src/partials/components/testimonial.html"
+            layout="tile"
+            tone="orange"
+            span="quarter"
+            quote="As a colleague you bring smarts, spunk and solutions. As a friend, you bring support."
+            author="J.W."
+            role=""
+          />
+          <load
+            src="src/partials/components/testimonial.html"
+            layout="tile"
+            tone="dark-teal"
+            span="quarter"
+            quote="You might be the coolest person I know. Keep kicking ass."
+            author="S.B."
+            role=""
+          />
+          <load
+            src="src/partials/components/testimonial.html"
+            layout="tile"
+            tone="mid-gray"
+            span="quarter"
+            quote="Heather, I love your innovative mind &amp; spirit."
+            author="A.C."
+            role=""
+          />
+          <div id="tile-home-connect" class="ds-tile ds-tone--dark-teal ds-span--three-quarter">
+            <h2 class="ds-tile__title home-connect-title">design for function</h2>
+            <div class="home-links">
+              <a href="mailto:contact@heathernew.com" target="_blank" rel="noopener" class="ds-tile__link home-link--lime">Email Me <span>→</span></a>
+              <a href="https://linkedin.com/in/newheather" target="_blank" rel="noopener" class="ds-tile__link home-link--yellow">LinkedIn <span>→</span></a>
+              <a href="https://github.com/newheathernew" target="_blank" rel="noopener" class="ds-tile__link home-link--white">GitHub <span>→</span></a>
+            </div>
+          </div>
+          <div id="tile-home-idea-block" class="ds-tile ds-tone--orange ds-span--quarter idea-block">
+            <button type="button" class="idea-circle" aria-pressed="false" aria-label="Build the idea"></button>
+            <p class="idea-text">I can take an idea, concept it out and build to completion.</p>
           </div>
         </div>
       </div>
@@ -1454,74 +554,6 @@
             gsap.to(item.el, animProps);
           });
         });
-
-        // Testimonials Logic
-        const testimonialsData = [
-          {
-            text: 'Your work is simply lovely. You have captured the vision that I have for the website.',
-            author: 'Dr. APH',
-          },
-          {
-            text: 'Heather, You Rock! You have a heart of gold, and I love working with you.',
-            author: 'J.W.',
-          },
-          { text: 'Heather, You are SUCH a badass!', author: 'J.W.' },
-          {
-            text: 'I love working with you! I know that you can always find a good solution.',
-            author: 'S.S.',
-          },
-          {
-            text: 'Grateful for not making me feel like an idiot when I ask dumb tech questions.',
-            author: 'J.Wo.',
-          },
-          {
-            text: 'As a colleague you bring smarts, spunk and solutions. As a friend, you bring support.',
-            author: 'J.W.',
-          },
-          { text: 'You might be the coolest person I know. Keep kicking ass.', author: 'S.B.' },
-          { text: 'Heather, I love your innovative mind & spirit.', author: 'A.C.' },
-        ];
-
-        const _css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-        const testimonialThemes = [
-          { bg: _css('--dark-teal'), text: _css('--white'), quote: _css('--lime') },
-          { bg: _css('--mid-gray'), text: _css('--white'), quote: _css('--lime') },
-          { bg: _css('--yellow'), text: _css('--text-dark'), quote: _css('--teal') },
-          { bg: _css('--light-gray'), text: _css('--text-dark'), quote: _css('--orange') },
-          { bg: _css('--teal'), text: _css('--text-dark'), quote: _css('--yellow') },
-          { bg: _css('--orange'), text: _css('--text-dark'), quote: _css('--light-gray') },
-        ];
-
-        const tContainer = document.getElementById('testimonials-container');
-        const tCards = [];
-
-        function initTestimonials() {
-          if (!tContainer) return;
-
-          testimonialsData.forEach((t, i) => {
-            const theme = testimonialThemes[i % testimonialThemes.length];
-            const card = document.createElement('div');
-            card.className = 'b-tile testimonial-card';
-            card.dataset.themeIndex = i % testimonialThemes.length;
-
-            card.style.backgroundColor = theme.bg;
-            card.style.color = theme.text;
-            card.style.setProperty('--quote-color', theme.quote);
-
-            card.innerHTML = `
-                    <div class="quote-icon top"></div>
-                    <div class="quote-text">${t.text}</div>
-                    <div class="quote-author">${t.author}</div>
-                    <div class="quote-icon bottom"></div>
-                `;
-
-            tContainer.appendChild(card);
-            tCards.push(card);
-          });
-        }
-
-        // Static on purpose: colour cycling returns once there is a motion style guide.
-        initTestimonials();
 
         // Idea block toggle. A button, so Enter/Space come free from the browser.
         const ideaCircle = document.querySelector('.idea-circle');

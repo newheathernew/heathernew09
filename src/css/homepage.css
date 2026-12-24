@@ -1,0 +1,271 @@
+/* Homepage. The grid and tiles are design system components
+   (src/css/components); this file holds only what is particular to the
+   homepage: the shape hero, a few one-off tiles, and phone reordering. */
+
+body {
+  background-color: var(--surface-page);
+  overflow-x: hidden;
+}
+.site-header {
+  position: static !important;
+}
+
+/* Hero: a field of shapes behind an intro card */
+.hero {
+  --grid-gap: 30px;
+  --shape-size: 35px;
+  position: relative;
+  width: 100%;
+  max-width: 1800px;
+  margin: 0 auto;
+  height: 70vh;
+  max-height: 760px;
+  min-height: 500px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background-color: var(--surface-page);
+}
+#grid-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 40px;
+  gap: var(--grid-gap);
+}
+.hero-overlay {
+  position: absolute;
+  top: 50%;
+  left: 4vw;
+  transform: translateY(-50%);
+  max-width: 650px;
+  padding: 3.5rem;
+  border: 2px solid var(--text-dark);
+  background: rgba(244, 244, 244, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 15px 15px 0 rgba(0, 0, 0, 0.08);
+  pointer-events: none;
+  z-index: 100;
+}
+.hero-overlay h1 {
+  margin-bottom: 1.5rem;
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -2px;
+  color: var(--text-dark);
+}
+.hero-overlay p {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.6;
+  color: #333;
+}
+.shape-wrapper {
+  position: relative;
+  width: var(--shape-size);
+  height: var(--shape-size);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.shape {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transform-origin: center center;
+  will-change: transform, border-radius;
+  transform: translateZ(0);
+  cursor: pointer;
+}
+.shape.circle {
+  border-radius: 50%;
+}
+.shape.square {
+  border-radius: 0;
+}
+@media (max-width: 900px) {
+  .hero-overlay {
+    left: 20px;
+    right: 20px;
+    max-width: calc(100vw - 40px);
+    padding: 2rem;
+  }
+  .hero-overlay h1 {
+    font-size: 2rem;
+  }
+}
+
+/* The grid starts a little below the hero */
+.home-body {
+  padding-top: 4rem;
+}
+
+/* Desktop: the Zen Garden text comes first in the markup (phones read text,
+   then picture) but sits on the right, picture on the left, under BUILT 26 */
+@media (min-width: 1024px) {
+  #tile-home-tree-illustration {
+    grid-area: 3 / 1 / 4 / 5;
+  }
+  #tile-home-tree-intro {
+    grid-area: 3 / 5 / 4 / 9;
+  }
+  /* The photo keeps its proportions; the BUILT 26 text beside it stretches */
+  #tile-home-built26-photo {
+    aspect-ratio: 8 / 9;
+  }
+}
+
+/* Phones: each group becomes one stack in its own reading order */
+@media (max-width: 767px) {
+  .home-cluster {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: var(--border-strong);
+  }
+  .home-cluster > * {
+    min-height: 240px;
+  }
+  #tile-home-parasite-game-intro { order: 1; }
+  #tile-home-parasite-intro { order: 2; }
+  #tile-home-parasite-boom { order: 3; }
+  #tile-home-results { order: 4; }
+  #tile-home-parasite-leaderboard { order: 5; }
+  #tile-home-comic-intro { order: 6; }
+  #tile-home-parasite-dalmatian { order: 7; }
+  #tile-home-swatch-link { order: 1; }
+  #tile-home-swatch-img { order: 2; }
+  #tile-home-derby-throwback { order: 3; }
+  #tile-home-command-z { order: 4; }
+}
+
+/* One-off tiles */
+.home-boom {
+  align-items: center;
+  justify-content: center;
+}
+.home-caption-sub {
+  font-weight: 500;
+  opacity: 0.9;
+}
+.home-link--small {
+  font-size: 1rem;
+}
+
+/* Gamified Learning: the skeleton fills the right side behind the words */
+.home-scully {
+  position: relative;
+  overflow: hidden;
+  justify-content: flex-start;
+}
+img.scully {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  height: 100%;
+  width: auto;
+  z-index: 0;
+}
+.sculls {
+  position: relative;
+  z-index: 1;
+}
+
+/* Command Z: the keys fill the tile, scaled to its width */
+.home-cmdz {
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+/* cqi measures the tile, so the size goes on the text inside it */
+.home-cmdz span {
+  font-size: 40cqi;
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+}
+
+.home-say .ds-tile__title {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 4rem);
+}
+
+/* Connect: big headline, three colored links */
+.home-connect-title {
+  margin-top: 1rem;
+  font-size: clamp(2.5rem, 6cqi, 4rem);
+  letter-spacing: -2px;
+}
+.home-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+.home-links .ds-tile__link {
+  font-size: 1.1875rem;
+}
+.home-links .ds-tile__link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.home-link--lime { color: var(--lime); }
+.home-link--yellow { color: var(--yellow); }
+.home-link--white { color: var(--white); }
+
+/* Idea block: the circle is a real button. Clicking it turns the idea
+   (circle) into the built thing (square) and flips the tile to lime. */
+.idea-circle {
+  width: 80px;
+  height: 80px;
+  border: none;
+  border-radius: 50%;
+  padding: 0;
+  appearance: none;
+  background-color: var(--surface-page);
+  cursor: pointer;
+  transition:
+    transform 0.4s ease,
+    border-radius 0.4s ease,
+    background-color 0.4s ease;
+}
+.idea-circle:focus-visible {
+  outline: 3px solid var(--text-dark);
+  outline-offset: 4px;
+}
+.idea-text {
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.idea-block {
+  transition: background-color 0.4s ease;
+}
+.idea-block.is-active {
+  --ds-bg: var(--lime);
+}
+.idea-block.is-active .idea-circle {
+  transform: rotate(45deg) scale(1.15);
+  border-radius: 10px;
+  background-color: var(--text-dark);
+}
+@media (prefers-reduced-motion: reduce) {
+  .idea-circle {
+    transition: none;
+  }
+  .idea-block.is-active .idea-circle {
+    transform: none;
+  }
+}
+
+@media print {
+  a.skip-to-content,
+  .motion-control {
+    display: none !important;
+  }
+}
