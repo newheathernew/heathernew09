@@ -20,290 +20,9 @@
     <meta name="apple-mobile-web-app-title" content="HeatherNew" />
     <link rel="manifest" href="/favicon/site.webmanifest" />
     <script type="module" src="/src/js/site-core.js"></script>
-    <link rel="stylesheet" href="/src/css/decision-tree.css" />
     <link rel="stylesheet" href="/src/css/global.css" />
+    <link rel="stylesheet" href="/src/css/decision-tree.css" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <style>
-      :root {
-        --bg-color: #f4f4f4;
-      }
-
-      body {
-        background-color: var(--bg-color);
-      }
-
-      .portfolio-section {
-        padding: 0 0 8rem;
-        background-color: var(--bg-color);
-        display: flex;
-        justify-content: center;
-      }
-
-      .bauhaus-grid {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        grid-auto-rows: minmax(240px, auto);
-        width: 100%;
-        max-width: 1400px;
-        border-top: 1px solid #000;
-        border-left: 1px solid var(--text-dark);
-        background: var(--bg-color);
-      }
-
-      .b-tile {
-        container-type: inline-size;
-        border-right: 1px solid var(--text-dark);
-        border-bottom: 1px solid var(--text-dark);
-        padding: 2.5rem;
-        position: relative;
-        overflow: hidden;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        transition:
-          background-color 0.4s ease,
-          color 0.4s ease;
-      }
-
-      .b-tile h2 {
-        font-size: clamp(1.8rem, 3vw, 2.5rem);
-        font-weight: 800;
-        line-height: 1.1;
-        margin-bottom: 1rem;
-        letter-spacing: -1px;
-      }
-
-      .b-tile h3 {
-        font-size: 1.25rem;
-        font-weight: 700;
-        margin-bottom: 0.5rem;
-      }
-
-      .b-tile p {
-        font-size: 1rem;
-        line-height: 1.6;
-      }
-
-      .b-tile .meta {
-        font-size: 0.75rem;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 0.12em;
-        margin-bottom: 0.5rem;
-        display: block;
-      }
-
-      .span-col-2 {
-        grid-column: span 2;
-      }
-      .span-col-3 {
-        grid-column: span 3;
-      }
-      .span-col-4 {
-        grid-column: span 4;
-      }
-      .span-row-2 {
-        grid-row: span 2;
-      }
-
-      /* Accessibility contrast class */
-      .soft-black {
-        background-color: #666666 !important;
-        color: #ffffff !important;
-      }
-
-      .img-tile {
-        padding: 0;
-        display: block;
-      }
-      .img-tile img,
-      .img-tile video {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-        transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
-      }
-      .img-tile:hover img,
-      .img-tile:hover video {
-        transform: scale(1.04);
-      }
-
-      .list-clean {
-        list-style: none;
-        line-height: 2;
-        font-size: 0.9375rem;
-      }
-
-      @media (max-width: 900px) {
-        .bauhaus-grid {
-          grid-template-columns: repeat(2, 1fr);
-        }
-        .span-col-3,
-        .span-col-4 {
-          grid-column: span 2;
-        }
-      }
-
-      @media (max-width: 992px) {
-        .page-hero {
-          grid-template-columns: 1fr !important;
-          width: 100% !important;
-          min-height: auto !important;
-          display: block !important;
-        }
-        .hero-title-block,
-        .hero-visual-block {
-          grid-column: 1 / -1 !important;
-          min-height: auto !important;
-          padding-top: 10vw !important;
-          padding-bottom: 5vw !important;
-        }
-        .hero-visual-block {
-          height: 400px !important;
-          display: flex;
-        }
-      }
-
-      @media (max-width: 768px) {
-        .bauhaus-grid > *,
-        .span-col-1,
-        .span-col-2,
-        .span-col-3,
-        .span-col-4 {
-          grid-column: 1 / -1 !important;
-        }
-        .span-row-2 {
-          grid-row: auto !important;
-        }
-        .hero-visual-block {
-          height: 350px !important;
-        }
-        .b-tile {
-          min-width: 0 !important;
-          max-width: 100% !important;
-          box-sizing: border-box;
-        }
-        .b-tile img,
-        .b-tile video,
-        .img-tile img,
-        .img-tile video {
-          max-width: 100% !important;
-          height: auto !important;
-          object-fit: cover;
-        }
-      }
-
-      /* Image and tile bounds protection */
-      .b-tile {
-        min-width: 0;
-        max-width: 100%;
-        box-sizing: border-box;
-      }
-      .b-tile img {
-        max-width: 100%;
-        height: auto;
-      }
-      .img-tile img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-      }
-
-      /* Headline bauhaus override */
-      .section-title.hero-title {
-        text-align: left;
-        padding: 0;
-        font-size: clamp(2.5rem, 8vw, 8rem);
-        line-height: 0.85;
-        font-weight: 800;
-        letter-spacing: -0.04em;
-        margin-bottom: 2rem;
-        text-transform: none;
-      }
-
-      /* ─── HERO ─────────────────────────────────────────── */
-      .page-hero {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        width: 100%;
-        max-width: 1800px;
-        margin: 0 auto;
-        min-height: 680px;
-      }
-      .hero-title-block {
-        grid-column: 1;
-        background-color: var(--bg-color);
-        padding: 7vw 4vw;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-      }
-      .hero-title-block .subtitle {
-        font-size: clamp(1rem, 1.8vw, 1.4rem);
-        font-weight: 500;
-        line-height: 1.5;
-        max-width: 50ch;
-        color: var(--text-dark);
-        margin-top: 1.5rem;
-      }
-      .hero-visual-block {
-        grid-column: 2;
-        background-color: var(--bg-color);
-        position: relative;
-        overflow: hidden;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        height: 680px;
-      }
-      #dt-grid-container {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        align-content: center;
-        width: 100%;
-        height: 100%;
-        gap: 15px;
-      }
-      .dt-shape-wrapper {
-        position: relative;
-        width: 25px;
-        height: 25px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-      }
-      .dt-shape {
-        width: 100%;
-        height: 100%;
-        position: absolute;
-        transform-origin: center center;
-      }
-      .dt-shape.circle {
-        border-radius: 50%;
-      }
-      .dt-shape.square {
-        border-radius: 0;
-      }
-
-      /* ─── BG CLASSES (local override for built CSS) ─────── */
-      .bg-teal {
-        background-color: var(--teal);
-        color: #111111;
-      }
-      .bg-lime {
-        background-color: var(--lime);
-        color: var(--text-dark);
-      }
-
-      /* Prevent image stretching for specific technical diagrams */
-      .no-stretch img {
-        object-fit: contain !important;
-        background: #f4f4f4;
-      }
-    </style>
 
     <link rel="canonical" href="https://heathernew.com/work/decision-tree" />
     <meta property="og:type" content="website" />
@@ -338,61 +57,30 @@
     </header>
 
     <main id="main-content">
-      <header class="page-hero">
-        <div class="hero-title-block">
-          <h1 class="section-title hero-title" style="max-width: 20ch">DECISION TREE</h1>
-          <div class="subtitle">
+      <header class="ds-page-hero dt-hero">
+        <div class="ds-page-hero__text">
+          <h1 class="ds-page-hero__title">Decision Tree</h1>
+          <p class="ds-page-hero__subtitle">
             Taking static medical information and beautifying it with technology was the task for
             this project. Users are guided through the decisions faced when a dog comes into a vet's
             practice with a dermatology issue. There are options, we present them in an interactive,
             fun way.
-          </div>
+          </p>
         </div>
-        <div class="hero-visual-block">
+        <div class="ds-page-hero__media" aria-hidden="true">
           <div id="dt-grid-container"></div>
         </div>
       </header>
 
-      <div id="tree-partial-container" style="display: none">
-        <div id="tree-screen-wrapper">
-          <img
-            id="tree-decorative-frame"
-            src="/assets/tree/frame.png"
-            alt="Decorative Wood Frame"
-          />
-          <video
-            id="tree-video"
-            controls
-            playsinline
-            style="
-              width: 100%;
-              height: 100%;
-              object-fit: cover;
-              position: relative;
-              z-index: 2;
-              display: block;
-            "
-          >
-            <source src="/video/decision-tree/decision-tree-demo.mp4" type="video/mp4" />
-          </video>
-        </div>
-      </div>
 
       <!-- Bauhaus Grid -->
-      <div class="portfolio-section">
-        <!-- Breadcrumb placeholder: Heather is choosing the final design. -->
-        <nav class="breadcrumb-cell" aria-label="Breadcrumb">
-          <ol>
-            <li><a href="/">Home</a></li>
-            <li><a href="/work/">Work</a></li>
-            <li aria-current="page">Decision Tree</li>
-          </ol>
-        </nav>
-        <div class="bauhaus-grid">
+      <div class="ds-page-body">
+        <load src="../src/partials/components/breadcrumb.html" section="Work" section_href="/work/" title="Decision Tree" />
+        <div class="ds-grid">
           <!-- ROW 1: CONTEXT + VIDEO -->
-          <div class="b-tile span-col-2 soft-black">
-            <span class="meta">WVC / VMX, Elanco</span>
-            <h2>The Zen Garden<br />Decision Tree</h2>
+          <div class="ds-tile ds-tone--mid-gray ds-span--half">
+            <span class="ds-tile__meta">WVC / VMX, Elanco</span>
+            <h2 class="ds-tile__title">The Zen Garden<br />Decision Tree</h2>
             <p>
               Inside 1.2M sq. ft. of trade show, we built a quiet corner. Booth attendees, waiting
               in line or working on crafts, could interact with a branching decision tree that
@@ -400,31 +88,29 @@
               One clear outcome.
             </p>
           </div>
-          <div id="tile-tree-demo-video" class="b-tile img-tile span-col-2">
+          <div id="tile-tree-demo-video" class="ds-image-tile ds-span--half">
             <video autoplay loop muted playsinline>
               <source src="/video/decision-tree/decision-tree-demo.mp4" type="video/mp4" />
             </video>
           </div>
 
           <!-- ROW 2: ROLE + PHOTO -->
-          <div class="b-tile bg-lime span-col-1">
+          <div class="ds-tile ds-tone--lime ds-span--quarter">
             <div>
-              <span class="meta">Role</span>
-              <span class="meta" style="display: block; margin-top: 0.25rem"
-                >Creative Technologist</span
-              >
+              <span class="ds-tile__meta">Role</span>
+              <span class="ds-tile__meta">Creative Technologist</span>
             </div>
-            <p style="font-weight: 800; font-size: 1.125rem; line-height: 1.8">
+            <p class="dt-role">
               I designed it.<br />I built it.<br />They liked it so much we rebuilt it for 2027. Coming soon!
             </p>
           </div>
-          <div class="b-tile img-tile span-col-1">
+          <div class="ds-image-tile ds-span--quarter">
             <img
               src="/assets/tree/decision-tree-people-standing.JPG"
               alt="Attendees engaging with the Zen Garden decision tree at the event"
             />
           </div>
-          <div class="b-tile img-tile span-col-1">
+          <div class="ds-image-tile ds-span--quarter">
             <img
               src="/assets/tree/decision-tree-hamilton-install.JPG"
               alt="Full booth installation"
@@ -432,19 +118,19 @@
           </div>
 
           <!-- ROW 2B: HEATHER AT THE DISPLAY -->
-          <div id="tile-tree-heather-display" class="b-tile img-tile span-col-1">
+          <div id="tile-tree-heather-display" class="ds-image-tile ds-span--quarter">
             <img
               src="/assets/tree/zen-garden-hamilton-photo-credit.JPEG"
               alt="Zen Garden full booth at the event"
             />
           </div>
-          <div class="b-tile img-tile span-col-2">
+          <div class="ds-image-tile ds-span--half">
             <img
               src="/images/decision-tree/heather-pointing-demo.jpg"
               alt="Heather New demonstrating the interactive decision tree"
             />
           </div>
-          <div class="b-tile img-tile span-col-2">
+          <div class="ds-image-tile ds-span--half">
             <img
               src="/images/decision-tree/attendee-interaction.jpg"
               alt="Attendee interacting with the Zen Garden decision tree"
@@ -452,33 +138,22 @@
           </div>
 
           <!-- ROW 3: RESULTS QUOTE + BRANCHES -->
-          <div
-            id="tile-tree-results-quote"
-            class="b-tile bg-yellow span-col-2"
-            style="justify-content: center"
-          >
-            <div
-              style="
-                font-size: clamp(1.1rem, 2.2vw, 1.8rem);
-                font-weight: 800;
-                line-height: 1.4;
-                max-width: 1000px;
-              "
-            >
+          <div id="tile-tree-results-quote" class="ds-tile ds-tone--yellow ds-span--half dt-middle">
+            <p class="dt-statement">
               "The gamification approach increased engagement substantially compared to traditional
               educational materials, engaging thousands of veterinary professionals during the
               multi-day event."
-            </div>
+            </p>
           </div>
-          <div id="tile-tree-branches" class="b-tile span-col-2 soft-black">
+          <div id="tile-tree-branches" class="ds-tile ds-tone--mid-gray ds-span--half">
             <h3>The Three Branches</h3>
-            <div class="grid-2" style="gap: 4rem">
-              <div>
-                <h3 style="color: var(--text-dark); margin-bottom: 0.75rem">Inflammation</h3>
-                <h3 style="color: var(--yellow); margin-bottom: 0.75rem">Parasites</h3>
-                <h3 style="color: #fff">Itch Inspection</h3>
-              </div>
-              <p style="margin-top: auto">
+            <div class="dt-split">
+              <ul class="dt-branches">
+                <li class="dt-branch--dark">Inflammation</li>
+                <li class="dt-branch--yellow">Parasites</li>
+                <li>Itch Inspection</li>
+              </ul>
+              <p>
                 Each pathway guides the attendee from symptom to treatment option, mirroring how a
                 vet actually thinks through a dermatology case.
               </p>
@@ -486,60 +161,49 @@
           </div>
 
           <!-- PROCESS: HEADER + FIGMA VIDEO SIDE BY SIDE -->
-          <div id="tile-tree-process-header" class="b-tile bg-teal span-col-2">
-            <h2 style="color: var(--text-dark)">The Seed &amp; Growth</h2>
-            <p style="max-width: 700px">
+          <div id="tile-tree-process-header" class="ds-tile ds-tone--teal ds-span--half">
+            <h2 class="ds-tile__title">The Seed &amp; Growth</h2>
+            <p class="dt-measure">
               The architecture started on paper, then AI pressure-tested the branching logic before
               a single vector was drawn.
             </p>
           </div>
-          <div
-            id="tile-tree-figma-make-video"
-            class="b-tile soft-black span-col-2"
-            style="padding: 1rem; display: flex; align-items: center; justify-content: center"
-          >
+          <div id="tile-tree-figma-make-video" class="ds-image-tile ds-image-tile--on-color ds-tone--mid-gray ds-span--half">
             <video
-              class="img-responsive"
               autoplay
               loop
               muted
               playsinline
-              style="width: 100%; max-height: 400px; object-fit: contain; display: block"
             >
               <source src="/assets/tree/decision-tree-demo-figma-make.mp4" type="video/mp4" />
             </video>
           </div>
 
           <!-- BOOTH + SKETCH -->
-          <div id="tile-tree-sketch-three" class="b-tile img-tile span-col-2">
+          <div id="tile-tree-sketch-three" class="ds-image-tile ds-span--half">
             <img src="/assets/tree/sketch-three.jpeg" alt="Refined concept sketch" />
           </div>
 
           <!-- BONSAI PHOTO + AI BONSAI -->
-          <div
-            id="tile-tree-ai-bonsai"
-            class="b-tile no-stretch span-col-2"
-            style="background: #f4f4f4"
-          >
+          <div id="tile-tree-ai-bonsai" class="ds-image-tile ds-image-tile--on-color ds-tone--page ds-span--half">
             <img
               src="/assets/tree/screenshot_bonsai_tree_AI_system_2026Mar07_1.png"
               alt="AI-assisted bonsai branching structure"
-              style="object-fit: contain; width: 100%; height: auto"
             />
           </div>
-          <div id="tile-tree-bonsai-photo" class="b-tile img-tile span-col-4">
+          <div id="tile-tree-bonsai-photo" class="ds-image-tile ds-span--full">
             <img src="/assets/tree/tree_shutterstock_2702278941.jpg" alt="Bonsai tree reference" />
           </div>
 
           <!-- SVG BUILD + VECTOR ARCHITECTURE SIDE BY SIDE -->
-          <div id="tile-tree-svg-build" class="b-tile img-tile span-col-2">
+          <div id="tile-tree-svg-build" class="ds-image-tile ds-span--half">
             <img
               src="/assets/tree/svg-build-illustrator-windows.png"
               alt="SVG architecture build in Adobe Illustrator"
             />
           </div>
-          <div id="tile-tree-vector-architecture" class="b-tile bg-light-gray span-col-2">
-            <h2>Hand-crafted.<br />Node by node.</h2>
+          <div id="tile-tree-vector-architecture" class="ds-tile ds-tone--light-gray ds-span--half">
+            <h2 class="ds-tile__title">Hand-crafted.<br />Node by node.</h2>
             <p>
               Every branch built as an optimized SVG, crisp at any resolution, with clean hooks for
               the interactive logic.
@@ -547,11 +211,11 @@
           </div>
 
           <!-- ROW 12: RENDER SCREENS -->
-          <div id="tile-tree-render-screens" class="b-tile img-tile span-col-4">
+          <div id="tile-tree-render-screens" class="ds-image-tile ds-span--full">
             <img src="/assets/tree/ai-prompt-render-screen2.png" alt="Final render screen" />
           </div>
-          <div id="tile-tree-visual-polish" class="b-tile bg-lime span-col-2">
-            <h2>Alive, not just functional.</h2>
+          <div id="tile-tree-visual-polish" class="ds-tile ds-tone--lime ds-span--half">
+            <h2 class="ds-tile__title">Alive, not just functional.</h2>
             <p>
               Tightening micro-interactions and visual feedback until the tree felt responsive to
               every tap.
@@ -559,9 +223,9 @@
           </div>
 
           <!-- ROW 13: LOGIC IN MOTION -->
-          <div id="tile-tree-logic-motion" class="b-tile span-col-2 bg-orange">
-            <h2>Scaling Interactive Tool</h2>
-            <p style="margin-top: 0.5rem">
+          <div id="tile-tree-logic-motion" class="ds-tile ds-tone--orange ds-span--half">
+            <h2 class="ds-tile__title">Scaling Interactive Tool</h2>
+            <p>
               The experience got so much positive feedback that we've entered stages of scaling it
               to different placements. It's been used in multiple tradeshows but we're also looking
               at implementing it on more platforms.
@@ -569,36 +233,31 @@
           </div>
 
           <!-- ROW 15: CREDITS -->
-          <div id="tile-tree-credits" class="b-tile span-col-4 soft-black">
-            <div class="grid-2" style="gap: 4rem">
-              <div>
-                <span class="meta">Decision Tree Core</span>
-                <ul class="list-clean" style="margin-top: 1rem">
-                  <li><strong>Creative Technologist:</strong> Heather New</li>
-                  <li><strong>Creative Direction:</strong> Amy McVey</li>
-                  <li><strong>Account Leadership:</strong> Adriana Zardus &amp; Jessica Ocampo</li>
-                  <li><strong>Project Management:</strong> Angela Peralta</li>
-                  <li><strong>Booth Partner:</strong> Hamilton</li>
-                </ul>
-              </div>
-              <div>
-                <span class="meta">Elanco Experience Team</span>
-                <ul class="list-clean" style="margin-top: 1rem">
-                  <li>
-                    <strong>Creative Leadership:</strong> Tom Demetriou, George Bird, Josh Liotta,
-                    James Holden
-                  </li>
-                  <li>
-                    <strong>Design &amp; Studio:</strong> Casey Luttrell, Stacey Prudden, Jami
-                    Gettings, Chad McClure, Spencer Tetik
-                  </li>
-                </ul>
+          <div id="tile-tree-credits" class="ds-tile ds-tone--mid-gray ds-span--full">
+            <div class="ds-credits">
+              <div class="ds-credits__columns">
+                <div class="ds-credits__group">
+                  <h3>Decision Tree Core</h3>
+                  <ul class="list-clean">
+                    <li><strong>Creative Technologist:</strong> Heather New</li>
+                    <li><strong>Creative Direction:</strong> Amy McVey</li>
+                    <li><strong>Account Leadership:</strong> Adriana Zardus &amp; Jessica Ocampo</li>
+                    <li><strong>Project Management:</strong> Angela Peralta</li>
+                    <li><strong>Booth Partner:</strong> Hamilton</li>
+                  </ul>
+                </div>
+                <div class="ds-credits__group">
+                  <h3>Elanco Experience Team</h3>
+                  <ul class="list-clean">
+                    <li><strong>Creative Leadership:</strong> Tom Demetriou, George Bird, Josh Liotta, James Holden</li>
+                    <li><strong>Design &amp; Studio:</strong> Casey Luttrell, Stacey Prudden, Jami Gettings, Chad McClure, Spencer Tetik</li>
+                  </ul>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
-      <!-- end bauhaus grid -->
     </main>
 
     <div id="footer-trigger"><load src="../src/partials/footer.html" /></div>
