@@ -4,11 +4,10 @@
 .ds-breadcrumb {
   display: flex;
   max-width: 1400px;
-  margin-inline: auto;
   box-sizing: border-box;
   flex-wrap: wrap;
   gap: var(--space-2);
-  margin: 0;
+  margin: 0 auto;
   padding: var(--space-3) var(--space-4);
   list-style: none;
   background: var(--surface-page);
