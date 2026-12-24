@@ -1,0 +1,395 @@
+/* Grace's Morning Practice (field note). Hero, breadcrumb, grid, tiles,
+   stat band and code are design system components (src/css/components);
+   this file holds the archive galleries, the inspector (lightbox) and the
+   critique mosaic, all filled in by the page's scripts. */
+
+body#grace-page {
+  background-color: var(--surface-page);
+}
+
+/* Hero picture: the latest drawing, faded in once it loads */
+#hero-image {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+#hero-image.loaded {
+  opacity: 1;
+}
+
+/* Gallery tiles: heading and intro at tile padding, thumbnails edge to edge */
+.gm-gallery {
+  padding-inline: 0;
+  padding-bottom: var(--space-6);
+}
+.gm-gallery > .ds-tile__title,
+.gm-gallery > p {
+  padding-inline: var(--space-tile);
+  max-width: calc(70ch + 2 * var(--space-tile));
+}
+.gm-gallery a {
+  color: var(--text-orange);
+  font-weight: var(--font-weight-bold);
+}
+/* An auto-fill grid inside a flex tile would size to all its thumbnails */
+.gm-gallery .gallery-grid {
+  width: 100%;
+  min-width: 0;
+}
+#inktober-fest[hidden] {
+  display: none;
+}
+
+/* Section headlines that run larger than a tile title */
+.gm-display {
+  font-size: clamp(2.25rem, 5vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+/* Dashboard: the robot spans the three story tiles beside it */
+@media (min-width: 1024px) {
+  #tile-grace-robot {
+    grid-row: span 3;
+  }
+}
+
+/* Critique mosaic */
+.gm-mosaic {
+  padding: 0;
+}
+
+.quote-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-auto-rows: minmax(200px, 1fr);
+  width: 100%;
+  max-width: 1400px;
+}
+.quote-cell {
+  /* Lets the font-size clamps below read the cell's own rendered width
+     (via cqi) instead of the viewport's — the cell's width is set by
+     the grid track and doesn't track vw 1:1, so a vw-based font-size
+     can outgrow the cell it's sitting in. */
+  container-type: inline-size;
+  border-right: 1px solid var(--text-dark);
+  border-bottom: 1px solid var(--text-dark);
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+  /* Grid/flex items default to min-width: auto, which lets long words push
+     the cell wider than its 1fr track instead of wrapping. Without this,
+     the grid overflows the page at viewports wide enough to show 6 columns. */
+  min-width: 0;
+}
+.quote-cell span {
+  display: block;
+  width: 100%;
+  /* break-word only, not word-break: it wraps at spaces first and only
+     splits a word mid-letter as a last resort, when nothing else fits */
+  overflow-wrap: break-word;
+}
+/* cqi is 1% of the nearest ancestor query container's inline size.
+   Set on the SPAN, not on .qc-huge/.quote-cell itself: a query
+   container can't use cqi to size its own font-size (self-reference —
+   Chromium silently falls back to the viewport instead of the cell's
+   actual width, which is what shipped broken here the first time).
+   Values scale with the cell's real rendered width at every
+   breakpoint (6/3/2 columns) instead of the viewport's. Longest words
+   in each tier ("photorealistic", "significantly", "mechanism.")
+   measured with Playwright against the smallest real cell width
+   (6-col desktop, ~185px content box) to pick the multiplier — see
+   2026-09-23 session notes. */
+.qc-huge span {
+  font-size: clamp(1rem, 9cqi, 1.7rem);
+}
+.qc-large span {
+  font-size: clamp(0.85rem, 6.5cqi, 1.3rem);
+}
+.qc-medium span {
+  font-size: clamp(0.7rem, 5cqi, 0.95rem);
+}
+
+@media (max-width: 1100px) {
+  .quote-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 768px) {
+  .quote-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+
+/* Hidden archive days stay hidden, even the failed tiles that set display: flex */
+.gallery-grid > [hidden] { display: none !important; }
+.gallery-more {
+  display: block; margin: 1.5rem auto 0; font: inherit; font-weight: 800; font-size: 0.9375rem;
+  letter-spacing: 0.04em; text-transform: uppercase; padding: 0.875rem 2rem;
+  border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer;
+}
+.gallery-more:hover { background: #111; color: #fff; }
+.gallery-more[hidden] { display: none; }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 2px;
+  padding: 2px;
+  max-width: 1800px;
+  margin: 0 auto;
+}
+
+.grace-tile {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  cursor: pointer;
+  background: #000;
+}
+
+.grace-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.grace-tile:hover img {
+  transform: scale(1.08);
+}
+
+/* Keyboard focus shows what hover shows, plus a ring. The ring is drawn
+   on a pseudo-element so the image cannot cover it. */
+.grace-tile:focus-visible {
+  outline: none;
+}
+.grace-tile:focus-visible::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 4px solid var(--accent-lime, #b2f81d);
+  outline: 2px solid #111;
+  outline-offset: -6px;
+  pointer-events: none;
+}
+.grace-tile:focus-visible .tile-date {
+  opacity: 1;
+}
+
+.grace-tile .tile-date {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.4rem 0.5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #fff;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.75), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.grace-tile:hover .tile-date {
+  opacity: 1;
+}
+
+.grace-tile.failed {
+  background: repeating-linear-gradient(135deg, #1a1a1a, #1a1a1a 8px, #111 8px, #111 16px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.grace-tile.failed .failed-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--orange);
+  text-align: center;
+  opacity: 0.85;
+}
+
+.grace-tile.failed .tile-date {
+  opacity: 1;
+  background: none;
+}
+
+.lightbox-image.failed {
+  background: repeating-linear-gradient(135deg, #1a1a1a, #1a1a1a 12px, #111 12px, #111 24px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--orange);
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+  text-align: center;
+  padding: 2rem;
+}
+
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 10, 0.95);
+  /* Above the site header (9999) and the nav overlay (10000/10001),
+     which were painting over the close button. */
+  z-index: 10100;
+  display: none;
+  overflow-y: auto;
+}
+
+.lightbox.open {
+  display: block;
+}
+
+.lightbox-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 3rem;
+  padding: 5rem 2rem;
+}
+
+.lightbox-image {
+  width: 100%;
+  aspect-ratio: 1;
+  background: #000;
+}
+
+.lightbox-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.lightbox-text {
+  color: #fff;
+}
+
+.lightbox-meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.lightbox-date {
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--lime);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.lightbox-noticed {
+  font-size: 1.3125rem;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  margin: 1rem 0 1.5rem;
+  color: var(--yellow);
+}
+
+.lightbox-story {
+  font-size: 0.9375rem;
+  opacity: 0.8;
+  max-height: 40vh;
+  overflow-y: auto;
+  padding-right: 0.5rem;
+}
+
+.lightbox-story p {
+  margin-bottom: 1rem;
+}
+
+.lightbox-close,
+.lightbox-nav {
+  position: fixed;
+  background: none;
+  border: none;
+  color: #fff;
+  font-family: 'JetBrains Mono', monospace;
+  cursor: pointer;
+  z-index: 10101;
+}
+
+/* Given its own disc so it stays legible over any artwork. */
+.lightbox-close {
+  top: 1.5rem;
+  right: 1.5rem;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+  line-height: 1;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.28);
+  transform: rotate(90deg);
+}
+
+.lightbox-close:focus-visible,
+.lightbox-nav:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.lightbox-nav {
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 2.5rem;
+  padding: 1rem;
+}
+
+.lightbox-prev {
+  left: 0.5rem;
+}
+.lightbox-next {
+  right: 0.5rem;
+}
+
+@media (max-width: 900px) {
+  .lightbox-inner {
+    grid-template-columns: 1fr;
+    padding: 4rem 1.5rem 2rem;
+    gap: 1.5rem;
+  }
+}
+
+/* Mosaic cells take their colour from a design system tone */
+.quote-cell {
+  background: var(--ds-bg);
+  color: var(--ds-ink);
+}
+
+/* The title is a full phrase, not one or two words: run it smaller than
+   the hero default so it never meets the subtitle */
+#grace-page .ds-page-hero__title {
+  font-size: clamp(2.25rem, 5.5vw, 5rem);
+}
