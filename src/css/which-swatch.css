@@ -1,0 +1,165 @@
+/* Which Swatch (field note). Hero, breadcrumb, grid, tiles, quote, embed and
+   credits are design system components (src/css/components); this file
+   holds the sticker hero, the birdhouse, the swatch fan and the 40/60 row. */
+
+body#roadshow-page {
+  background-color: var(--surface-page);
+}
+
+/* Hero: the Roadshow sticker, tilted */
+.ws-hero .ds-page-hero__media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+}
+.ws-hero .ds-page-hero__media img.ws-hero-sticker {
+  width: min(100%, 560px);
+  height: auto;
+  object-fit: contain;
+  transform: rotate(-6deg);
+  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.15));
+}
+
+/* Two display lines: larger than the Statement component's default */
+#tile-roadshow-quote .ds-statement {
+  font-size: clamp(1.625rem, 3vw, 2.375rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+#tile-roadshow-headline .ds-statement {
+  color: var(--dark-teal);
+  font-size: clamp(2rem, 4.5vw, 4.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* Birdhouse: the bird follows the pointer, a click changes its colour */
+.ws-birdhouse {
+  position: relative;
+  padding: 0;
+  min-height: 240px;
+  cursor: crosshair;
+}
+.flying-bird {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 96px;
+  height: 96px;
+  margin-left: -48px;
+  margin-top: -48px;
+  pointer-events: none;
+  will-change: transform;
+  filter: drop-shadow(0 10px 5px rgba(0, 0, 0, 0.1));
+}
+.bird {
+  width: 100%;
+  height: 100%;
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: 864px 96px;
+  animation: playBird 0.4s steps(9) infinite;
+  transition: transform 0.2s ease-out;
+}
+.color-default,
+.color-orange,
+.color-purple,
+.color-green {
+  background-image: url('https://studio.heather.codes/images/bird-orange.png');
+}
+.color-purple {
+  filter: hue-rotate(240deg) saturate(1.5);
+}
+.color-green {
+  filter: hue-rotate(100deg) saturate(2);
+}
+@keyframes playBird {
+  100% {
+    background-position: -864px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bird {
+    animation: none;
+  }
+}
+
+/* Live game, locked to 16:9 */
+.ws-game {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 300px;
+  border: 0;
+  background: #000;
+}
+@media (min-width: 1024px) {
+  .ws-game {
+    min-height: 400px;
+  }
+}
+
+/* Swatch fan: opening and closing clips take turns */
+.ws-fan {
+  padding: var(--space-4);
+}
+.swatch-fan-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+}
+.fan-gif {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.fan-gif.active {
+  opacity: 1;
+}
+
+.ws-aside {
+  font-size: 0.875rem;
+  font-style: italic;
+}
+.ws-audio {
+  width: 100%;
+  margin-top: auto;
+}
+#tile-roadshow-swatch-video video {
+  object-fit: contain;
+}
+
+/* Reveal row: 40/60 at desktop */
+@media (min-width: 1024px) {
+  #tile-roadshow-reveal {
+    grid-column: span 3;
+  }
+  #tile-roadshow-reveal-img {
+    grid-column: span 5;
+  }
+}
+
+/* Stickers */
+.ws-sticker-tile {
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+}
+.ws-sticker {
+  width: 85%;
+  margin: auto;
+  transform: rotate(var(--tilt, 0deg));
+  filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.2));
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.ws-sticker:hover {
+  transform: scale(1.1) rotate(0deg);
+}
