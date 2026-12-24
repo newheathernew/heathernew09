@@ -20,294 +20,7 @@
     <meta name="apple-mobile-web-app-title" content="HeatherNew" />
     <link rel="manifest" href="/favicon/site.webmanifest" />
     <link rel="stylesheet" href="../src/css/global.css" />
-    <style>
-      :root {
-        --bg-color: #f4f4f4;
-      }
-
-      body {
-        background-color: var(--bg-color);
-      }
-
-      /* ─── HERO (split, as on Wall of Flame and Decision Tree) ─── */
-      .biomarin-facts {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 1.5rem 2rem;
-        margin: 0;
-      }
-      .biomarin-facts dt {
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-        font-weight: 700;
-        font-size: 0.8125rem;
-        color: var(--lime);
-      }
-      .biomarin-facts dd {
-        margin: 0.25rem 0 0;
-        font-weight: 700;
-        font-size: 1.125rem;
-        color: var(--white);
-      }
-      .page-hero {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        width: 100%;
-        max-width: 1800px;
-        margin: 0 auto;
-        min-height: 600px;
-      }
-      .hero-title-block {
-        padding: 7vw 4vw 5vw;
-        background: var(--bg-color);
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-      }
-      .hero-title-block .meta {
-        color: var(--dark-teal);
-        margin-bottom: 1rem;
-      }
-      .hero-title-block h1 {
-        font-size: clamp(2.5rem, 7vw, 7rem);
-        line-height: 0.85;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: -0.04em;
-        margin-bottom: 2rem;
-        max-width: 9ch;
-      }
-      .hero-title-block .subtitle {
-        font-size: clamp(1rem, 1.8vw, 1.4rem);
-        font-weight: 500;
-        line-height: 1.5;
-        max-width: 900px;
-        color: var(--text-dark);
-      }
-      .hero-visual-block {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        overflow: hidden;
-        min-height: 600px;
-      }
-      @media (max-width: 900px) {
-        .page-hero {
-          grid-template-columns: 1fr;
-          min-height: 0;
-        }
-        .hero-visual-block {
-          min-height: 0;
-          height: 320px;
-        }
-      }
-      @media (max-width: 768px) {
-        .hero-visual-block {
-          order: -1;
-          height: 220px;
-        }
-        .hero-title-block {
-          padding-top: 1.5rem;
-        }
-      }
-
-      .portfolio-section {
-        padding: 0 4vw 4vw 4vw;
-        background-color: var(--bg-color);
-        display: flex;
-        justify-content: center;
-      }
-
-      .bauhaus-grid {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        grid-auto-rows: minmax(240px, auto);
-        width: 100%;
-        max-width: 1400px;
-        border-top: 1px solid #000;
-        border-left: 1px solid var(--text-dark);
-        background: var(--bg-color);
-      }
-      .b-tile {
-        container-type: inline-size;
-        border-right: 1px solid var(--text-dark);
-        border-bottom: 1px solid var(--text-dark);
-        padding: 2.5rem;
-        position: relative;
-        overflow: hidden;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        transition:
-          background-color 0.4s ease,
-          color 0.4s ease;
-      }
-
-      .b-tile h2 {
-        font-size: clamp(1.8rem, 3vw, 2.5rem);
-        font-weight: 800;
-        line-height: 1.1;
-        margin-bottom: 1rem;
-        letter-spacing: -1px;
-      }
-
-      .b-tile h3 {
-        font-size: 1.25rem;
-        font-weight: 700;
-        margin-bottom: 0.5rem;
-      }
-
-      .b-tile p {
-        font-size: 1rem;
-        line-height: 1.6;
-      }
-
-      .b-tile .meta {
-        font-size: 0.75rem;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 0.12em;
-        margin-bottom: 0.5rem;
-        display: block;
-      }
-
-      .span-col-2 {
-        grid-column: span 2;
-      }
-      .span-col-3 {
-        grid-column: span 3;
-      }
-      .span-col-4 {
-        grid-column: span 4;
-      }
-      .span-row-2 {
-        grid-row: span 2;
-      }
-
-      .img-tile {
-        padding: 0;
-        display: block;
-      }
-      .img-tile img,
-      .img-tile video {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-        transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
-      }
-      .img-tile:hover img {
-        transform: scale(1.04);
-      }
-
-      /* SKELETON TIMER CSS */
-      .cls-1,
-      .cls-2 {
-        fill: none;
-      }
-      .cls-3 {
-        opacity: 0.8;
-        transition: opacity 1s linear;
-        fill: #fff;
-      }
-      .cls-3,
-      .cls-4,
-      .cls-5 {
-        fill: #fff;
-      }
-      .cls-5,
-      .cls-2 {
-        stroke: #685bc7;
-        stroke-miterlimit: 10;
-        stroke-width: 10px;
-      }
-      .cls-2 {
-        stroke-linecap: round;
-      }
-      .cls-6 {
-        opacity: 0.3;
-      }
-      .cls-7 {
-        fill: #685bc7;
-        font-family: 'Manrope', sans-serif;
-        font-size: 121px;
-        font-weight: 800;
-      }
-      #dial-2 {
-        transform-origin: 228.7px 459.5px;
-        transition: transform 1s linear;
-      }
-
-      /* BONE TIMER CSS */
-      .bt-0 {
-        stroke: #f9423a;
-        stroke-width: 11.4px;
-      }
-      .bt-1 {
-        stroke: #ed037c;
-        stroke-width: 11.4px;
-      }
-      .bt-2 {
-        stroke: #fff;
-        stroke-width: 9.4px;
-      }
-      .bt-3 {
-        stroke: #fff;
-        stroke-width: 11.4px;
-      }
-      .bt-0,
-      .bt-1,
-      .bt-2,
-      .bt-3 {
-        fill: none;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-      }
-      .bt-4 {
-        fill: #fff;
-      }
-      .bt-5 {
-        fill: #fff;
-        isolation: isolate;
-        opacity: 0.5;
-      }
-      #bt-bone-anim {
-        transform-origin: 312.3px 267.6px;
-        animation: rotateBone 12s steps(12, end) infinite;
-      }
-      @keyframes rotateBone {
-        from {
-          transform: rotate(0deg);
-        }
-        to {
-          transform: rotate(360deg);
-        }
-      }
-
-      @media (max-width: 900px) {
-        .bauhaus-grid {
-          grid-template-columns: repeat(2, 1fr);
-        }
-        .span-col-3,
-        .span-col-4 {
-          grid-column: span 2;
-        }
-      }
-
-      @media (max-width: 768px) {
-        .bauhaus-grid {
-          grid-template-columns: 1fr;
-        }
-        .span-col-2,
-        .span-col-3,
-        .span-col-4 {
-          grid-column: span 1;
-        }
-        .span-row-2 {
-          grid-row: span 1;
-        }
-      }
-    </style>
+    <link rel="stylesheet" href="../src/css/biomarin.css" />
 
     <link rel="canonical" href="https://heathernew.com/work/biomarin" />
     <meta property="og:type" content="website" />
@@ -342,35 +55,27 @@
     </header>
 
     <main id="main-content">
-      <header class="page-hero">
-        <div class="hero-title-block">
-          <span class="meta">Edutainment · BioMarin</span>
-          <h1>Race Against the Plates</h1>
-          <p class="subtitle">
+      <header class="ds-page-hero bm-hero">
+        <div class="ds-page-hero__text">
+          <p class="ds-page-hero__eyebrow">Edutainment · BioMarin</p>
+          <h1 class="ds-page-hero__title">Race Against the Plates</h1>
+          <p class="ds-page-hero__subtitle">
             A beat-the-clock quiz kiosk for BioMarin's VOXZOGO booth at PES 2025, built to make growth
             plate science stick with the pediatric endocrinologists walking the floor.
           </p>
         </div>
-        <div class="hero-visual-block">
+        <div class="ds-page-hero__media">
           <div class="hero-shapes" data-shapes="plates"></div>
         </div>
       </header>
 
-      <div class="portfolio-section">
-        <!-- Breadcrumb placeholder: Heather is choosing the final design. -->
-        <nav class="breadcrumb-cell" aria-label="Breadcrumb">
-          <ol>
-            <li><a href="/">Home</a></li>
-            <li><a href="/work/">Work</a></li>
-            <li aria-current="page">Race Against the Plates</li>
-          </ol>
-        </nav>
-        <div class="bauhaus-grid">
+      <div class="ds-page-body">
+        <load src="../src/partials/components/breadcrumb.html" section="Work" section_href="/work/" title="Race Against the Plates" />
+        <div class="ds-grid">
           <!-- ROW 1: PROJECT FACTS + LARGE PHOTO -->
           <div
             id="tile-biomarin-intro"
-            class="b-tile bg-dark-teal span-col-2"
-            style="justify-content: flex-start; gap: 1.5rem"
+            class="ds-tile ds-tone--dark-teal ds-span--half bm-top"
           >
             <!-- Live demo pulled 2026-08-30: quiz.heather.codes no longer resolves.
                  Restore a Play button here once the demo has a new home. -->
@@ -382,7 +87,7 @@
               <div><dt>Platform</dt><dd>Touchscreen kiosk</dd></div>
             </dl>
           </div>
-          <div id="tile-biomarin-hero-img" class="b-tile img-tile span-col-2">
+          <div id="tile-biomarin-hero-img" class="ds-image-tile ds-span--half">
             <img
               src="/images/PES_2025_1_biomarin-interactive-experience.jpg"
               alt="BioMarin PES 2025 Booth Interactive"
@@ -390,23 +95,16 @@
           </div>
 
           <!-- ROW 2: CHALLENGE WIDE + BONE CLOCK -->
-          <div class="b-tile bg-orange span-col-3">
-            <h2>The Window of Opportunity.</h2>
-            <div
-              style="
-                display: grid;
-                grid-template-columns: 1fr 1fr;
-                gap: 2.5rem;
-                align-items: flex-start;
-              "
-            >
-              <p style="font-size: 1rem; line-height: 1.6">
+          <div class="ds-tile ds-tone--orange ds-span--three-quarter">
+            <h2 class="ds-tile__title">The Window of Opportunity.</h2>
+            <div class="bm-split">
+              <p>
                 With achondroplasia there's only a limited window to act: treatment works while a
                 child's bones are still growing, before the growth plates close. The challenge was to
                 make that urgency felt in a busy scientific exhibit, through a game instead of a
                 chart.
               </p>
-              <ul style="list-style: none; line-height: 2; font-size: 0.9375rem">
+              <ul class="list-clean">
                 <li>&#8594; Simplify complex growth plate biology</li>
                 <li>&#8594; Create high-engagement booth activation</li>
                 <li>&#8594; Drive knowledge retention through competition</li>
@@ -416,8 +114,7 @@
           </div>
           <div
             id="tile-biomarin-bone-timer"
-            class="b-tile"
-            style="display: flex; align-items: center; justify-content: center; background: #1a1a1a"
+            class="ds-tile ds-span--quarter bm-center" style="--ds-bg: #1a1a1a"
           >
             <!-- BONE TIMER SVG -->
             <svg
@@ -461,8 +158,7 @@
 
           <!-- ROW 3: SKELETON INTERACTION DESIGN -->
           <div
-            class="b-tile span-col-2"
-            style="display: flex; align-items: center; justify-content: center; background: #1a1a2e"
+            class="ds-tile ds-span--half bm-center" style="--ds-bg: #1a1a2e"
           >
             <!-- SKELETON TIMER SVG -->
             <svg
@@ -691,17 +387,11 @@
           </div>
           <div
             id="tile-biomarin-interaction"
-            class="b-tile span-col-2"
-            style="
-              justify-content: center;
-              text-align: left;
-              background-color: #666666;
-              color: #fff;
-            "
+            class="ds-tile ds-tone--mid-gray ds-span--half bm-middle"
           >
-            <div style="max-width: 500px">
-              <h2>The Mechanics of Time</h2>
-              <p style="font-size: 1.125rem; line-height: 1.6">
+            <div class="bm-measure-sm">
+              <h2 class="ds-tile__title">The Mechanics of Time</h2>
+              <p>
                 Custom SVG components build the tension. A 30-second countdown on the 32" kiosk
                 keeps play fast, and it mirrors the real race: children with achondroplasia need to
                 start treatment before their growth plates close.
@@ -710,9 +400,9 @@
           </div>
 
           <!-- ROW 4: VISUAL STORYTELLING -->
-          <div id="tile-biomarin-gamifying" class="b-tile bg-teal span-col-4">
-            <h2>Gamifying Scientific Data</h2>
-            <p style="max-width: 700px">
+          <div id="tile-biomarin-gamifying" class="ds-tile ds-tone--teal ds-span--full">
+            <h2 class="ds-tile__title">Gamifying Scientific Data</h2>
+            <p class="bm-measure">
               As Creative Technologist I designed and built the interaction, from concept to
               completion. Every question could be answered from the information around the booth,
               so to score well, players had to read it. Custom SVG animations turned the clinical
@@ -721,100 +411,60 @@
           </div>
 
           <!-- ROW 5: RESULTS -->
-          <div
-            id="tile-biomarin-quote-julia"
-            class="b-tile bg-dark-gray span-col-3"
-            style="justify-content: center; color: var(--lime)"
-          >
-            <blockquote
-              style="
-                font-size: clamp(1.05rem, 1.9vw, 1.5rem);
-                font-weight: 700;
-                line-height: 1.5;
-                max-width: 900px;
-                margin: 0;
-              "
-            >
-              "Kyle LOVES the quiz, is presenting it to Shola tomorrow and related this quiz to a
-              gateway drug, he said we've really raised the bar and he's excited to see where we
-              could continue to evolve this quiz and conference interactivity!! GO TEAM GO!!! Great
-              work @Heather New!"
-            </blockquote>
-            <p
-              style="
-                margin-top: 1rem;
-                font-size: 0.875rem;
-                font-weight: 800;
-                text-transform: uppercase;
-                letter-spacing: 0.1em;
-                color: #fff;
-              "
-            >
-              Julia Nixon, Account Director, MERGE
-            </p>
-          </div>
-          <div id="tile-biomarin-stat-dwell" class="b-tile bg-light-gray">
-            <div class="stat-num">3×</div>
-            <h3>Booth Dwell Time</h3>
-            <p style="font-size: 0.875rem">
+          <load
+            src="../src/partials/components/testimonial.html"
+            layout="tile"
+            tone="dark-gray"
+            span="three-quarter"
+            quote="“Kyle LOVES the quiz, is presenting it to Shola tomorrow and related this quiz to a gateway drug, he said we've really raised the bar and he's excited to see where we could continue to evolve this quiz and conference interactivity!! GO TEAM GO!!! Great work @Heather New!”"
+            author="Julia Nixon"
+            role="Account Director, MERGE"
+          />
+          <div id="tile-biomarin-stat-dwell" class="ds-tile ds-tone--light-gray ds-span--quarter">
+            <div class="ds-stat">
+              <span class="ds-stat__number">3×</span>
+              <h3>Booth Dwell Time</h3>
+            </div>
+            <p>
               Participants stayed significantly longer at the exhibit compared to traditional static
               materials.
             </p>
           </div>
 
           <!-- ROW 6: IMPACT -->
-          <div id="tile-biomarin-impact" class="b-tile bg-yellow span-col-4">
-            <h2>Beat the Clock</h2>
-            <p style="max-width: 800px">
+          <div id="tile-biomarin-impact" class="ds-tile ds-tone--yellow ds-span--full">
+            <h2 class="ds-tile__title">Beat the Clock</h2>
+            <p class="bm-measure">
               High-score leaderboards turned medical education into a shared, social experience
               within the professional community, driving qualified leads and brand recall.
             </p>
           </div>
 
           <!-- ROW 7: CREDITS -->
-          <div id="tile-biomarin-credits" class="b-tile bg-dark-teal span-col-4">
-            <span class="meta" style="color: var(--lime)">BioMarin Interactive Team</span>
-            <ul
-              class="list-clean"
-              style="
-                margin-top: 1.5rem;
-                display: grid;
-                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-                gap: 1rem 4rem;
-              "
-            >
-              <li><strong>Zach Burdick:</strong> SVP Group Creative</li>
-              <li><strong>Meredith Vaughn:</strong> VP Account</li>
-              <li><strong>George Bird:</strong> Director Experience Design</li>
-              <li><strong>Cole Kinna:</strong> Creative Director</li>
-              <li><strong>Ellie Henderson:</strong> Associate Creative Director</li>
-              <li><strong>Vitria Adisetiyo:</strong> Medical Director</li>
-              <li><strong>Susan Salome:</strong> Director Editorial</li>
-              <li><strong>Julia Nixon:</strong> Account Director</li>
-              <li><strong>Heather New:</strong> Creative Technologist, interaction</li>
-              <li><strong>Jennifer Chiocchi:</strong> Sr. Studio Artist, print graphics</li>
-              <li><strong>Amy Denker:</strong> Project Manager</li>
-              <li><strong>Ciara Hamilton:</strong> Project Manager</li>
-              <li><strong>Tori Majeski:</strong> Account Manager</li>
-            </ul>
-          </div>
-
-          <!-- ROW 8: ASSET DISCLOSURE -->
-          <div
-            id="tile-biomarin-disclosure"
-            class="b-tile span-col-4"
-            style="
-              min-height: auto;
-              justify-content: center;
-              text-align: center;
-              padding: 2rem 2.5rem;
-            "
-          >
-            <p style="font-size: 0.8125rem; color: var(--text-grey); width: 100%">
-              All photos and assets are copyright of BioMarin and MERGE. Please request additional
-              info for usage rights by emailing
-              <a href="mailto:contact@heathernew.com">contact@heathernew.com</a>
-            </p>
+          <div id="tile-biomarin-credits" class="ds-tile ds-tone--dark-teal ds-span--full">
+            <span class="ds-tile__meta">BioMarin Interactive Team</span>
+            <div class="ds-credits">
+              <ul class="list-clean bm-credit-list">
+                <li><strong>Zach Burdick:</strong> SVP Group Creative</li>
+                <li><strong>Meredith Vaughn:</strong> VP Account</li>
+                <li><strong>George Bird:</strong> Director Experience Design</li>
+                <li><strong>Cole Kinna:</strong> Creative Director</li>
+                <li><strong>Ellie Henderson:</strong> Associate Creative Director</li>
+                <li><strong>Vitria Adisetiyo:</strong> Medical Director</li>
+                <li><strong>Susan Salome:</strong> Director Editorial</li>
+                <li><strong>Julia Nixon:</strong> Account Director</li>
+                <li><strong>Heather New:</strong> Creative Technologist, interaction</li>
+                <li><strong>Jennifer Chiocchi:</strong> Sr. Studio Artist, print graphics</li>
+                <li><strong>Amy Denker:</strong> Project Manager</li>
+                <li><strong>Ciara Hamilton:</strong> Project Manager</li>
+                <li><strong>Tori Majeski:</strong> Account Manager</li>
+              </ul>
+              <p id="tile-biomarin-disclosure" class="ds-credits__disclosure">
+                All photos and assets are copyright of BioMarin and MERGE. Please request additional
+                info for usage rights by emailing
+                <a href="mailto:contact@heathernew.com">contact@heathernew.com</a>
+              </p>
+            </div>
           </div>
         </div>
       </div>
