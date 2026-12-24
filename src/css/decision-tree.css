@@ -5,11 +5,6 @@
 #decision-tree-page {
   background-color: var(--surface-page);
 }
-.list-clean {
-  list-style: none;
-  line-height: 2;
-  font-size: 0.9375rem;
-}
 
 /* Hero media: a field of shapes that react to the pointer */
 .dt-hero .ds-page-hero__media {
@@ -67,14 +62,6 @@
   font-size: 1.125rem;
   font-weight: 800;
   line-height: 1.8;
-}
-.dt-middle {
-  justify-content: center;
-}
-.dt-statement {
-  font-size: clamp(1.1rem, 2.2vw, 1.8rem);
-  font-weight: 800;
-  line-height: 1.4;
 }
 .dt-measure {
   max-width: 700px;

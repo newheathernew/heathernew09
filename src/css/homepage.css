@@ -201,8 +201,6 @@ img.scully {
 
 /* Command Z: the keys fill the tile, scaled to its width */
 .home-cmdz {
-  align-items: center;
-  justify-content: center;
   padding: 0;
 }
 /* cqi measures the tile, so the size goes on the text inside it */

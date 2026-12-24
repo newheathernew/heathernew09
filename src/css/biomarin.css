@@ -1,15 +1,10 @@
 /* BioMarin, Race Against the Plates. Grid, tiles, hero, breadcrumb, quote,
-   stat and credits are design system components (src/css/components);
-   this file holds only this page's pieces: the fact list and the two
-   animated SVG timers. */
+   facts, stat and credits are design system components
+   (src/css/components); this file holds only the two animated SVG timers
+   and a few tile details. */
 
 body#biomarin-page {
   background-color: var(--surface-page);
-}
-.list-clean {
-  list-style: none;
-  line-height: 2;
-  font-size: 0.9375rem;
 }
 
 /* Hero: plates on phones sit above the title, shorter */
@@ -26,38 +21,8 @@ body#biomarin-page {
   }
 }
 
-/* Project facts on the dark teal tile */
-.biomarin-facts {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.5rem 2rem;
-  margin: 0;
-}
-.biomarin-facts dt {
-  font-size: 0.8125rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--lime);
-}
-.biomarin-facts dd {
-  margin: 0.25rem 0 0;
-  font-size: 1.125rem;
-  font-weight: 700;
-  color: var(--white);
-}
-
-.bm-top {
-  justify-content: flex-start;
-}
-.bm-middle {
-  justify-content: center;
-}
-.bm-center {
-  align-items: center;
-  justify-content: center;
-}
-.bm-center svg {
+#bone-timer-svg,
+#skeleton-timer-svg {
   height: auto;
 }
 #bone-timer-svg {

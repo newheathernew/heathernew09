@@ -1194,11 +1194,6 @@
 body#built-different-page {
   background-color: var(--surface-page);
 }
-.list-clean {
-  list-style: none;
-  line-height: 2;
-  font-size: 0.9375rem;
-}
 
 /* Hero media: a field of dots and squares masked to the MERGE M */
 .bd-hero {
@@ -1276,13 +1271,7 @@ body#built-different-page {
   }
 }
 
-.bd-center {
-  justify-content: center;
-}
-.bd-top {
-  justify-content: flex-start;
-}
-.bd-top p {
+#tile-built-extending-brand p {
   margin-bottom: var(--space-6);
 }
 
