@@ -1,26 +1,114 @@
-/* Hot Spot Modern Cleanup & Fixes */
+/* Wall of Flame (Hotspot). Grid, tiles, hero, breadcrumb, quotes and
+   credits are design system components (src/css/components); this file
+   holds only this page's pieces: the quiz, the gallery and a few tiles. */
 
 #galliprant-page {
-  background-color: #f4f4f4;
+  background-color: var(--surface-page);
+}
+.list-clean {
+  list-style: none;
+  line-height: 2;
+  font-size: 0.9375rem;
 }
 
-/* 1. Intro Alignment */
+/* Hero: the flame rises from the media box's floor; on phones it sits
+   above the title in a shorter box */
+.hs-hero .ds-page-hero__media {
+  min-height: 320px;
+}
+@media (max-width: 767px) {
+  .hs-hero .ds-page-hero__media {
+    order: -1;
+    min-height: 190px;
+  }
+  .hs-hero .ds-page-hero__text {
+    padding-top: var(--space-5);
+  }
+}
 
-/* 2. Fireball / Quiz Section */
-#fireball {
-  background-color: #3b1413;
-  padding: 6rem 0;
-  color: #fff;
+/* Project facts hug their text on phones */
+@media (max-width: 767px) {
+  .hs-meta {
+    min-height: 0;
+    justify-content: flex-start;
+    gap: 0.25rem;
+  }
+  .hs-meta p {
+    margin: 0;
+  }
+  #tile-hotspot-prototyping .codepen {
+    height: 440px !important;
+  }
+}
+
+.hs-measure {
+  max-width: 800px;
+}
+.hs-center {
+  align-items: center;
+  justify-content: center;
+}
+/* The fire and smoke animations draw at 180% of the quiz, so clip them */
+.hs-maroon {
+  --ds-bg: #3b1413;
+  --ds-ink: #fff;
+  padding: var(--space-4);
   overflow: hidden;
 }
-
-#fireball .grid-2 {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
+.hs-play-label {
   align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  text-align: center;
+}
+.hs-play-label p {
+  font-size: 0.875rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+.hs-award {
+  overflow: visible;
+}
+.hs-award img {
+  width: 110%;
+  max-width: none;
+  transform: rotate(-8deg) translateY(10px);
+  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.15));
+}
+@media (max-width: 767px) {
+  .hs-award {
+    overflow: hidden;
+  }
+  .hs-award img {
+    width: 90%;
+  }
+}
+.hs-audio {
+  width: 100%;
+  margin-top: 2rem;
 }
 
+/* Gallery sits edge to edge in its tile, 1px grid lines between photos */
+.hs-gallery {
+  min-height: 0;
+  padding: 0;
+}
+.hs-gallery .gallery {
+  gap: 1px;
+  margin-top: 0;
+  background: var(--border-strong);
+}
+.hs-gallery .gallery-item,
+.hs-gallery .gallery-item img {
+  border-radius: 0;
+}
+.hs-gallery .gallery-item.horizontal.threehoriz {
+  grid-column: span 3;
+}
+
+
+/* Quiz */
 .fireball-quiz-container {
   position: relative;
   width: 100%;
@@ -95,6 +183,10 @@
     background 0.2s;
 }
 
+.quiz-answer-btn--alt {
+  background: #250d0c;
+}
+
 .quiz-answer-btn:hover {
   transform: scale(1.05);
   background: #250d0c;
@@ -125,39 +217,6 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
-}
-
-/* 3. Sensory Stack Fix */
-
-.sensory-container {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 2rem;
-  position: relative;
-  z-index: 2;
-}
-
-#sensory-text {
-  grid-column: 1;
-  padding: 0;
-}
-
-#sensory-text h3 {
-  font-size: 2.5rem;
-  margin-bottom: 1.5rem;
-}
-
-#sensory-spec {
-  grid-column: 2;
-  background-color: rgba(115, 19, 36, 0.9);
-  backdrop-filter: blur(10px);
-  color: #fff;
-  border-radius: 24px;
-  padding: 3rem;
-  box-shadow: 0 20px 40px rgba(115, 19, 36, 0.2);
 }
 
 /* 4. Gallery Fixes */
@@ -220,22 +279,7 @@
 
 /* 5. Dark Testimonial - Specific Dark Teal */
 
-/* Responsive */
-@media (max-width: 1024px) {
-  #fireball .grid-2,
-  .sensory-container {
-    grid-template-columns: 1fr;
-    text-align: center;
-  }
-  #sensory-text,
-  #sensory-spec {
-    grid-column: 1;
-  }
-}
-
-@media (max-width: 768px) {
-  #fireball .grid-2,
-  .sensory-container,
+@media (max-width: 767px) {
   .gallery {
     grid-template-columns: 1fr !important;
   }
