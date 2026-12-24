@@ -1,0 +1,104 @@
+/* ============================================
+   Design tokens, mirrored from the Figma variables
+   (Primitives, Semantic, Typography, Spacing, Motion).
+   Primitives hold raw values. Semantic tokens say what a color is for
+   and point at a primitive. New CSS should use the semantic names.
+   ============================================ */
+
+:root {
+  /* Primitives: brand colors */
+  --dark-teal: #146068;
+  --teal: #1bb1a5;
+  --lime: #b2f81d;
+  --orange: #ff7500;
+  --yellow: #f6b352;
+  --baby-blue: #e8f5f7;
+  --dark-gray: #333333;
+  --mid-gray: #666666;
+  --light-gray: #e0e0e0;
+  --white: #ffffff;
+  --text-dark: #111111;
+  --off-white: #f4f4f4;
+
+  /* Primitives: text versions of the brand colors. Bright teal, orange and
+     light grey are too pale to read as text on a light background
+     (WCAG AA needs 4.5:1), so text uses these. */
+  --text-orange: #a84300;
+  --text-grey: #595959;
+
+  /* Old names kept so existing CSS keeps working. Same values as above. */
+  --primary-teal: var(--dark-teal);
+  --accent-lime: var(--lime);
+  --accent-orange: var(--orange);
+
+  /* Semantic colors */
+  --surface-page: var(--off-white);
+  --surface-raised: var(--white);
+  --text-heading: var(--text-dark);
+  --text-body: var(--dark-gray);
+  --text-muted: var(--text-grey);
+  --text-link: var(--dark-teal);
+  --text-code: var(--text-orange);
+  --text-on-dark: var(--white);
+  --border-strong: var(--text-dark);
+  /* Color meaning: orange is code, teal is design, lime is strategy */
+  --accent-code: var(--orange);
+  --accent-design: var(--teal);
+  --accent-strategy: var(--lime);
+
+  /* Typography */
+  --font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --base-size: 18px;
+  --font-size-h1: 3.75rem; /* 60px */
+  --font-size-h2: 3rem; /* 48px */
+  --font-size-h3: 2.5rem; /* 40px */
+  --font-size-h4: 2rem; /* 32px */
+  --font-size-h5: 1.5rem; /* 24px */
+  --font-size-h6: 1.25rem; /* 20px */
+  --font-size-lead: 1.25rem; /* 20px */
+  --font-size-body: var(--base-size);
+  --font-size-small: 0.875rem; /* 14px */
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.7;
+
+  /* Spacing */
+  --space-1: 0.25rem; /* 4px */
+  --space-2: 0.5rem; /* 8px */
+  --space-3: 0.75rem; /* 12px */
+  --space-4: 1rem; /* 16px */
+  --space-5: 1.5rem; /* 24px */
+  --space-6: 2rem; /* 32px */
+  --space-7: 3rem; /* 48px */
+  --space-8: 4rem; /* 64px */
+  --space-9: 6rem; /* 96px */
+  --space-10: 8rem; /* 128px */
+
+  /* Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 20px;
+  --radius-full: 999px;
+
+  /* Motion */
+  --duration-instant: 100ms;
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 400ms;
+  --duration-deliberate: 600ms;
+  --duration-showcase: 900ms;
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-snappy: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Breakpoints, for reference only: custom properties can't be used inside
+     @media. Phone portrait first; each width adds to the one below.
+     sm 375, md 768, lg 1024, xl 1200, 2xl 1400 */
+}

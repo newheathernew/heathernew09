@@ -379,22 +379,12 @@
   }
   .grid-2,
   .grid-3,
-  .grid-4,
   .inner-grid-3,
   .inner-grid-4,
-  .role-grid,
-  .results-grid,
   .metrics,
   .credits-grid,
   .feature-grid,
-  .attributes-grid,
-  .trophy-layout,
-  .char-flex,
-  .evolution-flow,
-  .two-col-tshirt,
-  .journal-cluster,
-  .journal-cluster-3,
-  .narrative-split {
+  .attributes-grid {
     grid-template-columns: 1fr !important;
   }
 

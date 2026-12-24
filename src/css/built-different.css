@@ -1,16 +1,6 @@
 /* ============================================
    MERGE PREVIEW SECTION
    ============================================ */
-.merge-hero {
-  padding-top: 120px; /* Increased for breathing room */
-}
-
-.img-hero {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1336 / 935;
-  object-fit: cover;
-}
 
 .merge-preview {
   position: relative;
@@ -35,81 +25,9 @@
    MINT BLUR BACKGROUND EFFECTS
    ============================================ */
 
-.mint-blur-background {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  z-index: 1;
-}
-
-.blur-orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(120px);
-  opacity: 0.35;
-  animation: float-blur 15s ease-in-out infinite;
-}
-
-.blur-1 {
-  width: 500px;
-  height: 500px;
-  background: radial-gradient(circle, #d5f5ed 0%, transparent 70%);
-  top: -150px;
-  left: -150px;
-  animation-delay: 0s;
-}
-
-.blur-2 {
-  width: 450px;
-  height: 450px;
-  background: radial-gradient(circle, #c9f2e8 0%, transparent 70%);
-  bottom: -100px;
-  right: -100px;
-  animation-delay: -5s;
-}
-
-.blur-3 {
-  width: 400px;
-  height: 400px;
-  background: radial-gradient(circle, #e0f8f3 0%, transparent 70%);
-  top: 50%;
-  left: 20%;
-  animation-delay: -10s;
-}
-
-.blur-4 {
-  width: 350px;
-  height: 350px;
-  background: radial-gradient(circle, #cef4eb 0%, transparent 70%);
-  bottom: 20%;
-  right: 30%;
-  animation-delay: -7s;
-}
-
 /* ============================================
    LOGO CONTAINER
    ============================================ */
-
-.logo-center {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  perspective: 1200px;
-}
-
-.merge-logo {
-  width: 100%;
-  max-width: 800px;
-  height: auto;
-  transition: transform 0.1s ease-out;
-  transform-style: preserve-3d;
-  filter: drop-shadow(0 15px 35px rgba(0, 0, 0, 0.08));
-}
 
 /* ============================================
    ANIMATIONS
@@ -135,19 +53,6 @@
    GALAXY MODE OVERRIDE
    ============================================ */
 
-body.galaxy-mode-active .merge-preview {
-  background: linear-gradient(
-    to bottom,
-    rgba(13, 27, 42, 0.95) 0%,
-    rgba(15, 30, 45, 0.98) 50%,
-    rgba(13, 27, 42, 0.95) 100%
-  );
-}
-
-body.galaxy-mode-active .blur-orb {
-  opacity: 0.2;
-}
-
 /* ============================================
    RESPONSIVE
    ============================================ */
@@ -155,14 +60,6 @@ body.galaxy-mode-active .blur-orb {
 @media (max-width: 768px) {
   .merge-preview {
     min-height: 400px;
-  }
-
-  .merge-logo {
-    max-width: 300px;
-  }
-
-  .blur-orb {
-    filter: blur(100px);
   }
 }
 
@@ -471,9 +368,7 @@ body.galaxy-mode-active .blur-orb {
 
 /* Reset/Hide Global Pseudo-elements (the large orange quotes) for the mini-site */
 .demo-container .testimonial::before,
-.demo-container .testimonial::after,
-.demo-container .testimonial-block::before,
-.demo-container .testimonial-block::after {
+.demo-container .testimonial::after {
   display: none !important;
 }
 
@@ -580,31 +475,6 @@ body.galaxy-mode-active .blur-orb {
   align-items: center;
   justify-content: center;
   position: relative;
-}
-.play-btn {
-  width: 24px;
-  height: 24px;
-  background: hsl(165, 47%, 15%); /* primary */
-  opacity: 0.9;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-}
-.play-btn svg {
-  width: 12px;
-  height: 12px;
-  fill: hsl(40, 18%, 97%); /* primary-foreground */
-  margin-left: 2px;
-}
-.video-brand {
-  position: absolute;
-  bottom: 4px;
-  right: 4px;
-  font-size: 6px;
-  color: hsl(165, 20%, 40%); /* muted-foreground */
-  opacity: 0.6;
 }
 
 /* Feature Section */
@@ -803,13 +673,6 @@ body.galaxy-mode-active .blur-orb {
 }
 
 /*Extending brand system area */
-@media (min-width: 993px) {
-  .role-grid {
-    display: grid;
-    grid-template-columns: 50% 50%;
-    gap: 4em;
-  }
-}
 
 /*Merge page build fixes*/
 .footer-logo svg path {
@@ -1244,28 +1107,6 @@ body.galaxy-mode-active .blur-orb {
   box-shadow: 0 0 20px rgba(205, 255, 78, 0.3);
 }
 
-.arrow-controls {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.arrow-btn {
-  background: transparent;
-  border: 1px solid #cdff4e;
-  color: #cdff4e;
-  width: 30px;
-  height: 25px;
-  cursor: pointer;
-  border-radius: 4px;
-  font-size: 12px;
-  transition: all 0.2s;
-}
-
-.arrow-btn:hover {
-  background: rgba(205, 255, 78, 0.2);
-}
-
 #submit-initials {
   padding: 10px 24px;
   border: 2px solid #cdff4e;
@@ -1332,34 +1173,8 @@ body.galaxy-mode-active .blur-orb {
 #container-flappym {
 }
 
-.container-thumbnail {
-  padding: 0 2rem;
-}
-
-@media (min-width: 993px) {
-  .container-thumbnail {
-    display: grid;
-    grid-template-columns: 30% 70%;
-    max-width: 1100px;
-    margin: 0 auto;
-  }
-}
-
-.web-thumb-merge {
-  width: 210px;
-  transform: rotate(-12deg);
-}
-
-@media (max-width: 992px) {
-  .web-thumb-merge {
-    display: none;
-  }
-}
-
 /*Page overlap fixes*/
 /* Add this to your page-specific CSS */
-.mint-blur-background,
-.blur-orb,
 .skeleton-overlay {
   pointer-events: none; /* Allows touch to pass through to the page */
 }
@@ -1372,12 +1187,3 @@ body.galaxy-mode-active .blur-orb {
   pointer-events: auto;
 }
 /*Tshirt Section*/
-.two-col-tshirt {
-  display: grid;
-  grid-template-columns: 50% 50%;
-  gap: 2rem;
-}
-
-.two-col-tshirt .role-grid {
-  grid-template-columns: 1fr;
-}

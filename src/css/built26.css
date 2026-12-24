@@ -1,66 +1,17 @@
 /* BUILT 26 case study: additions on top of template.css */
 
 /* Placeholder box shown until the named file lands in /assets/built26/ */
-.asset-slot {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 220px;
-  border: 2px dashed #c9d3d6;
-  border-radius: 6px;
-  background: #f4f7f8;
-  color: #5d6373;
-  font-size: 0.875rem;
-  text-align: center;
-  padding: 1rem;
-}
-.asset-slot--tall { min-height: 360px; }
-
-.built-hero video {
-  width: 100%;
-  border-radius: 6px;
-  display: block;
-}
 
 /* Three stations, one badge */
-.station-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
-  margin-top: 1.5rem;
-}
-.station-card h3 { margin: 0.75rem 0 0.25rem; }
-.station-card .station-step {
-  font-size: 0.8125rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--dark-teal);
-}
 
 /* Small "details" strip: horseshoe, pins, badge, resort */
-.details-strip {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1rem;
-}
 
 .decision-list li { margin-bottom: 0.9rem; }
 .decision-list strong { color: var(--dark-teal); }
 
-@media (max-width: 800px) {
-  .station-grid,
-  .details-strip { grid-template-columns: 1fr; }
-}
-
 /* Results quotes sit on the lime band, so use dark ink and give them room */
-#tile-built26-results .testimonial-container { margin-top: 2.5rem; }
-#tile-built26-results .test-txt { color: #1a1a2e; }
-#tile-built26-results .test-auth { color: var(--dark-teal); }
 
 /* Bauhaus version: slots fill their tile, stats row, credit columns */
-.asset-slot--fill { height: 100%; min-height: 240px; border-radius: 0; }
-.asset-slot--dark { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.35); color: #f2f2f2; min-height: 64px; }
 .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 0.5rem; }
 .stat-num { font-size: 3rem; font-weight: 800; line-height: 1; color: var(--dark-teal); }
 .stat-row p { margin-top: 0.35rem; font-weight: 600; }
