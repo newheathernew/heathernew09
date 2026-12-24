@@ -1,4 +1,5 @@
-/* Organisms / Testimonial: layouts Tile, Pull, Split, Inline; any tone.
+/* Organisms / Testimonial: layouts Tile, Pull, Split; any tone.
+   Quotes are always color blocks: no white or outlined version.
    The quote mark is the site's blocky mark, colored by the tone accent. */
 
 .ds-testimonial {
@@ -55,15 +56,6 @@
 .ds-testimonial--split { --ds-mark-size: 64px; }
 .ds-testimonial--split .ds-testimonial__quote { font-size: 1.25rem; font-weight: var(--font-weight-bold); line-height: 1.5; }
 
-/* Inline: white with a 6px rule in the tone color, for use inside text */
-.ds-testimonial--inline {
-  padding: var(--space-5);
-  border-left: 6px solid var(--ds-bg, var(--dark-teal));
-  background: var(--surface-raised);
-  color: var(--text-heading);
-}
-.ds-testimonial--inline .ds-testimonial__mark { display: none; }
-.ds-testimonial--inline .ds-testimonial__quote { font-size: 1.25rem; font-weight: var(--font-weight-bold); line-height: 1.5; }
 
 @media (min-width: 1024px) {
   .ds-testimonial--pull .ds-testimonial__quote { font-size: 2rem; line-height: 1.25; }
