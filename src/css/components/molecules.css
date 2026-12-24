@@ -100,6 +100,11 @@
   color: var(--ds-ink, var(--text-muted));
 }
 
+.ds-credits__disclosure a {
+  color: inherit;
+  text-decoration: underline;
+}
+
 /* Project pager */
 .ds-pager {
   display: grid;

@@ -1,0 +1,182 @@
+/* BioMarin, Race Against the Plates. Grid, tiles, hero, breadcrumb, quote,
+   stat and credits are design system components (src/css/components);
+   this file holds only this page's pieces: the fact list and the two
+   animated SVG timers. */
+
+body#biomarin-page {
+  background-color: var(--surface-page);
+}
+.list-clean {
+  list-style: none;
+  line-height: 2;
+  font-size: 0.9375rem;
+}
+
+/* Hero: plates on phones sit above the title, shorter */
+.bm-hero .ds-page-hero__media {
+  min-height: 320px;
+}
+@media (max-width: 767px) {
+  .bm-hero .ds-page-hero__media {
+    order: -1;
+    min-height: 220px;
+  }
+  .bm-hero .ds-page-hero__text {
+    padding-top: var(--space-5);
+  }
+}
+
+/* Project facts on the dark teal tile */
+.biomarin-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem 2rem;
+  margin: 0;
+}
+.biomarin-facts dt {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+.biomarin-facts dd {
+  margin: 0.25rem 0 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.bm-top {
+  justify-content: flex-start;
+}
+.bm-middle {
+  justify-content: center;
+}
+.bm-center {
+  align-items: center;
+  justify-content: center;
+}
+.bm-center svg {
+  height: auto;
+}
+#bone-timer-svg {
+  width: 80%;
+}
+#skeleton-timer-svg {
+  width: 60%;
+}
+.bm-measure {
+  max-width: 760px;
+}
+.bm-measure-sm {
+  max-width: 500px;
+}
+
+/* Challenge: paragraph beside the goals from md */
+.bm-split {
+  display: grid;
+  gap: var(--space-5);
+  align-items: start;
+}
+@media (min-width: 768px) {
+  .bm-split {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+  }
+}
+
+.bm-credit-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 0 4rem;
+}
+
+/* Skeleton timer */
+.cls-1,
+.cls-2 {
+  fill: none;
+}
+.cls-3 {
+  opacity: 0.8;
+  transition: opacity 1s linear;
+  fill: #fff;
+}
+.cls-3,
+.cls-4,
+.cls-5 {
+  fill: #fff;
+}
+.cls-5,
+.cls-2 {
+  stroke: #685bc7;
+  stroke-miterlimit: 10;
+  stroke-width: 10px;
+}
+.cls-2 {
+  stroke-linecap: round;
+}
+.cls-6 {
+  opacity: 0.3;
+}
+.cls-7 {
+  fill: #685bc7;
+  font-family: 'Manrope', sans-serif;
+  font-size: 121px;
+  font-weight: 800;
+}
+#dial-2 {
+  transform-origin: 228.7px 459.5px;
+  transition: transform 1s linear;
+}
+
+/* Bone timer */
+.bt-0 {
+  stroke: #f9423a;
+  stroke-width: 11.4px;
+}
+.bt-1 {
+  stroke: #ed037c;
+  stroke-width: 11.4px;
+}
+.bt-2 {
+  stroke: #fff;
+  stroke-width: 9.4px;
+}
+.bt-3 {
+  stroke: #fff;
+  stroke-width: 11.4px;
+}
+.bt-0,
+.bt-1,
+.bt-2,
+.bt-3 {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.bt-4 {
+  fill: #fff;
+}
+.bt-5 {
+  fill: #fff;
+  isolation: isolate;
+  opacity: 0.5;
+}
+#bt-bone-anim {
+  transform-origin: 312.3px 267.6px;
+  animation: rotateBone 12s steps(12, end) infinite;
+}
+@keyframes rotateBone {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #bt-bone-anim {
+    animation: none;
+  }
+}
