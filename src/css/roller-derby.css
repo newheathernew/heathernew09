@@ -1,0 +1,99 @@
+/* Design × Derby (About). Hero, breadcrumb, grid, tiles and embed are design
+   system components (src/css/components); this file holds the wordmark, the
+   jam in the hero (derby-jam.js) and a few tile details. */
+
+body#roller-derby-page {
+  background-color: var(--surface-page);
+}
+
+.rd-wordmark-line {
+  display: block;
+}
+.rd-hero .ds-page-hero__media {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Headlines that run larger than a tile title */
+.rd-display {
+  font-size: clamp(2.25rem, 4.5vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.rd-measure {
+  max-width: 60ch;
+}
+.rd-list {
+  font-size: 1.125rem;
+  font-weight: var(--font-weight-semibold, 600);
+  line-height: 2;
+}
+
+/* The new logo sits on the league's red */
+.rd-derby-red {
+  background-color: #d51f30;
+}
+.rd-derby-red img {
+  max-width: 80%;
+  margin: auto;
+}
+/* Pictures that fill an on-color tile edge to edge */
+.ds-image-tile--on-color.rd-flush {
+  padding: 0;
+}
+
+/* Film: title above a 16:9 player */
+.rd-film {
+  display: flex;
+  flex-direction: column;
+}
+.rd-film-title {
+  margin: 0;
+  padding: var(--space-tile);
+  color: var(--lime);
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  line-height: 1.2;
+}
+.rd-film video,
+.rd-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.rd-film video {
+  margin-top: auto;
+}
+
+.rd-panorama {
+  min-height: 450px;
+}
+
+/* Back to top: a leaf of the brand shape */
+.rd-leaf {
+  width: 80px;
+  height: 80px;
+  margin-bottom: var(--space-6);
+  border-radius: 50% 0 50% 50%;
+  background-color: var(--text-dark);
+}
+#tile-derby-back-top .ds-tile__link {
+  margin-top: auto;
+}
+.rd-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+}
+.rd-links .ds-tile__link {
+  font-size: 1.1875rem;
+  color: var(--lime);
+}
+.rd-links .ds-tile__link:nth-child(2) {
+  color: var(--yellow);
+}
+.rd-links .ds-tile__link:nth-child(3) {
+  color: #fff;
+}

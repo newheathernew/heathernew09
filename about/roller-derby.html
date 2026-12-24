@@ -23,308 +23,9 @@
     <meta name="apple-mobile-web-app-title" content="HeatherNew" />
     <link rel="manifest" href="/favicon/site.webmanifest" />
     <!-- Import GSAP for high-performance elevated motion -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 
     <link rel="stylesheet" href="/src/css/global.css" />
-    <style>
-      :root {
-        --bg-color: #f4f4f4;
-        --grid-gap: 30px;
-        --shape-size: 35px;
-        --derby-red: #a72218;
-      }
-
-      * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-
-      body {
-        background-color: var(--bg-color);
-        color: var(--text-dark);
-        font-family: 'Manrope', sans-serif;
-        overflow-x: hidden;
-      }
-
-      /* --- HERO --- */
-      .hero {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        width: 100%;
-        max-width: 1800px;
-        margin: 0 auto;
-        min-height: 60vh;
-      }
-
-      .hero-title-block {
-        grid-column: 1;
-        background-color: var(--bg-color);
-        padding: 7vw 4vw;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-      }
-
-      /* Sized to stay inside the left half: 13vw pushed the wordmark across
-         the page and squeezed the shapes into a sliver. The cap matches the
-         hero's 1800px limit. */
-      .hero-title-block h1 {
-        font-size: min(10.5vw, 185px);
-        line-height: 0.85;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: -0.04em;
-        white-space: nowrap;
-      }
-
-      /* The wordmark stacks on two lines but is one heading. */
-      .wordmark-line {
-        display: block;
-      }
-
-      .hero-visual-block {
-        grid-column: 2;
-        background-color: var(--bg-color);
-        position: relative;
-        overflow: hidden;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-
-      /* --- PORTFOLIO GRID --- */
-      .portfolio-section {
-        padding: 4rem 2vw 8rem;
-        display: flex;
-        justify-content: center;
-      }
-
-      .bauhaus-grid {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        grid-auto-rows: minmax(240px, auto);
-        width: 100%;
-        max-width: 1400px;
-        border-top: 1px solid #000;
-        border-left: 1px solid var(--text-dark);
-      }
-
-      .b-tile {
-        container-type: inline-size;
-        border-right: 1px solid var(--text-dark);
-        border-bottom: 1px solid var(--text-dark);
-        padding: 2.5rem;
-        position: relative;
-        overflow: hidden;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-      }
-
-      /* Ensure non-link tiles do not have a pointer cursor */
-      div.b-tile:not(:has(a)) {
-        cursor: default;
-      }
-
-      .span-col-2 {
-        grid-column: span 2;
-      }
-      .span-col-3 {
-        grid-column: span 3;
-      }
-      .span-col-4 {
-        grid-column: span 4;
-      }
-      .span-row-2 {
-        grid-row: span 2;
-      }
-
-      .b-tile h2 {
-        font-size: 2.5rem;
-        font-weight: 800;
-        line-height: 1.1;
-        margin-bottom: 1rem;
-        text-transform: uppercase;
-        letter-spacing: -1px;
-      }
-
-      .b-tile h3 {
-        font-size: 1.25rem;
-        font-weight: 600;
-        margin-bottom: 0.5rem;
-        text-transform: uppercase;
-      }
-
-      .b-tile p {
-        font-size: 1.125rem;
-        line-height: 1.6;
-        font-weight: 400;
-      }
-
-      .b-tile .meta {
-        font-size: 0.875rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        margin-bottom: 1rem;
-        display: inline-block;
-      }
-
-      .bg-black {
-        --tile-bg: #666666;
-        --tile-text: var(--lime);
-        background-color: var(--tile-bg);
-        color: var(--tile-text);
-      }
-
-      .img-tile {
-        padding: 0;
-        display: block;
-      }
-      .img-tile img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
-      }
-      a.img-tile:hover img,
-      .img-tile:has(a):hover img {
-        transform: scale(1.05);
-      }
-
-      .video-tile {
-        padding: 0;
-        display: block;
-        overflow: hidden;
-        background-color: var(--text-dark);
-      }
-      .video-tile video {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        pointer-events: none;
-      }
-
-      /* The tile itself is the link now, so the base a / a:hover colours would
-         recolour the whole cell. Tile anchors never take link colouring. */
-      a.b-tile,
-      a.b-tile:hover,
-      a.b-tile:focus-visible {
-        color: var(--tile-text, inherit);
-      }
-
-      /* Hover: nothing moves. The whole cell is the link, so it takes a pointer
-         cursor, and the tile's own link text underlines to show where it goes. */
-      a.b-tile,
-      a.b-tile * {
-        cursor: pointer;
-      }
-      a.b-tile:hover .arrow-link,
-      a.b-tile:hover .tile-link-text,
-      a.b-tile:focus-visible .arrow-link,
-      a.b-tile:focus-visible .tile-link-text {
-        text-decoration: underline;
-        text-underline-offset: 4px;
-        text-decoration-thickness: 2px;
-      }
-      /* The arrow stays out of the underline: a parent's decoration does not
-         span an atomic inline, so inline-block lets the glyph sit clear of it. */
-      .arrow-link span,
-      .tile-link-text span {
-        display: inline-block;
-      }
-      a.b-tile:focus-visible {
-        outline: 3px solid var(--text-dark);
-        outline-offset: 3px;
-      }
-
-      .arrow-link {
-        /* inline-block, not inline-flex: a flex item cannot escape the
-           parent underline, an atomic inline can. */
-        display: inline-block;
-        margin-top: auto;
-        font-weight: 800;
-        font-size: 1.5rem;
-        text-decoration: none;
-        color: inherit;
-      }
-      .arrow-link span {
-        display: inline-block;
-        transition: transform 0.3s ease;
-      }
-      .b-tile:hover .arrow-link span {
-        transform: translateX(10px);
-      }
-
-      /* Responsive */
-      @media (max-width: 900px) {
-        .hero {
-          grid-template-columns: 1fr;
-          height: auto;
-          min-height: 100vh;
-        }
-        .hero-title-block {
-          grid-column: 1;
-          padding: 8vw 4vw;
-          border-right: none;
-          border-bottom: 1px solid var(--text-dark);
-        }
-        .hero-title-block h1 {
-          font-size: 16vw;
-        }
-        .hero-visual-block {
-          grid-column: 1;
-          min-height: 50vh;
-        }
-        .bauhaus-grid {
-          grid-template-columns: repeat(2, 1fr);
-        }
-        .span-col-3,
-        .span-col-4 {
-          grid-column: span 2;
-        }
-      }
-      @media (max-width: 768px) {
-        .bauhaus-grid {
-          grid-template-columns: 1fr;
-        }
-        .span-col-2,
-        .span-col-3,
-        .span-col-4 {
-          grid-column: span 1;
-        }
-        .span-row-2 {
-          grid-row: span 1;
-          min-height: 300px;
-        }
-      }
-      .skip-to-content {
-        display: none;
-      }
-
-      /* CSS to make the video responsive, fill space, and maintain 16:9 ratio */
-      .video-responsive-container {
-        position: relative;
-        padding-bottom: 56.25%; /* 16:9 aspect ratio (9 / 16 = 0.5625) */
-        height: 0;
-        width: 100%; /* Fill the entire width of its parent (.b-tile) */
-        overflow: hidden;
-      }
-
-      .video-responsive-container video {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover; /* Make the video content cover the entire container area, cropping if needed, without stretching */
-      }
-      .ict-logo-new {
-        max-width: 80%;
-        height: auto;
-      }
-    </style>
+    <link rel="stylesheet" href="/src/css/roller-derby.css" />
 
     <link rel="canonical" href="https://heathernew.com/about/roller-derby" />
     <meta property="og:type" content="website" />
@@ -351,7 +52,7 @@
     <meta name="twitter:image" content="https://heathernew.com/assets/og/roller-derby.jpg" />
     <meta name="twitter:image:alt" content="The ICT Roller Derby All-Stars posing in their red jerseys" />
   </head>
-  <body>
+  <body id="roller-derby-page">
     <a href="#main-content" class="skip-to-content">Skip to main content</a>
     <!--Nav Menu-->
     <header class="site-header">
@@ -359,311 +60,155 @@
     </header>
 
     <main id="main-content">
-      <header class="hero">
-        <div class="hero-title-block">
+      <header class="ds-page-hero rd-hero">
+        <div class="ds-page-hero__text">
+          <p class="ds-page-hero__eyebrow">About · ICT Roller Derby</p>
           <!-- One wordmark, one h1. The line break is presentational. -->
-          <h1>
-            <span class="wordmark-line">DESIGN</span><span class="wordmark-line">× DERBY</span>
+          <h1 class="ds-page-hero__title">
+            <span class="rd-wordmark-line">Design</span><span class="rd-wordmark-line">× Derby</span>
           </h1>
         </div>
-        <div class="hero-visual-block">
+        <div class="ds-page-hero__media">
           <div class="derby-jam"></div>
         </div>
       </header>
 
-      <div class="portfolio-section">
-        <!-- Breadcrumb placeholder: Heather is choosing the final design. -->
-        <nav class="breadcrumb-cell" aria-label="Breadcrumb">
-          <ol>
-            <li><a href="/">Home</a></li>
-            <li><a href="/about">About</a></li>
-            <li aria-current="page">Roller Derby</li>
-          </ol>
-        </nav>
-        <div class="bauhaus-grid">
-          <!-- Sweaty Heather smiling -->
-          <div id="tile-derby-heather-smiling" class="b-tile img-tile">
-            <img
-              src="/assets/ictrg/heat-her-up-roller-derby.png"
-              alt="Heather Heat Up Roller Derby"
-              class="img-responsive"
-            />
-          </div>
-
-          <!-- Row 1: Opening Statement -->
-          <div id="tile-derby-all-star" class="b-tile bg-dark-teal span-col-3">
-            <h2 style="font-size: 5rem; letter-spacing: -2px; margin-top: 1rem">All Star: ICT Roller Derby</h2>
-            <h3 style="margin-top: 1.5rem; font-size: 1.125rem; font-weight: 700; opacity: 0.9">
-              MVP Jammer &bull; All Star Blocker &bull; Designer &amp; Marketing Committee
-            </h3>
-            <p
-              style="
-                margin-top: 1rem;
-                font-size: 1rem;
-                line-height: 1.6;
-                max-width: 60ch;
-                opacity: 0.85;
-              "
-            >
+      <div class="ds-page-body">
+        <load src="../src/partials/components/breadcrumb.html" section="About" section_href="/about" title="Roller Derby" />
+        <div class="ds-grid">
+          <!-- ROW 1: HEATHER + ALL STAR -->
+          <figure id="tile-derby-heather-smiling" class="ds-image-tile ds-span--quarter">
+            <img src="/assets/ictrg/heat-her-up-roller-derby.png" alt="Heather Heat Up Roller Derby" />
+          </figure>
+          <div id="tile-derby-all-star" class="ds-tile ds-tone--dark-teal ds-span--three-quarter">
+            <h2 class="ds-tile__title rd-display">All Star: ICT Roller Derby</h2>
+            <h3>MVP Jammer &bull; All Star Blocker &bull; Designer &amp; Marketing Committee</h3>
+            <p class="rd-measure">
               The league was celebrating 10 Years of ICT Roller Derby during my skating time. I
               updated a 10 year old logo for legibility, accessibility and to market, amp merch and
               really stir excitement for our premier Roller Derby League in Wichita Kansas.
             </p>
           </div>
 
-          <!-- Row 2: Output list (span row 2) + Logo Evolution + Poster tile -->
-          <div id="tile-derby-achievements" class="b-tile bg-yellow span-row-2">
-            <h3 style="margin-bottom: 1.5rem">Achievements</h3>
-            <ul style="list-style: none; line-height: 2; font-weight: 600; font-size: 1.125rem">
+          <!-- ROWS 2-3: ACHIEVEMENTS, LOGO EVOLUTION -->
+          <div id="tile-derby-achievements" class="ds-tile ds-tone--yellow ds-span--quarter ds-span--tall">
+            <h3>Achievements</h3>
+            <ul class="ds-list rd-list">
               <li>Brand Refresh</li>
               <li>Poster Campaigns</li>
               <li>Jersey Design</li>
               <li>Promo Videos</li>
             </ul>
           </div>
-
-          <div id="tile-derby-logo-evolution" class="b-tile span-col-2 bg-light-gray">
-            <div>
-              <h2>Logo Evolution</h2>
-            </div>
-            <p style="margin-bottom: 0">
+          <div id="tile-derby-logo-evolution" class="ds-tile ds-tone--light-gray ds-span--half">
+            <h2 class="ds-tile__title">Logo Evolution</h2>
+            <p>
               Honoring the league's history while cleaning up typography and modernizing the iconic
               Rollergirl silhouette for maximum legibility on jerseys and merch.
             </p>
           </div>
-
-          <!-- Facebook cover / Bring the Heat poster -->
-          <div id="tile-derby-old-logo" class="b-tile img-tile">
-            <img src="/assets/ictrg/ictrg-old-logo.png" alt="Old ICTRG" class="img-responsive" />
+          <figure id="tile-derby-old-logo" class="ds-image-tile ds-span--quarter">
+            <img src="/assets/ictrg/ictrg-old-logo.png" alt="Old ICTRG" />
+          </figure>
+          <figure id="tile-derby-epic-medal-holding" class="ds-image-tile ds-span--quarter">
+            <img src="/assets/ictrg/epic-medal-heather-holding.png" alt="EPIC" />
+          </figure>
+          <div id="tile-derby-lap-time" class="ds-tile ds-tone--teal ds-span--quarter">
+            <h2 class="ds-tile__title rd-display">27 lap time</h2>
           </div>
+          <figure id="tile-derby-revised-logo" class="ds-image-tile ds-image-tile--on-color ds-tone--page ds-span--quarter rd-derby-red">
+            <img src="/assets/ictrg/ict-roller-derby-logo-revised.png" alt="ICT Roller Derby Revised Logo" />
+          </figure>
 
-          <!-- Row 3 (completing the span-row-2 output block): Design Stack, 10 yrs, new logo -->
-          <div id="tile-derby-epic-medal-holding" class="b-tile img-tile">
-            <img
-              src="/assets/ictrg/epic-medal-heather-holding.png"
-              alt="EPIC"
-              class="img-responsive"
-            />
-          </div>
-
-          <div id="tile-derby-lap-time" class="b-tile bg-teal">
-            <h2 style="font-size: 4rem">27 lap time</h2>
-          </div>
-
-          <!-- Revised Logo -->
-          <div
-            id="tile-derby-revised-logo"
-            class="b-tile"
-            style="
-              background-color: #d51f30;
-              display: flex;
-              align-items: center;
-              justify-content: center;
-            "
-          >
-            <img
-              src="/assets/ictrg/ict-roller-derby-logo-revised.png"
-              alt="ICT Roller Derby Revised Logo"
-              class="ict-logo-new"
-            />
-          </div>
-
-          <!-- Row 7: Website design + web dev at work -->
-          <div id="tile-derby-website-intro" class="b-tile bg-light-gray span-col-2">
-            <div>
-              <h2>Website<br />Design</h2>
-            </div>
+          <!-- ROW 4: WEBSITE -->
+          <div id="tile-derby-website-intro" class="ds-tile ds-tone--light-gray ds-span--half">
+            <h2 class="ds-tile__title">Website<br />Design</h2>
             <p>
               The digital home for the team. A fully responsive layout featuring team rosters, game
               schedules, bout galleries, and a dynamic parallax scroll effect.
             </p>
           </div>
+          <figure id="tile-derby-website-build" class="ds-image-tile ds-image-tile--on-color ds-tone--page ds-span--quarter rd-flush">
+            <img src="/assets/ictrg/ict-roller-derby-website-build.png" alt="ICT Roller Derby Website Build" />
+          </figure>
+          <figure id="tile-derby-dev-work" class="ds-image-tile ds-span--quarter">
+            <img src="/assets/web-developer-at-work-min.png" alt="Web Developer At Work" />
+          </figure>
 
-          <!-- Website build screenshot -->
-          <div id="tile-derby-website-build" class="b-tile img-tile">
-            <img
-              src="/assets/ictrg/ict-roller-derby-website-build.png"
-              alt="ICT Roller Derby Website Build"
-              class="img-responsive"
-              style="object-fit: contain; background-color: var(--bg-color)"
-            />
-          </div>
-
-          <!-- Web developer at work -->
-          <div id="tile-derby-dev-work" class="b-tile img-tile">
-            <img
-              src="/assets/web-developer-at-work-min.png"
-              alt="Web Developer At Work"
-              class="img-responsive"
-            />
-          </div>
-
-          <!-- Row 8 & 9: Accolades (span row 2) + Video (span 2 col, span 2 row) + Promo + Video series labels -->
-          <div id="tile-derby-highlights" class="b-tile bg-dark-teal span-row-2">
-            <h3 style="margin-top: 2rem; margin-bottom: 1rem; font-size: 2.1875rem">
-              Team<br />Highlights
-            </h3>
-            <ul style="list-style: none; opacity: 0.9; line-height: 2; font-size: 1.125rem">
+          <!-- ROWS 5-6: HIGHLIGHTS, FILM, PROMO -->
+          <div id="tile-derby-highlights" class="ds-tile ds-tone--dark-teal ds-span--quarter ds-span--tall">
+            <h2 class="ds-tile__title">Team<br />Highlights</h2>
+            <ul class="ds-list rd-list">
               <li>Multiple MVP Awards</li>
               <li>Epic Medal Creator</li>
               <li>Marketing Lead</li>
               <li>All Star Blocker</li>
             </ul>
           </div>
-
-          <!-- 16:9 Responsive Video -->
-          <div id="tile-derby-edu-film" class="b-tile video-tile span-col-2 span-row-2">
-            <h3
-              style="
-                line-height: 1.2;
-                color: var(--lime);
-                font-size: clamp(2.5rem, 4vw, 4rem);
-                padding: 3rem 2.5rem;
-                margin: 0;
-              "
-            >
-              Roller Derby Educational Film
-            </h3>
-            <div class="video-responsive-container">
-              <br />
-              <video controls>
-                <source src="/assets/ictrg/roller-derby-educational-film.mp4" type="video/mp4" />
-                Your browser does not support the video tag.
-              </video>
-            </div>
+          <div id="tile-derby-edu-film" class="ds-embed ds-tone--dark-gray ds-span--half ds-span--tall rd-film">
+            <h2 class="ds-tile__title rd-film-title">Roller Derby Educational Film</h2>
+            <video controls>
+              <source src="/assets/ictrg/roller-derby-educational-film.mp4" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+          </div>
+          <div id="tile-derby-promo-header" class="ds-tile ds-tone--orange ds-span--quarter">
+            <h2 class="ds-tile__title">Promo<br />Videos</h2>
+          </div>
+          <div id="tile-derby-pie-skater" class="ds-tile ds-tone--light-gray ds-span--quarter">
+            <h3>Pie A Skater</h3>
+            <video class="rd-video" controls>
+              <source src="/assets/ictrg/ICT-roller-derby-pie-a-skater.mp4" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
           </div>
 
-          <div id="tile-derby-promo-header" class="b-tile bg-orange">
-            <h2>Promo<br />Videos</h2>
-          </div>
-
-          <div id="tile-derby-pie-skater" class="b-tile bg-light-gray">
-            <h3 style="margin-top: auto; line-height: 1.3">Pie A Skater</h3>
-            <div class="video-responsive-container">
-              <video controls>
-                <source src="/assets/ictrg/ICT-roller-derby-pie-a-skater.mp4" type="video/mp4" />
-                Your browser does not support the video tag.
-              </video>
-            </div>
-          </div>
-
-          <!-- Jersey tile, black jersey with sleeves -->
-          <div id="tile-derby-jersey-intro" class="b-tile bg-orange span-col-2">
-            <h2>Jersey<br />Design</h2>
+          <!-- ROWS 7-9: JERSEY -->
+          <div id="tile-derby-jersey-intro" class="ds-tile ds-tone--orange ds-span--half">
+            <h2 class="ds-tile__title">Jersey<br />Design</h2>
             <p>
               Performance meets personality. Bold red and black team jerseys featuring clean
               typography, custom numbers, and the iconic Wichita Zia from the city flag, which is a
               symbol for home.
             </p>
           </div>
-          <!-- Row 15: Jersey render  -->
-          <div id="tile-derby-season-pass" class="b-tile img-tile">
-            <img
-              src="/assets/ictrg/2016-season-pass.jpg"
-              alt="Season Pass"
-              class="img-responsive"
-            />
-          </div>
+          <figure id="tile-derby-season-pass" class="ds-image-tile ds-span--quarter">
+            <img src="/assets/ictrg/2016-season-pass.jpg" alt="Season Pass" />
+          </figure>
+          <figure id="tile-derby-10-years-banner" class="ds-image-tile ds-image-tile--on-color ds-tone--white ds-span--quarter rd-flush">
+            <img src="/assets/ictrg/10-years-of-Wichita-Roller-Derby-ICTRG-min.png" alt="10 Years of Wichita Roller Derby ICTRG" />
+          </figure>
+          <figure id="tile-derby-jersey-render" class="ds-image-tile ds-span--half ds-span--tall">
+            <img src="/assets/ictrg/ict-roller-derby-jersey-render.png" alt="ICT Jersey Render" />
+          </figure>
+          <figure id="tile-derby-anniversary-tee" class="ds-image-tile ds-span--quarter">
+            <img src="/assets/ictrg/10-year-anniversary-tee-ICTRollerGirls-min-549x600.png" alt="10 Year Anniversary Tee" />
+          </figure>
+          <figure id="tile-derby-rollermouse" class="ds-image-tile ds-span--quarter">
+            <img src="/assets/ictrg/rollermouse.jpg" alt="Roller Mouse Mascot" />
+          </figure>
+          <figure id="tile-derby-team-all-stars" class="ds-image-tile ds-span--half">
+            <img src="/assets/ictrg/all-stars-ict-roller-derby.jpeg" alt="ICT Roller Derby All Star Team" />
+          </figure>
 
-          <!-- Black jersey with sleeves -->
-          <div
-            id="tile-derby-10-years-banner"
-            class="b-tile"
-            style="
-              padding: 0;
-              overflow: hidden;
-              display: flex;
-              align-items: center;
-              justify-content: center;
-              background: #fff;
-            "
-          >
-            <img
-              src="/assets/ictrg/10-years-of-Wichita-Roller-Derby-ICTRG-min.png"
-              alt="10 Years of Wichita Roller Derby ICTRG"
-              style="width: 100%; height: 100%; object-fit: contain"
-            />
-          </div>
-
-          <!-- Row 14 & 15: Giant MVP + 2×2 staccato grid -->
-          <div
-            id="tile-derby-jersey-render"
-            class="b-tile img-tile bg-yellow span-col-2 span-row-2"
-          >
-            <img
-              src="/assets/ictrg/ict-roller-derby-jersey-render.png"
-              class="img-responsive"
-              alt="ICT Jersey Render"
-            />
-          </div>
-
-          <!-- 10-year anniversary tee -->
-          <div id="tile-derby-anniversary-tee" class="b-tile img-tile bg-white">
-            <img
-              src="/assets/ictrg/10-year-anniversary-tee-ICTRollerGirls-min-549x600.png"
-              class="img-responsive"
-              alt="10 Year Anniversary Tee"
-            />
-          </div>
-
-          <!-- Roller Mouse mascot -->
-          <div id="tile-derby-rollermouse" class="b-tile img-tile bg-orange">
-            <img
-              src="/assets/ictrg/rollermouse.jpg"
-              alt="Roller Mouse Mascot"
-              class="img-responsive"
-            />
-          </div>
-
-          <!-- All-star team full bleed -->
-          <div id="tile-derby-team-all-stars" class="b-tile img-tile span-col-2">
-            <img
-              src="/assets/ictrg/all-stars-ict-roller-derby.jpeg"
-              alt="ICT Roller Derby All Star Team"
-              class="img-responsive"
-            />
-          </div>
-
-          <div class="b-tile bg-white span-col-2" id="tile-derby-poster-campaigns">
-            <h3
-              style="
-                font-size: 2rem;
-                margin-bottom: 1rem;
-                font-weight: 800;
-                text-transform: uppercase;
-              "
-            >
-              Poster Campaigns
-            </h3>
-            <p style="font-size: 1.0625rem; margin-bottom: 0">
+          <!-- ROW 10: POSTERS -->
+          <div id="tile-derby-poster-campaigns" class="ds-tile ds-tone--white ds-span--half">
+            <h2 class="ds-tile__title">Poster Campaigns</h2>
+            <p>
               3 Seasons, 3 Distinct Visual Styles. A collection blending action photography with
               heavy typography to drive bout attendance and community hype.
             </p>
           </div>
+          <figure id="tile-derby-facebook-cover" class="ds-image-tile ds-span--half">
+            <img src="/assets/ictrg/heat-her-up-facebook-cover.jpg" alt="Heather getting hit in roller derby action" />
+          </figure>
 
-          <!-- Heat Her up -->
-          <div id="tile-derby-facebook-cover" class="b-tile img-tile span-col-2">
-            <img
-              src="/assets/ictrg/heat-her-up-facebook-cover.jpg"
-              alt="Heather getting hit in roller derby action"
-              class="img-responsive"
-            />
-          </div>
-
-          <!-- Epic medal side by side -->
-          <div id="tile-derby-epic-side-by-side" class="b-tile img-tile span-col-2">
-            <img
-              src="/assets/ictrg/epic-medal-side-by-side.png"
-              alt="Epic Medal Side by Side Creation"
-              class="img-responsive"
-            />
-          </div>
-
-          <!-- Row 10: MVP Awards + Epic Medal images -->
-          <div id="tile-derby-award-ceremony" class="b-tile bg-teal span-col-2">
-            <div>
-              <h2>Award Ceremony</h2>
-            </div>
+          <!-- ROWS 11-13: EPIC MEDAL -->
+          <figure id="tile-derby-epic-side-by-side" class="ds-image-tile ds-span--half">
+            <img src="/assets/ictrg/epic-medal-side-by-side.png" alt="Epic Medal Side by Side Creation" />
+          </figure>
+          <div id="tile-derby-award-ceremony" class="ds-tile ds-tone--teal ds-span--half">
+            <h2 class="ds-tile__title">Award Ceremony</h2>
             <p>
               I wanted to recognized exceptional dedication to the league by Dogpile. She started
               with the league in 2006, she became a welcoming face to newbie skaters. I designed and
@@ -673,111 +218,38 @@
               and shadows.
             </p>
           </div>
-
-          <!-- DP holding the epic medal -->
-          <div id="tile-derby-dogpile-medal" class="b-tile img-tile bg-yellow">
-            <img
-              src="/assets/ictrg/epic-medal-dogpile.png"
-              alt="Dogpile wearing the Epic Medal"
-              class="img-responsive"
-            />
-          </div>
-
-          <!-- Epic medal build step 0 -->
-          <div id="tile-derby-medal-step-0" class="b-tile img-tile">
-            <img
-              src="/assets/ictrg/epic-medal-0.png"
-              alt="Epic Medal Build Step 1"
-              class="img-responsive"
-            />
-          </div>
-
-          <!-- Epic medal build step 1 -->
-          <div id="tile-derby-medal-step-1" class="b-tile img-tile bg-mid-gray">
-            <img
-              src="/assets/ictrg/epic-medal-1.png"
-              alt="Epic Medal Build Step 2"
-              class="img-responsive"
-            />
-          </div>
-
-          <!-- Row 11: Epic medal build process (span 2 col) + Dogpile epic medal image + medal 0 -->
-          <div
-            id="tile-derby-medal-build-text"
-            class="b-tile span-col-1"
-            style="justify-content: center; background-color: var(--text-dark); color: var(--lime)"
-          >
-            <h2 style="font-size: 3.5rem; letter-spacing: -2px; margin-top: 1rem">
-              Epic<br />Medal
-            </h2>
-            <p style="margin-top: 1rem">
+          <figure id="tile-derby-dogpile-medal" class="ds-image-tile ds-span--quarter">
+            <img src="/assets/ictrg/epic-medal-dogpile.png" alt="Dogpile wearing the Epic Medal" />
+          </figure>
+          <figure id="tile-derby-medal-step-0" class="ds-image-tile ds-span--quarter">
+            <img src="/assets/ictrg/epic-medal-0.png" alt="Epic Medal Build Step 1" />
+          </figure>
+          <figure id="tile-derby-medal-step-1" class="ds-image-tile ds-span--quarter">
+            <img src="/assets/ictrg/epic-medal-1.png" alt="Epic Medal Build Step 2" />
+          </figure>
+          <div id="tile-derby-medal-build-text" class="ds-tile ds-tone--dark-gray ds-span--quarter ds-tile--middle">
+            <h2 class="ds-tile__title rd-display">Epic<br />Medal</h2>
+            <p>
               Fabricated entirely by hand for teammate Dogpile, an oversized custom award
               celebrating an unforgettable season.
             </p>
           </div>
+          <figure id="tile-derby-panoramic-love" class="ds-image-tile ds-span--full rd-panorama">
+            <img src="/assets/ictrg/heat-love-you.jpg" alt="Heather love you, Team affection" />
+          </figure>
 
-          <!-- Row 13: Full panoramic love you image -->
-          <div
-            id="tile-derby-panoramic-love"
-            class="b-tile img-tile span-col-4"
-            style="min-height: 450px"
-          >
-            <img
-              src="/assets/ictrg/heat-love-you.jpg"
-              alt="Heather love you, Team affection"
-              class="img-responsive"
-            />
-          </div>
-
-          <!-- Row 16: Footer area -->
-          <a
-            href="#main-content"
-            class="b-tile bg-lime"
-            id="tile-derby-back-top"
-            style="text-decoration: none"
-          >
-            <div
-              style="
-                width: 80px;
-                height: 80px;
-                border-radius: 50% 0 50% 50%;
-                background-color: var(--text-dark);
-                margin-bottom: 2rem;
-              "
-            ></div>
-            <span class="arrow-link" style="margin-top: auto">Back to Top <span>↑</span></span>
+          <!-- ROW 14: BACK TO TOP + CONNECT -->
+          <a id="tile-derby-back-top" class="ds-tile ds-tone--lime ds-span--quarter" href="#main-content">
+            <div class="rd-leaf" aria-hidden="true"></div>
+            <span class="ds-tile__link">Back to Top <span aria-hidden="true">↑</span></span>
           </a>
-
-          <div id="tile-derby-connect" class="b-tile bg-dark-teal span-col-3">
-            <h2 style="font-size: 4rem; letter-spacing: -2px; margin-top: 1rem">
-              See You On The Track.
-            </h2>
-            <div style="display: flex; gap: 2rem; margin-top: 2rem; flex-wrap: wrap">
-              <a
-                href="mailto:contact@heathernew.com"
-                target="_blank"
-                rel="noopener"
-                class="arrow-link"
-                style="color: var(--lime); font-size: 1.1875rem"
-                >Email Me <span>→</span></a
-              >
-              <a
-                href="https://linkedin.com/in/newheather"
-                target="_blank"
-                rel="noopener"
-                class="arrow-link"
-                style="color: var(--yellow); font-size: 1.1875rem"
-                >LinkedIn <span>→</span></a
-              >
-              <a
-                href="https://github.com/newheathernew"
-                target="_blank"
-                rel="noopener"
-                class="arrow-link"
-                style="color: #fff; font-size: 1.1875rem"
-                >GitHub <span>→</span></a
-              >
-            </div>
+          <div id="tile-derby-connect" class="ds-tile ds-tone--dark-teal ds-span--three-quarter">
+            <h2 class="ds-tile__title rd-display">See You On The Track.</h2>
+            <p class="rd-links">
+              <a class="ds-tile__link" href="mailto:contact@heathernew.com">Email Me <span aria-hidden="true">→</span></a>
+              <a class="ds-tile__link" href="https://linkedin.com/in/newheather" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">→</span></a>
+              <a class="ds-tile__link" href="https://github.com/newheathernew" target="_blank" rel="noopener">GitHub <span aria-hidden="true">→</span></a>
+            </p>
           </div>
         </div>
       </div>
@@ -791,6 +263,5 @@
     <!-- Scripts -->
     <script type="module" src="/src/js/site-core.js"></script>
     <script type="module" src="/src/js/derby-jam.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
   </body>
 </html>
