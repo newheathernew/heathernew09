@@ -201,3 +201,22 @@
   font-size: 1.125rem;
   font-weight: var(--font-weight-bold);
 }
+
+/* Molecules / Code: a short snippet or terminal line in a tile. Dark plate,
+   mono type, scrolls sideways instead of overflowing on phones. */
+.ds-code {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: var(--space-4) var(--space-5);
+  overflow-x: auto;
+  background: #111;
+  color: var(--lime);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  white-space: pre;
+}
+.ds-code--wrap {
+  white-space: pre-wrap;
+}
