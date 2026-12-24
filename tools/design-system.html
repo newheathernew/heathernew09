@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="The heathernew.com design system: tokens and components, live." />
+    <title>Design System - Heather New</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg" />
+    <link rel="stylesheet" href="../src/css/global.css" />
+    <style>
+      body { background: var(--surface-page); }
+      .ds-doc { max-width: 1400px; margin: 0 auto; padding: var(--space-6) var(--space-4) var(--space-9); }
+      .ds-doc h1 { margin: 0 0 var(--space-3); }
+      .ds-doc > p { max-width: 60ch; }
+      .ds-doc__level { margin: var(--space-9) 0 var(--space-2); font-size: var(--font-size-h3); }
+      .ds-doc__name {
+        margin: var(--space-7) 0 var(--space-4);
+        font-size: var(--font-size-small);
+        font-weight: var(--font-weight-extrabold);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+      }
+      .ds-doc__row { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; }
+      .ds-doc__stack { display: grid; gap: var(--space-5); }
+      .ds-doc__swatch { width: 120px; }
+      .ds-doc__swatch div { height: 64px; border: 1px solid var(--border-strong); }
+      .ds-doc__swatch span { display: block; font-size: 0.75rem; line-height: 1.4; margin-top: var(--space-1); }
+    </style>
+  </head>
+  <body>
+    <main class="ds-doc" id="main-content">
+      <h1>Design system</h1>
+      <p>
+        Every component on this page is the live code version of the matching component in Figma, built on
+        the shared tokens. Resize the window to see the phone, tablet and desktop layouts.
+      </p>
+
+      <h2 class="ds-doc__level">Tokens</h2>
+      <p class="ds-doc__name">Colors · orange is code, teal is design, lime is strategy</p>
+      <div class="ds-doc__row">
+        <div class="ds-doc__swatch"><div style="background: var(--orange)"></div><span>orange · code</span></div>
+        <div class="ds-doc__swatch"><div style="background: var(--teal)"></div><span>teal · design</span></div>
+        <div class="ds-doc__swatch"><div style="background: var(--lime)"></div><span>lime · strategy</span></div>
+        <div class="ds-doc__swatch"><div style="background: var(--dark-teal)"></div><span>dark teal</span></div>
+        <div class="ds-doc__swatch"><div style="background: var(--yellow)"></div><span>yellow</span></div>
+        <div class="ds-doc__swatch"><div style="background: var(--light-gray)"></div><span>light gray</span></div>
+        <div class="ds-doc__swatch"><div style="background: var(--mid-gray)"></div><span>mid gray</span></div>
+        <div class="ds-doc__swatch"><div style="background: var(--text-dark)"></div><span>ink</span></div>
+      </div>
+
+      <h2 class="ds-doc__level">Atoms</h2>
+      <p class="ds-doc__name">Button</p>
+      <div class="ds-doc__row">
+        <a class="ds-button ds-button--primary" href="#">View project</a>
+        <a class="ds-button ds-button--outline" href="#">View project</a>
+        <a class="ds-button ds-button--secondary" href="#">Let's chat →</a>
+        <a class="ds-button ds-button--text-link" href="#">View project →</a>
+        <button class="ds-button ds-button--circle" type="button">Play</button>
+        <span class="ds-tone--dark-teal" style="padding: var(--space-4)">
+          <a class="ds-button ds-button--outline-on-dark" href="#">View project</a>
+        </span>
+      </div>
+
+      <h2 class="ds-doc__level">Molecules</h2>
+      <p class="ds-doc__name">Breadcrumb</p>
+      <load src="../src/partials/components/breadcrumb.html" section="Work" section_href="/work/" title="Built 26" />
+
+      <p class="ds-doc__name">Stat band</p>
+      <div class="ds-stat-band">
+        <div class="ds-stat"><span class="ds-stat__number">216</span><span class="ds-stat__label">personal stories</span></div>
+        <div class="ds-stat"><span class="ds-stat__number">48</span><span class="ds-stat__label">Toasty Tales plays</span></div>
+        <div class="ds-stat"><span class="ds-stat__number">79</span><span class="ds-stat__label">attendee profiles</span></div>
+        <div class="ds-stat"><span class="ds-stat__number">6</span><span class="ds-stat__label">archetypes</span></div>
+      </div>
+
+      <p class="ds-doc__name">Credits</p>
+      <div class="ds-credits">
+        <div class="ds-credits__columns">
+          <div class="ds-credits__group">
+            <h3>My team</h3>
+            <ul><li>Heather New: Creative Technologist</li><li>Name: Role</li></ul>
+          </div>
+          <div class="ds-credits__group">
+            <h3>Client team</h3>
+            <ul><li>Name: Role</li><li>Name: Role</li></ul>
+          </div>
+        </div>
+        <p class="ds-credits__disclosure">Event photography by Name.</p>
+      </div>
+
+      <p class="ds-doc__name">Project pager</p>
+      <load
+        src="../src/partials/components/project-pager.html"
+        prev_href="/work/parasite-hunter"
+        prev_title="Parasite Hunter"
+        next_href="/work/decision-tree"
+        next_title="Decision Tree"
+      />
+
+      <h2 class="ds-doc__level">Organisms</h2>
+      <p class="ds-doc__name">Page hero</p>
+      <load
+        src="../src/partials/components/page-hero.html"
+        eyebrow="Creative technology · MERGE"
+        title="Project title"
+        subtitle="One or two sentences on what it was, who it was for and what I did."
+        image="/images/studio/color-fan-swatches.gif"
+        alt="Color fan swatches"
+      />
+
+      <p class="ds-doc__name">Grid with Tile, Image tile, Audio sampler and Testimonial</p>
+      <div class="ds-grid">
+        <article class="ds-tile ds-tone--dark-teal ds-span--half">
+          <div>
+            <p class="ds-tile__meta">Half · standard</p>
+            <h3 class="ds-tile__title">Half tile</h3>
+            <p class="ds-tile__body">Swap any tile for another of the same size and the lines stay put.</p>
+          </div>
+          <a class="ds-tile__link" href="#">View project <span>→</span></a>
+        </article>
+        <article class="ds-tile ds-tone--orange ds-span--quarter">
+          <div>
+            <p class="ds-tile__meta">Code</p>
+            <h3 class="ds-tile__title">Quarter</h3>
+            <p class="ds-tile__body">Orange means code.</p>
+          </div>
+        </article>
+        <figure class="ds-image-tile ds-image-tile--on-color ds-tone--dark-teal ds-span--quarter">
+          <img src="/images/studio/certificates-manager.png" alt="Studio Manager certificate" />
+          <figcaption class="ds-image-tile__caption">Promoted to Studio Manager</figcaption>
+        </figure>
+        <load
+          src="../src/partials/components/audio-sampler.html"
+          title="Hot spot audio bit"
+          audio="/audio/sample.mp3"
+          tone="light-gray"
+        />
+        <article class="ds-tile ds-tone--teal ds-span--half">
+          <div>
+            <p class="ds-tile__meta">Design</p>
+            <h3 class="ds-tile__title">Half tile</h3>
+            <p class="ds-tile__body">Teal means design.</p>
+          </div>
+        </article>
+        <load
+          src="../src/partials/components/testimonial.html"
+          layout="tile"
+          tone="yellow"
+          quote="Heather always steps up to the challenge and delivers smart, creative solutions every time."
+          author="Jessica O."
+          role="Title, Company"
+        />
+        <article class="ds-tile ds-tone--lime ds-span--full">
+          <div>
+            <p class="ds-tile__meta">Strategy</p>
+            <h3 class="ds-tile__title">Full-width tile</h3>
+            <p class="ds-tile__body">Lime means strategy.</p>
+          </div>
+        </article>
+      </div>
+
+      <p class="ds-doc__name">Text block · Stack and Split</p>
+      <div class="ds-doc__stack">
+        <div class="ds-text-block">
+          <p class="ds-text-block__eyebrow">Eyebrow</p>
+          <h3 class="ds-text-block__headline">A networking event like none other</h3>
+          <div class="ds-text-block__body">
+            <p>Executives have seen every conference trick. The technology had to feel personal from the first moment.</p>
+          </div>
+        </div>
+        <div class="ds-text-block ds-text-block--split ds-tone--dark-teal">
+          <p class="ds-text-block__eyebrow">Eyebrow</p>
+          <h3 class="ds-text-block__headline">The challenge</h3>
+          <div class="ds-text-block__body">
+            <p>A paragraph that explains the problem, the constraint or the idea in two or three sentences.</p>
+            <ul class="ds-text-block__list"><li>First outcome</li><li>Second outcome</li><li>Third outcome</li></ul>
+          </div>
+        </div>
+      </div>
+
+      <p class="ds-doc__name">Testimonial · Pull, Split, Inline</p>
+      <div class="ds-doc__stack">
+        <load src="../src/partials/components/testimonial.html" layout="pull" tone="dark-teal" quote="Heather always steps up to the challenge and delivers smart, creative solutions every time." author="Jessica O." role="Title, Company" />
+        <load src="../src/partials/components/testimonial.html" layout="split" tone="teal" quote="Heather always steps up to the challenge and delivers smart, creative solutions every time." author="Jessica O." role="Title, Company" />
+        <load src="../src/partials/components/testimonial.html" layout="inline" tone="orange" quote="Heather always steps up to the challenge and delivers smart, creative solutions every time." author="Jessica O." role="Title, Company" />
+      </div>
+
+      <p class="ds-doc__name">Project metadata</p>
+      <load
+        src="../src/partials/components/project-metadata.html"
+        label1="Client" value1="MERGE"
+        label2="Role" value2="Creative Technologist"
+        label3="Year" value3="2026"
+        label4="Built with" value4="Raspberry Pi, NFC, Python"
+      />
+
+      <p class="ds-doc__name">Process steps</p>
+      <div class="ds-process-steps">
+        <article class="ds-tile ds-tone--dark-teal"><div><p class="ds-tile__meta">Input</p><h3 class="ds-tile__title">Scan</h3><p class="ds-tile__body">A badge tap starts the experience.</p></div></article>
+        <article class="ds-tile ds-tone--dark-teal"><div><p class="ds-tile__meta">Process</p><h3 class="ds-tile__title">Match</h3><p class="ds-tile__body">The profile picks the story.</p></div></article>
+        <article class="ds-tile ds-tone--dark-teal"><div><p class="ds-tile__meta">Output</p><h3 class="ds-tile__title">Play</h3><p class="ds-tile__body">A tale that knows your name.</p></div></article>
+      </div>
+
+      <p class="ds-doc__name">Image gallery · 3 columns</p>
+      <figure class="ds-gallery ds-gallery--3">
+        <div class="ds-gallery__row">
+          <img src="/images/studio/certificates-manager.png" alt="Certificate" />
+          <img src="/images/studio/certificates-magic-maker.png" alt="Certificate" />
+          <img src="/images/studio/color-fan-swatches.gif" alt="Swatches" />
+        </div>
+        <figcaption>Caption: what the pictures show.</figcaption>
+      </figure>
+
+      <p class="ds-doc__name">CTA band</p>
+      <load
+        src="../src/partials/components/cta-band.html"
+        eyebrow="Want to nerd out?"
+        headline="Let's build something"
+        body="A sentence that invites the reader to the next step."
+        href="/contact"
+        label="Get in touch"
+      />
+    </main>
+    <script type="module" src="../src/js/site-core.js" defer></script>
+  </body>
+</html>

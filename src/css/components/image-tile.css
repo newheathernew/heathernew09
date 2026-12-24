@@ -1,0 +1,41 @@
+/* Organisms / Image tile
+   Fill: one picture filling the tile edge to edge.
+   On color: a toned tile with a transparent picture sitting on it at tile
+   padding, plus an optional caption. */
+
+.ds-image-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 240px;
+  overflow: hidden;
+  background-color: var(--ds-bg, var(--mid-gray));
+  color: var(--ds-ink, var(--text-heading));
+}
+
+.ds-image-tile img,
+.ds-image-tile video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ds-image-tile--on-color {
+  gap: var(--space-4);
+  padding: var(--space-tile);
+}
+.ds-image-tile--on-color img,
+.ds-image-tile--on-color video {
+  flex: 1;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.ds-image-tile__caption {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: var(--font-weight-bold);
+  line-height: 1.5;
+}
+.ds-image-tile__caption a { color: inherit; }
