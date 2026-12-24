@@ -20,357 +20,6 @@
     <link rel="manifest" href="/favicon/site.webmanifest" />
     <link rel="stylesheet" href="../src/css/global.css" />
     <link rel="stylesheet" href="../src/css/hotspot.css" />
-    <style>
-      :root {
-        --border: 1px solid var(--text-dark);
-        --maroon: #3b1413;
-      }
-
-      body {
-        background-color: #f4f4f4;
-      }
-
-      /* ─── HERO ─────────────────────────────────────────── */
-      .page-hero {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        width: 100%;
-        max-width: 1800px;
-        margin: 0 auto;
-        min-height: 600px;
-      }
-      .hero-title-block {
-        padding: 7vw 4vw 5vw;
-        background: #f4f4f4;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-      }
-      .hero-visual-block {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        overflow: hidden;
-        min-height: 600px;
-      }
-      @media (max-width: 900px) {
-        .page-hero {
-          grid-template-columns: 1fr;
-          min-height: 0;
-        }
-        .hero-visual-block {
-          min-height: 0;
-          height: 320px;
-        }
-      }
-      /* Tablet: the photo takes a full row and the four meta tiles sit
-         2x2 under it. Spanning two rows here pushed them into extra
-         auto-generated columns only ~80px wide. */
-      @media (max-width: 1100px) {
-        body #tile-hotspot-intro {
-          grid-row: auto;
-        }
-        body .b-tile.meta-tile {
-          grid-column: span 1;
-        }
-        /* These three carry inline spans of 3 and 5 (desktop's 8 columns),
-           which forced extra columns into the 2-column tablet grid. */
-        #tile-hotspot-award-visual,
-        #tile-hotspot-george-quote,
-        #tile-hotspot-casey-quote {
-          grid-column: span 2 !important;
-          grid-row: auto !important;
-        }
-      }
-      /* Phones: the flame sits above the title instead of after the intro,
-         in a shorter box (the flame rises from the box's floor, so the old
-         320px left an empty gap). Meta tiles hug their text, and the CodePen
-         gets more width and less height. */
-      @media (max-width: 768px) {
-        .hero-visual-block {
-          order: -1;
-          height: 190px;
-        }
-        .hero-title-block {
-          padding-top: 1.5rem;
-        }
-        body .b-tile.meta-tile {
-          min-height: 0;
-          padding: 1.5rem 2.5rem;
-          justify-content: flex-start;
-          gap: 0.25rem;
-        }
-        body .b-tile.meta-tile p {
-          margin: 0;
-        }
-        body #tile-hotspot-prototyping {
-          padding: 2.5rem 1.25rem;
-        }
-        body #tile-hotspot-prototyping iframe {
-          height: 440px !important;
-        }
-      }
-      .hero-title-block h1 {
-        font-size: clamp(2.5rem, 8vw, 8rem);
-        line-height: 0.85;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: -0.04em;
-        margin-bottom: 2rem;
-        max-width: 8ch;
-      }
-      .hero-title-block .subtitle {
-        font-size: clamp(1rem, 1.8vw, 1.4rem);
-        font-weight: 500;
-        line-height: 1.5;
-        max-width: 900px;
-        color: var(--text-dark);
-      }
-
-      /* ─── BAUHAUS GRID ─────────────────────────────────── */
-      .portfolio-section {
-        padding: 0 4vw 4vw 4vw;
-        background-color: #f4f4f4;
-        display: flex;
-        justify-content: center;
-      }
-      .bauhaus-grid {
-        display: grid;
-        grid-template-columns: repeat(8, 1fr);
-        grid-auto-rows: auto;
-        width: 100%;
-        max-width: 1400px;
-        border-top: 1px solid #000;
-        border-left: var(--border);
-        background: #f4f4f4;
-      }
-      .b-tile {
-        container-type: inline-size;
-        border-right: var(--border);
-        border-bottom: var(--border);
-        padding: 2.5rem;
-        position: relative;
-        overflow: hidden;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        transition:
-          background-color 0.4s ease,
-          color 0.4s ease;
-        min-height: 240px;
-      }
-      .b-tile h2 {
-        font-size: clamp(1.8rem, 3vw, 2.5rem);
-        font-weight: 800;
-        line-height: 1.1;
-        margin-bottom: 1rem;
-        letter-spacing: -1px;
-      }
-      .b-tile h3 {
-        font-size: 1.25rem;
-        font-weight: 700;
-        margin-bottom: 0.5rem;
-      }
-      .b-tile .meta {
-        font-size: 0.75rem;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 0.12em;
-        margin-bottom: 0.5rem;
-        display: block;
-      }
-
-      .span-col-1 {
-        grid-column: span 2;
-      }
-      .span-col-2 {
-        grid-column: span 4;
-      }
-      .span-col-3 {
-        grid-column: span 6;
-      }
-      .span-col-4 {
-        grid-column: span 8;
-      }
-      .span-row-2 {
-        grid-row: span 2;
-      }
-
-      .span-col-2-5 {
-        grid-column: span 5;
-      }
-      .span-col-1-5 {
-        grid-column: span 3;
-      }
-
-      /* Compound selector (not just .bg-maroon) so this reliably beats
-         global.css's .b-tile { --tile-bg: var(--light-gray) } default —
-         equal-specificity single-class selectors are order-dependent, and
-         Vite's production build loads global.css's <link> AFTER this
-         page's own inline <style> regardless of their order in source
-         (opposite of dev mode), which was silently resetting this tile
-         back to light gray live while looking correct in dev. */
-      .b-tile.bg-maroon {
-        --tile-bg: var(--maroon);
-        --tile-text: #fff;
-        background-color: var(--tile-bg);
-        color: var(--tile-text);
-      }
-
-      .img-tile {
-        padding: 0;
-        display: block;
-      }
-      .img-tile img,
-      .img-tile video {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-        transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
-      }
-      .img-tile:hover img {
-        transform: scale(1.04);
-      }
-
-      .list-clean {
-        list-style: none;
-        line-height: 2;
-        font-size: 0.9375rem;
-      }
-      .testimonial-quote {
-        font-size: clamp(1.1rem, 1.8vw, 1.4rem);
-        font-style: italic;
-        font-weight: 500;
-        line-height: 1.3;
-        margin-bottom: 1.5rem;
-      }
-      .quote-icon {
-        background-color: var(--quote-color, var(--lime));
-        mask-image: url("data:image/svg+xml,%3Csvg width='265' height='266' viewBox='0 0 265 266' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M82.8125 66.5C55.4779 66.5 33.125 88.9373 33.125 116.375V199.5H115.938V116.375H49.6875C49.6875 97.9316 64.4385 83.125 82.8125 83.125V66.5ZM198.75 66.5C171.415 66.5 149.062 88.9373 149.062 116.375V199.5H231.875V116.375H165.625C165.625 97.9316 180.376 83.125 198.75 83.125V66.5ZM49.6875 133H99.375V182.875H49.6875V133ZM165.625 133H215.312V182.875H165.625V133Z' fill='%23FF7500'/%3E%3C/svg%3E");
-        mask-size: contain;
-        mask-repeat: no-repeat;
-        -webkit-mask-image: url("data:image/svg+xml,%3Csvg width='265' height='266' viewBox='0 0 265 266' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M82.8125 66.5C55.4779 66.5 33.125 88.9373 33.125 116.375V199.5H115.938V116.375H49.6875C49.6875 97.9316 64.4385 83.125 82.8125 83.125V66.5ZM198.75 66.5C171.415 66.5 149.062 88.9373 149.062 116.375V199.5H231.875V116.375H165.625C165.625 97.9316 180.376 83.125 198.75 83.125V66.5ZM49.6875 133H99.375V182.875H49.6875V133ZM165.625 133H215.312V182.875H165.625V133Z' fill='%23FF7500'/%3E%3C/svg%3E");
-        -webkit-mask-size: contain;
-        -webkit-mask-repeat: no-repeat;
-        width: 60px;
-        height: 60px;
-        position: absolute;
-      }
-      .quote-icon.top {
-        top: 1.5rem;
-        left: 1.5rem;
-      }
-      .quote-icon.bottom {
-        bottom: 1.5rem;
-        right: 1.5rem;
-        transform: rotate(180deg);
-      }
-      .quote-text {
-        font-size: 1.125rem;
-        line-height: 1.4;
-        font-weight: 700;
-        margin-bottom: 2rem;
-        padding: 3rem 1rem 0;
-      }
-      .quote-author {
-        font-size: 0.8125rem;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-        margin-top: auto;
-        padding: 0 1rem 1rem;
-      }
-      .quote-author::before {
-        content: '';
-      }
-
-      .fireball-quiz-container {
-        width: 100%;
-        max-width: 600px;
-        aspect-ratio: 1/1;
-        position: relative;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-
-      /* Gallery Bauhaus Blend */
-      .gallery {
-        gap: 0 !important;
-        border-top: var(--border);
-        border-left: var(--border);
-        margin-top: 0 !important;
-      }
-      .gallery-item {
-        border-radius: 0 !important;
-        border-right: var(--border);
-        border-bottom: var(--border);
-      }
-      .gallery-item img {
-        border-radius: 0 !important;
-      }
-      .gallery-item.horizontal.threehoriz {
-        grid-column: span 3;
-      }
-
-      @media (max-width: 1100px) {
-        .bauhaus-grid {
-          grid-template-columns: repeat(2, 1fr);
-        }
-        .span-col-1,
-        .span-col-2,
-        .span-col-3,
-        .span-col-4,
-        .span-col-2-5,
-        .span-col-1-5 {
-          grid-column: span 2;
-        }
-      }
-      @media (max-width: 768px) {
-        #fireball .grid-2,
-        .sensory-container,
-        .gallery {
-          grid-template-columns: 1fr !important;
-        }
-        #sensory-text,
-        #sensory-spec {
-          grid-column: 1 / -1 !important;
-        }
-        .bauhaus-grid > *,
-        .span-col-1,
-        .span-col-2,
-        .span-col-3,
-        .span-col-4,
-        .span-col-2-5,
-        .span-col-1-5,
-        .gallery-item.horizontal,
-        .gallery-item.horizontal.threehoriz {
-          grid-column: 1 / -1 !important;
-        }
-        .span-row-2,
-        .gallery-item.vertical {
-          grid-row: auto !important;
-        }
-        .fireball-quiz-container {
-          max-width: 100% !important;
-          width: 100% !important;
-        }
-        .b-tile {
-          min-width: 0 !important;
-          max-width: 100% !important;
-          box-sizing: border-box;
-        }
-        .b-tile img,
-        .b-tile video,
-        .img-tile img,
-        .img-tile video {
-          max-width: 100% !important;
-          height: auto !important;
-          object-fit: cover;
-        }
-      }
-    </style>
 
     <link rel="canonical" href="https://heathernew.com/work/hotspot" />
     <meta property="og:type" content="website" />
@@ -408,71 +57,59 @@
     </header>
 
     <main id="main-content">
-      <div class="page-hero">
-        <div class="hero-title-block">
-          <h1>Wall of Flame</h1>
-          <p class="subtitle">
+      <header class="ds-page-hero hs-hero">
+        <div class="ds-page-hero__text">
+          <h1 class="ds-page-hero__title">Wall of Flame</h1>
+          <p class="ds-page-hero__subtitle">
             Edutainment about osteoarthritis, a painful condition many dogs live with, for Elanco's Galliprant booth at AVMA 2025. Hot spots flare up on a 75-inch touchscreen, and every right answer cools one down.
           </p>
         </div>
-        <div class="hero-visual-block">
+        <div class="ds-page-hero__media" aria-hidden="true">
           <div class="hero-shapes" data-shapes="flame"></div>
         </div>
-      </div>
+      </header>
 
-      <div class="portfolio-section">
-        <!-- Breadcrumb placeholder: Heather is choosing the final design. -->
-        <nav class="breadcrumb-cell" aria-label="Breadcrumb">
-          <ol>
-            <li><a href="/">Home</a></li>
-            <li><a href="/work/">Work</a></li>
-            <li aria-current="page">Wall of Flame</li>
-          </ol>
-        </nav>
-        <div class="bauhaus-grid">
-          <!-- HERO ROW: IMAGE + 2x2 META -->
-          <div id="tile-hotspot-intro" class="b-tile img-tile span-col-2 span-row-2">
-            <img
-              src="/assets/hotspot/hotspot-screen-inplay.png"
-              alt="Wall of Flame Hero"
-              style="object-position: center"
-            />
+      <div class="ds-page-body">
+        <load src="../src/partials/components/breadcrumb.html" section="Work" section_href="/work/" title="Wall of Flame" />
+        <div class="ds-grid">
+          <!-- Photo beside four project facts -->
+          <div id="tile-hotspot-intro" class="ds-image-tile ds-span--half ds-span--tall">
+            <img src="/assets/hotspot/hotspot-screen-inplay.png" alt="Wall of Flame Hero" />
           </div>
-          <div id="tile-hotspot-client" class="b-tile meta-tile bg-white span-col-1">
-            <span class="meta">Client</span>
+          <div id="tile-hotspot-client" class="ds-tile ds-tone--white ds-span--quarter hs-meta">
+            <span class="ds-tile__meta">Client</span>
             <p><strong>Elanco</strong></p>
           </div>
-          <div id="tile-hotspot-event" class="b-tile meta-tile bg-yellow span-col-1">
-            <span class="meta">Event</span>
+          <div id="tile-hotspot-event" class="ds-tile ds-tone--yellow ds-span--quarter hs-meta">
+            <span class="ds-tile__meta">Event</span>
             <p><strong>AVMA 2025</strong></p>
           </div>
-          <div id="tile-hotspot-role" class="b-tile meta-tile bg-dark-teal span-col-1">
-            <span class="meta">Role</span>
+          <div id="tile-hotspot-role" class="ds-tile ds-tone--dark-teal ds-span--quarter hs-meta">
+            <span class="ds-tile__meta">Role</span>
             <p><strong>Creative Technologist</strong></p>
           </div>
-          <div id="tile-hotspot-award" class="b-tile meta-tile bg-light-gray span-col-1">
-            <span class="meta">Award</span>
+          <div id="tile-hotspot-award" class="ds-tile ds-tone--light-gray ds-span--quarter hs-meta">
+            <span class="ds-tile__meta">Award</span>
             <p><strong>Best Exhibit + Best Interactive Exhibit (Elanco booth)</strong></p>
           </div>
 
-          <!-- STRATEGY -->
-          <div id="tile-hotspot-strategy" class="b-tile bg-orange span-col-4">
-            <h2>Conquesting the Floor</h2>
-            <p style="max-width: 800px; font-size: 1.1875rem; line-height: 1.6">
+          <div id="tile-hotspot-strategy" class="ds-tile ds-tone--orange ds-span--full">
+            <h2 class="ds-tile__title">Conquesting the Floor</h2>
+            <p class="hs-measure">
               In a crowded environment, we pivoted to <strong>Danger Red</strong>. The goal was stopping traffic and drawing vets away from clinical blue and white competitors. The game set the tone for the whole booth: it inspired the LED floor and the fire-side stack graphics. The team built each piece separately, as one cohesive experience.
             </p>
           </div>
 
-          <!-- QUIZ + TECH SPECS -->
-          <div id="tile-hotspot-interaction-text" class="b-tile bg-white span-col-2">
-            <div style="margin-bottom: 2rem">
-              <h2>We Set the Booth on Fire!</h2>
+          <!-- The game, and a playable quiz -->
+          <div id="tile-hotspot-interaction-text" class="ds-tile ds-tone--white ds-span--half">
+            <div>
+              <h2 class="ds-tile__title">We Set the Booth on Fire!</h2>
               <p>
                 I took a single concept image and turned it into a fully designed, working game. Hot spots appear on the screen; answer a question correctly to soothe one, and a puff of smoke means it's out. The player's touch does what the drug does: <strong>it calms the inflammation</strong>.
               </p>
             </div>
             <div>
-              <span class="meta">Technical Specifications</span>
+              <span class="ds-tile__meta">Technical Specifications</span>
               <ul class="list-clean">
                 <li><strong>Visual:</strong> 75-inch 4K Touchscreen</li>
                 <li><strong>Haptic:</strong> Reactive Touch Hotspots</li>
@@ -481,26 +118,10 @@
               </ul>
             </div>
           </div>
-          <div
-            id="tile-hotspot-quiz-interactive"
-            class="b-tile bg-maroon span-col-2"
-            style="padding: 1rem; display: flex; align-items: center; justify-content: center"
-          >
+          <div id="tile-hotspot-quiz-interactive" class="ds-tile ds-span--half hs-maroon hs-center">
             <div class="fireball-quiz-container">
-              <img
-                src="/assets/hotspot/fire-incorrect.webp"
-                alt="Fire"
-                class="quiz-gif"
-                id="fireGif"
-                data-motion-control="off"
-              />
-              <img
-                src="/assets/hotspot/smoked.webp"
-                alt="Smoke"
-                class="quiz-gif"
-                id="smokeGif"
-                data-motion-control="off"
-              />
+              <img src="/assets/hotspot/fire-incorrect.webp" alt="Fire" class="quiz-gif" id="fireGif" data-motion-control="off" />
+              <img src="/assets/hotspot/smoked.webp" alt="Smoke" class="quiz-gif" id="smokeGif" data-motion-control="off" />
               <audio id="smokeAudio" preload="auto">
                 <source src="/assets/hotspot/audio/whoosh.mp3" type="audio/mpeg" />
               </audio>
@@ -510,157 +131,76 @@
               <div class="avma-sphere" id="avmaSphere">
                 <img src="/assets/hotspot/avma-convention-sphere.png" alt="Sphere" />
               </div>
-              <div
-                class="quiz-circle active"
-                id="quizCircle"
-                style="background: linear-gradient(135deg, #ffc600 0%, #ffd700 100%)"
-              >
+              <div class="quiz-circle active" id="quizCircle">
                 <div class="quiz-content">
-                  <div class="quiz-question" style="color: #3b1413">
-                    Who won 2025 AVMA's best interactive exhibit in show?
-                  </div>
+                  <div class="quiz-question">Who won 2025 AVMA's best interactive exhibit in show?</div>
                   <div class="quiz-answers">
-                    <button
-                      class="quiz-answer-btn"
-                      id="elancoBtn"
-                      style="background: #3b1413; color: #ffc600"
-                    >
-                      Elanco
-                    </button>
-                    <button
-                      class="quiz-answer-btn"
-                      id="competitorBtn"
-                      style="background: #250d0c; color: #ffc600; border: none"
-                    >
-                      Our Competitors
-                    </button>
+                    <button class="quiz-answer-btn" id="elancoBtn">Elanco</button>
+                    <button class="quiz-answer-btn quiz-answer-btn--alt" id="competitorBtn">Our Competitors</button>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- SENSORY STACK + WHITE MODEL -->
-          <div class="b-tile bg-white span-col-1-5">
-            <h3>The Sensory Stack</h3>
-            <p>
-              I directed the soundscape with David Merriman to cut through the show floor noise. The crackle drew people in; the hiss of each extinguished hot spot made a right answer feel good. On the floor: fireless flames, people playing, and fire sounds filling the space.
-            </p>
+          <div class="ds-tile ds-tone--white ds-span--half">
+            <div>
+              <h3>The Sensory Stack</h3>
+              <p>
+                I directed the soundscape with David Merriman to cut through the show floor noise. The crackle drew people in; the hiss of each extinguished hot spot made a right answer feel good. On the floor: fireless flames, people playing, and fire sounds filling the space.
+              </p>
+            </div>
           </div>
-          <div class="b-tile img-tile span-col-2-5">
+          <div class="ds-image-tile ds-span--half">
             <img src="/assets/hotspot/galliprant-white-model.png" alt="Booth White Model" />
           </div>
 
-          <!-- VIDEO DEMO -->
-          <div class="b-tile bg-yellow span-col-2">
-            <div
-              style="
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                justify-content: center;
-                height: 100%;
-                text-align: center;
-                gap: 1rem;
-                padding: 1rem;
-              "
-            >
-              <p
-                style="
-                  font-weight: 800;
-                  text-transform: uppercase;
-                  font-size: 0.875rem;
-                  line-height: 1.2;
-                "
-              >
-                Play to see the<br />interactive experience
-              </p>
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z" />
-              </svg>
-            </div>
+          <!-- Video demo -->
+          <div class="ds-tile ds-tone--yellow ds-span--half hs-play-label">
+            <p>Play to see the<br />interactive experience</p>
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z" />
+            </svg>
           </div>
-          <div class="b-tile img-tile span-col-2" style="background: #000">
-            <video controls playsinline muted style="width: 100%; height: 100%; object-fit: cover">
+          <div class="ds-image-tile ds-span--half" style="--ds-bg: #000">
+            <video controls playsinline muted>
               <source src="/assets/hotspot/AVMA-galliprant-hot-spot-demo.mp4" type="video/mp4" />
             </video>
           </div>
 
-          <!-- GALLERY -->
-          <div
-            class="b-tile span-col-4"
-            style="padding: 0; min-height: auto; background-color: #f6b352"
-          >
+          <!-- Photo gallery -->
+          <div class="ds-tile ds-tone--yellow ds-span--full hs-gallery">
             <div class="gallery-content"><load src="../src/partials/gallery.html" /></div>
           </div>
 
-          <!-- INDUSTRY RECOGNITION (3 and 5 Ratio) -->
-          <!-- Row 1 & 2 Left: Tilted Award (3 out of 8 equivalent) -->
-          <div
-            id="tile-hotspot-award-visual"
-            class="b-tile bg-light-gray span-row-2"
-            style="
-              grid-column: span 3;
-              display: flex;
-              align-items: center;
-              justify-content: center;
-              overflow: visible;
-            "
-          >
-            <img
-              src="/assets/hotspot/avma-best-interactive-exhibit.png"
-              alt="AVMA Award"
-              class="web-thumb-tilted"
-              style="
-                width: 110%;
-                transform: rotate(-8deg) translateY(10px);
-                filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.15));
-              "
-            />
+          <!-- Industry recognition: tilted award beside two quotes -->
+          <div id="tile-hotspot-award-visual" class="ds-tile ds-tone--light-gray ds-span--quarter ds-span--tall hs-center hs-award">
+            <img src="/assets/hotspot/avma-best-interactive-exhibit.png" alt="AVMA Award" />
           </div>
+          <load
+            src="../src/partials/components/testimonial.html"
+            layout="tile"
+            tone="mid-gray"
+            span="three-quarter"
+            quote="“Elanco gave us the opportunity to push the boundaries of engagement to create an interactive space that captivated a crowd... brought to life a fun, educational, and engaging extension of the brand.”"
+            author="George Bird"
+            role="Industry Leadership"
+          />
+          <load
+            src="../src/partials/components/testimonial.html"
+            layout="tile"
+            tone="dark-teal"
+            span="three-quarter"
+            quote="“Wanted to pop in and shout out Heather New... I am guessing the game Heather built had everything to do with that!”"
+            author="Casey Luttrell"
+            role="Studio Recognition"
+          />
 
-          <!-- Row 1 Right: George Bird -->
-          <div
-            id="tile-hotspot-george-quote"
-            class="b-tile"
-            style="
-              grid-column: span 5;
-              background-color: #666666;
-              color: #fff;
-              --quote-color: var(--dark-teal);
-              position: relative;
-            "
-          >
-            <div class="quote-icon top"></div>
-            <div class="quote-text">
-              "Elanco gave us the opportunity to push the boundaries of engagement to create an
-              interactive space that captivated a crowd... brought to life a fun, educational, and
-              engaging extension of the brand."
-            </div>
-            <div class="quote-author">George Bird, Industry Leadership</div>
-            <div class="quote-icon bottom"></div>
-          </div>
-
-          <!-- Row 2 Right: Casey Luttrell -->
-          <div
-            id="tile-hotspot-casey-quote"
-            class="b-tile bg-dark-teal"
-            style="grid-column: span 5; color: #fff; --quote-color: var(--lime); position: relative"
-          >
-            <div class="quote-icon top"></div>
-            <div class="quote-text">
-              "Wanted to pop in and shout out Heather New... I am guessing the game Heather built
-              had everything to do with that!"
-            </div>
-            <div class="quote-author">Casey Luttrell, Studio Recognition</div>
-            <div class="quote-icon bottom"></div>
-          </div>
-
-          <!-- PROTOTYPE + AUDIO STACKED -->
-          <div id="tile-hotspot-prototyping" class="b-tile bg-light-gray span-col-2 span-row-2">
+          <!-- Prototype, and how the audio was made -->
+          <div id="tile-hotspot-prototyping" class="ds-tile ds-tone--light-gray ds-span--half ds-span--tall">
             <div>
               <h3>Quiz Prototype: The Chicago Hot Dog</h3>
-              <p style="margin-bottom: 2rem">
+              <p>
                 Rapid prototyping used to validate logic before the final build. Explore the logic
                 via the CodePen below.
               </p>
@@ -671,103 +211,54 @@
               data-slug-hash="emmxGzB"
               data-pen-title="Hot dog hot spot demo, interactive"
               data-user="ladywebhawk"
-              style="
-                height: 600px;
-                box-sizing: border-box;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                border: 2px solid;
-                margin: 1em 0;
-                padding: 1em;
-              "
+              style="height: 600px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 2px solid; margin: 1em 0; padding: 1em"
             >
-              <span
-                >See the Pen
-                <a href="https://codepen.io/ladywebhawk/pen/emmxGzB">Hot dog Red-Outline</a> by
-                Heather New on <a href="https://codepen.io">CodePen</a></span
-              >
+              <span>See the Pen <a href="https://codepen.io/ladywebhawk/pen/emmxGzB">Hot dog Red-Outline</a> by Heather New on <a href="https://codepen.io">CodePen</a></span>
             </p>
             <script async src="https://public.codepenassets.com/embed/index.js"></script>
           </div>
-          <!-- AUDIO BUILD -->
-          <div id="tile-hotspot-daves-helpers" class="b-tile img-tile span-col-2">
+          <div id="tile-hotspot-daves-helpers" class="ds-image-tile ds-span--half">
             <img src="/assets/hotspot/daves-sound-helpers.png" alt="Audio setup" />
           </div>
-          <div id="tile-hotspot-audio-process" class="b-tile bg-dark-teal span-col-2">
+          <div id="tile-hotspot-audio-process" class="ds-tile ds-tone--dark-teal ds-span--half">
             <div>
               <h3>Building It: Audio</h3>
               <p>
                 David Merriman made the sounds from everyday items, with my direction: fizzles and crinkles that create the fire illusion.
               </p>
-              <audio controls style="width: 100%; margin-top: 2rem">
-                <source
-                  src="https://heathernew.com/assets/hotspot/audio/fire_bg.mp3"
-                  type="audio/mpeg"
-                />
+              <audio controls class="hs-audio">
+                <source src="/assets/hotspot/audio/fire_bg.mp3" type="audio/mpeg" />
               </audio>
             </div>
           </div>
 
-          <!-- CREDITS -->
-          <div id="tile-hotspot-core-team" class="b-tile bg-white span-col-1-5">
-            <span class="meta" style="color: var(--dark-teal)">Core Team</span>
-            <ul class="list-clean">
-              <li>
-                <strong style="color: var(--dark-teal)">Heather New:</strong> Creative Technologist
-              </li>
-              <li>
-                <strong style="color: var(--text-orange)">Amy McVey:</strong> Creative Direction
-              </li>
-              <li>
-                <strong style="color: var(--dark-teal)">David Merriman:</strong> Studio Audio
-                Partner
-              </li>
-              <li>
-                <strong style="color: var(--dark-teal)">Casey Luttrell:</strong> Studio Print
-                Manager
-              </li>
-              <li>
-                <strong style="color: var(--text-orange)">Adriana Zardus, Jessica Ocampo:</strong>
-                Account Leadership
-              </li>
-            </ul>
-          </div>
-          <div id="tile-hotspot-launch-squad" class="b-tile bg-light-gray span-col-2-5">
-            <span class="meta" style="color: var(--dark-teal)">Launch Squad</span>
-            <ul class="list-clean" style="font-size: 0.875rem">
-              <li>
-                <strong style="color: var(--dark-teal)">Leadership:</strong> George Bird, Josh
-                Liotta, James Holden
-              </li>
-              <li>
-                <strong style="color: var(--text-orange)">Account & PM:</strong> Bethany Zimmermann,
-                Malarie Claudepierre, Kellie Innocenti, Rob Tucker
-              </li>
-              <li>
-                <strong style="color: var(--dark-teal)">Studio:</strong> Casey Luttrell, Josh
-                Ziegler, Wes Huisenga, Dan Boehne, Jody Flaherty
-              </li>
-              <li>
-                <strong style="color: var(--dark-teal)">Creative:</strong> Daniel Valencia, Kellsey
-                Martin
-              </li>
-              <li>
-                <strong style="color: var(--text-orange)">Medical:</strong> Kim Pavlovich, Daniel
-                Smith
-              </li>
-            </ul>
-          </div>
-
-          <!-- DISCLOSURE -->
-          <div
-            id="tile-hotspot-disclosure"
-            class="b-tile span-col-4"
-            style="min-height: 0; text-align: center; padding: 1rem 2.5rem"
-          >
-            <p style="font-size: 0.75rem; color: var(--text-grey); width: 100%">
-              All photos, videos, and assets copyright Elanco and MERGE.
-            </p>
+          <!-- Credits -->
+          <div id="tile-hotspot-credits" class="ds-tile ds-tone--light-gray ds-span--full">
+            <div class="ds-credits">
+              <div class="ds-credits__columns">
+                <div class="ds-credits__group">
+                  <h3>Core Team</h3>
+                  <ul class="list-clean">
+                    <li><strong>Heather New:</strong> Creative Technologist</li>
+                    <li><strong>Amy McVey:</strong> Creative Direction</li>
+                    <li><strong>David Merriman:</strong> Studio Audio Partner</li>
+                    <li><strong>Casey Luttrell:</strong> Studio Print Manager</li>
+                    <li><strong>Adriana Zardus, Jessica Ocampo:</strong> Account Leadership</li>
+                  </ul>
+                </div>
+                <div class="ds-credits__group">
+                  <h3>Launch Squad</h3>
+                  <ul class="list-clean">
+                    <li><strong>Leadership:</strong> George Bird, Josh Liotta, James Holden</li>
+                    <li><strong>Account &amp; PM:</strong> Bethany Zimmermann, Malarie Claudepierre, Kellie Innocenti, Rob Tucker</li>
+                    <li><strong>Studio:</strong> Casey Luttrell, Josh Ziegler, Wes Huisenga, Dan Boehne, Jody Flaherty</li>
+                    <li><strong>Creative:</strong> Daniel Valencia, Kellsey Martin</li>
+                    <li><strong>Medical:</strong> Kim Pavlovich, Daniel Smith</li>
+                  </ul>
+                </div>
+              </div>
+              <p id="tile-hotspot-disclosure" class="ds-credits__disclosure">All photos, videos, and assets copyright Elanco and MERGE.</p>
+            </div>
           </div>
         </div>
       </div>

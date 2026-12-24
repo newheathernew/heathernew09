@@ -10,7 +10,9 @@
 .ds-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-auto-rows: minmax(240px, auto);
+  /* Phones: rows fit their tile (tiles carry their own 240px minimum, so a
+     page can let a small tile hug its text). From md a row is 240px min. */
+  grid-auto-rows: auto;
   gap: 1px;
   width: 100%;
   max-width: 1400px;
@@ -34,6 +36,7 @@
 @media (min-width: 768px) {
   .ds-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(240px, auto);
   }
   .ds-grid > *,
   .ds-grid__group > * {
