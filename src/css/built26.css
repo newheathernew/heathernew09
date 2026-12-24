@@ -1,4 +1,19 @@
-/* BUILT 26 case study: additions on top of template.css */
+/* BUILT 26 case study. The grid, tiles, hero, breadcrumb, stats, quotes,
+   credits and pager are design system components (src/css/components);
+   this file holds only what is particular to this page. */
+
+body#built26-page { background-color: var(--surface-page); }
+.built26-body { padding: 0 4vw 4vw; }
+.built26-body .ds-tile h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; }
+.list-clean { list-style: none; line-height: 2; font-size: 0.9375rem; }
+
+/* Hero: the event logo is the title, the archetype donut is the media.
+   The donut needs its natural height, so the media box never clips it. */
+.built26-hero { max-width: 1800px; margin: 0 auto; }
+.built26-hero .ds-page-hero__media { display: flex; align-items: center; justify-content: center; min-height: 0; overflow: visible; padding: var(--space-4) 0 var(--space-7); }
+@media (min-width: 1024px) {
+  .built26-hero .ds-page-hero__media { padding: 0; overflow: hidden; }
+}
 
 /* Placeholder box shown until the named file lands in /assets/built26/ */
 
@@ -11,15 +26,6 @@
 
 /* Results quotes sit on the lime band, so use dark ink and give them room */
 
-/* Bauhaus version: slots fill their tile, stats row, credit columns */
-.stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 0.5rem; }
-.stat-num { font-size: 3rem; font-weight: 800; line-height: 1; color: var(--dark-teal); }
-.stat-row p { margin-top: 0.35rem; font-weight: 600; }
-.credits-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 0.5rem 0 1.5rem; }
-.credits-cols h3 { margin-bottom: 0.5rem; }
-@media (max-width: 800px) {
-  .stat-row, .credits-cols { grid-template-columns: 1fr 1fr; }
-}
 
 /* Hero donut: canvas above, legend below; legend rows light up with their slice */
 .built26-donut { margin: 0; width: 100%; display: flex; flex-direction: column; align-items: center; }
@@ -36,12 +42,6 @@
 .mini-stats { display: flex; gap: 1.75rem; margin: 1.25rem 0 0.75rem; }
 .mini-stats b { display: block; font-size: 2rem; line-height: 1; color: var(--lime, #b2f81d); }
 .mini-stats span { font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.08em; }
-.built-series { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid #111; margin-top: 2rem; }
-.built-series a { padding: 1.25rem 1.5rem; text-decoration: none; color: inherit; font-weight: 800; text-transform: uppercase; }
-.built-series a span { display: block; font-size: 0.6875rem; letter-spacing: 0.15em; color: var(--dark-teal); margin-bottom: 0.35rem; }
-.built-series a:first-child { border-right: 1px solid #111; }
-.built-series .current { background: #e0e0e0; }
-.built-series a:hover { background: #b2f81d; }
 
 /* Total sits in the donut hole; legend centered under the chart */
 .donut-stage { position: relative; width: 100%; max-width: 520px; }
@@ -120,26 +120,21 @@
 .receipt-tile img { width: 100%; max-width: 300px; height: auto; display: block; }
 
 /* Toasty Tales tile uses the BUILT event pattern in place of maroon */
-.b-tile.built-pattern { --tile-bg: #133a34; background: #133a34 url("/assets/built26/built-pattern-green.webp") repeat; background-size: 512px auto; }
+.ds-tile.built-pattern { --ds-bg: #133a34; --ds-ink: #fff; background: #133a34 url("/assets/built26/built-pattern-green.webp") repeat; background-size: 512px auto; }
 
 /* "Hi" speech bubble from the BUILT screens, greeting the arrival station */
 .station-icon { display: block; width: 72px; height: auto; margin: 1rem 0 0.25rem; }
 
 /* Hero title is the BUILT 26 event logo (vector, transparent) */
-.hero-title-block h1.built-logo { line-height: 1; margin-bottom: 2rem; }
+.ds-page-hero__title.built-logo { line-height: 1; }
 .built-logo img { display: block; width: 100%; max-width: 560px; height: auto; }
 
 /* Pour & Pair: text up top, reception photo bleeds to the tile's bottom edge */
-.b-tile.has-photo { justify-content: flex-start; padding-bottom: 0; }
-.tile-photo { margin: 1.5rem -2.5rem 0; flex: 1 1 auto; min-height: 220px; position: relative; }
+.ds-tile.has-photo { justify-content: flex-start; padding-bottom: 0; }
+.tile-photo { margin: 1.5rem calc(-1 * var(--space-tile)) 0; flex: 1 1 auto; min-height: 220px; position: relative; }
 .tile-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 78%; display: block; }
 @media (max-width: 800px) { .tile-photo img { position: static; height: auto; } }
 
-/* Phones: every two-column block inside a tile stacks */
-@media (max-width: 768px) {
-  .stat-row, .credits-cols, .built-series { grid-template-columns: 1fr; }
-  .built-series a:first-child { border-right: 0; border-bottom: 1px solid #111; }
-}
 
 /* Photographer rows: wide shots need a real height, not the 200px row minimum. */
 .photo-row { aspect-ratio: 3 / 2; }
