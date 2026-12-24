@@ -23,428 +23,8 @@
     <meta name="apple-mobile-web-app-title" content="HeatherNew" />
     <link rel="manifest" href="/favicon/site.webmanifest" />
     <link rel="stylesheet" href="/src/css/global.css" />
-    <link rel="stylesheet" href="/src/css/home.css" />
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link rel="stylesheet" href="/src/css/field-notes-index.css" />
 
-    <style>
-      :root {
-        --bg-color: #f4f4f4;
-      }
-
-      * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-
-      body {
-        background-color: var(--bg-color);
-        color: var(--text-dark);
-        font-family: 'Manrope', sans-serif;
-        overflow-x: hidden;
-      }
-
-      .page-hero {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        width: 100%;
-        max-width: 1800px;
-        margin: 0 auto;
-        min-height: 480px;
-      }
-
-      .hero-title-block {
-        padding: 4rem;
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-end;
-      }
-
-      .hero-visual-block {
-        background-color: var(--bg-color);
-        position: relative;
-        overflow: hidden;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-
-      #fn-grid-container {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        align-content: center;
-        width: 100%;
-        height: 100%;
-        gap: 30px;
-      }
-
-      .fn-shape-wrapper {
-        position: relative;
-        width: 35px;
-        height: 35px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-      }
-
-      .fn-shape {
-        width: 100%;
-        height: 100%;
-        position: absolute;
-        transform-origin: center center;
-        will-change: transform, border-radius;
-        transform: translateZ(0);
-        cursor: pointer;
-      }
-
-      .fn-shape.circle {
-        border-radius: 50%;
-      }
-      .fn-shape.square {
-        border-radius: 0%;
-      }
-
-      .section-title {
-        font-size: clamp(3rem, 6vw, 6rem);
-        font-weight: 800;
-        letter-spacing: -3px;
-        line-height: 1;
-        text-transform: uppercase;
-        margin-bottom: 1.5rem;
-      }
-
-      .subtitle {
-        font-size: 1.125rem;
-        line-height: 1.6;
-        max-width: 48ch;
-        opacity: 0.75;
-      }
-
-      .meta {
-        font-size: 0.75rem;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 0.12em;
-        margin-bottom: 1rem;
-        display: block;
-        color: var(--text-grey);
-      }
-      /* Grey on the page and on light tiles. Colored tiles keep their own text color. */
-      .b-tile:not(.bg-light-gray):not(.bg-white) .meta {
-        color: inherit;
-      }
-
-      .portfolio-section {
-        padding: 4rem 2vw 8rem;
-        display: flex;
-        justify-content: center;
-      }
-
-      .bauhaus-grid {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        grid-auto-rows: minmax(240px, auto);
-        width: 100%;
-        max-width: 1400px;
-        border-top: 1px solid #000;
-        border-left: 1px solid var(--text-dark);
-      }
-
-      .b-tile {
-        container-type: inline-size;
-        border-right: 1px solid var(--text-dark);
-        border-bottom: 1px solid var(--text-dark);
-        padding: 2.5rem;
-        position: relative;
-        overflow: hidden;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-      }
-
-      .span-col-2 {
-        grid-column: span 2;
-      }
-      .span-col-3 {
-        grid-column: span 3;
-      }
-      .span-col-4 {
-        grid-column: span 4;
-      }
-      .span-row-2 {
-        grid-row: span 2;
-      }
-
-      .img-tile {
-        padding: 0;
-        overflow: hidden;
-      }
-
-      .img-tile img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: center;
-        display: block;
-      }
-
-      /* Section labels are h2 and item titles h3, so the outline reads
-         Field Notes > NEO Ecosystem > Trudy. Each keeps the look it had before. */
-      .b-tile .fn-section-label {
-        font-size: 2.5rem;
-        font-weight: 700;
-        line-height: 1.2;
-        letter-spacing: -0.4px;
-        text-transform: none;
-        margin-top: 2.5rem;
-        margin-bottom: 1rem;
-      }
-      .b-tile .fn-item-title {
-        margin-bottom: 1.25rem;
-      }
-      .b-tile .fn-item-title,
-      .b-tile h2 {
-        font-size: 2rem;
-        font-weight: 800;
-        line-height: 1.1;
-        margin-top: 0.5rem;
-        text-transform: uppercase;
-        letter-spacing: -1px;
-      }
-
-      .b-tile p {
-        font-size: 1rem;
-        line-height: 1.6;
-      }
-
-      .status-tag {
-        display: inline-block;
-        font-size: 0.625rem;
-        font-weight: 800;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        padding: 0.3em 0.7em;
-        border-radius: 2px;
-        margin-top: auto;
-        width: fit-content;
-      }
-
-      .status-live {
-        background-color: var(--lime);
-        color: var(--text-dark);
-      }
-      .status-progress {
-        background-color: var(--yellow);
-        color: var(--text-dark);
-      }
-      .status-planned {
-        background-color: var(--light-gray);
-        color: var(--text-dark);
-      }
-
-      .arrow-link {
-        /* inline-block, not inline-flex: a flex item cannot escape the
-           parent underline, an atomic inline can. */
-        display: inline-block;
-        margin-top: auto;
-        font-weight: 800;
-        font-size: 1.1875rem;
-        text-decoration: none;
-        color: inherit;
-      }
-      .arrow-link span {
-        display: inline-block;
-        transition: transform 0.3s ease;
-      }
-      .b-tile:hover .arrow-link span {
-        transform: translateX(8px);
-      }
-
-      .bg-dark-teal {
-        background-color: var(--dark-teal);
-        color: #fff;
-      }
-      .bg-teal {
-        background-color: var(--teal);
-        color: #111111;
-      }
-      .bg-lime {
-        background-color: var(--lime);
-        color: var(--text-dark);
-      }
-      .bg-yellow {
-        background-color: var(--yellow);
-        color: var(--text-dark);
-      }
-      .bg-orange {
-        background-color: var(--orange);
-        color: #111111;
-      }
-      .bg-light-gray {
-        background-color: var(--light-gray);
-        color: var(--text-dark);
-      }
-      .bg-mid-gray {
-        background-color: var(--mid-gray);
-        color: var(--text-dark);
-      }
-      .bg-white {
-        background-color: #fff;
-        color: var(--text-dark);
-      }
-
-      @media (max-width: 900px) {
-        .bauhaus-grid {
-          grid-template-columns: repeat(2, 1fr);
-        }
-        .span-col-3,
-        .span-col-4 {
-          grid-column: span 2;
-        }
-        .page-hero {
-          grid-template-columns: 1fr;
-          min-height: auto;
-        }
-        .hero-visual-block {
-          display: none;
-        }
-      }
-      @media (max-width: 768px) {
-        .bauhaus-grid > *,
-        .span-col-2,
-        .span-col-3,
-        .span-col-4 {
-          grid-column: 1 / -1 !important;
-        }
-        .hero-title-block {
-          padding: 2rem;
-        }
-      }
-
-      /* Field Notes index (2026-12-11): one card per note. Notes with a page link
-         to it; short notes open in place and span the row; CodePens load on open. */
-      .fn-index-section { flex-direction: column; align-items: center; }
-      .fn-index-wrap { width: 100%; max-width: 1400px; }
-      .fn-filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1.25rem; }
-      .fn-filters button {
-        font: inherit; font-weight: 700; font-size: 0.875rem; letter-spacing: 0.04em;
-        text-transform: uppercase; padding: 0.5rem 1rem; border: 1px solid #111;
-        background: #fff; color: #111; cursor: pointer;
-      }
-      .fn-filters button[aria-pressed='true'] { background: #111; color: #fff; }
-      .fn-index {
-        list-style: none; margin: 0; padding: 0 !important;
-        display: grid; grid-template-columns: repeat(4, 1fr);
-        border-top: 1px solid #111; border-left: 1px solid #111;
-      }
-      .fn-card { margin: 0 !important; border-right: 1px solid #111; border-bottom: 1px solid #111; background: #fff; font-size: 1rem; }
-      .fn-card[hidden] { display: none; }
-      .fn-card:has(details[open]) { grid-column: 1 / -1; }
-      .fn-face {
-        display: flex; flex-direction: column; height: 100%; padding: 1rem 1rem 1.25rem;
-        color: inherit; text-decoration: none; cursor: pointer; list-style: none;
-      }
-      .fn-face::-webkit-details-marker { display: none; }
-      .fn-face:hover .fn-card-title, .fn-face:focus-visible .fn-card-title { text-decoration: underline; text-underline-offset: 4px; }
-      .fn-face:focus-visible { outline: 3px solid var(--dark-teal, #146068); outline-offset: -3px; }
-      .fn-thumb { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #eee; margin-bottom: 0.875rem; }
-      .fn-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-      .fn-thumb-mark {
-        display: flex; align-items: center; justify-content: center; width: 100%; height: 100%;
-        color: #fff; font-size: 4rem; font-weight: 800; letter-spacing: -0.04em;
-      }
-      .fn-thumb-pen { background: #111; color: var(--lime, #b2f81d); font-family: ui-monospace, Menlo, monospace; font-size: 3rem; }
-      .fn-meta { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
-      .fn-type { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #ff7500; }
-      .fn-meta .status-tag { margin: 0; font-size: 0.6875rem; padding: 0.15rem 0.5rem; }
-      .fn-card .fn-card-title { font-size: 1.25rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 0.375rem; text-transform: none; }
-      .fn-teaser { font-size: 0.9375rem; line-height: 1.5; color: #444; }
-      .fn-cta { margin-top: auto; padding-top: 0.875rem; font-weight: 800; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.04em; }
-      details .fn-less, details[open] .fn-more { display: none; }
-      details[open] .fn-less { display: inline; }
-      details[open] > .fn-face { display: grid; grid-template-columns: minmax(180px, 280px) 1fr; grid-template-rows: auto auto auto 1fr; column-gap: 1.5rem; }
-      details[open] > .fn-face .fn-thumb { grid-row: 1 / 5; margin: 0; }
-      .fn-body { padding: 0 1rem 1.5rem; max-width: 70ch; }
-      .fn-body p { font-size: 1rem; line-height: 1.6; margin: 0 0 1rem; }
-      .fn-body h3 { font-size: 1.125rem; font-weight: 800; margin: 1.5rem 0 0.5rem; text-transform: none; }
-      .fn-body > img { width: 100%; max-width: 900px; height: auto; display: block; margin-top: 0.5rem; }
-      .fn-pics { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; max-width: 1100px; }
-      .fn-pics img { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
-      .fn-card:has(details[open]) .fn-body { max-width: none; }
-      .fn-card:has(details[open]) .fn-body > p, .fn-card:has(details[open]) .fn-body > h3 { max-width: 70ch; }
-      .fn-stack { list-style: none; padding: 0 !important; display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1rem; }
-      .fn-stack li { margin: 0 !important; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; border: 1px solid #111; padding: 0.2rem 0.5rem; }
-      .fn-pen-frame iframe { width: 100%; height: 480px; border: 1px solid #111; display: block; margin-bottom: 0.75rem; }
-      .fn-connect {
-        display: block; margin-top: 2rem; padding: 2.5rem; background: var(--dark-teal, #146068);
-        color: #fff; text-decoration: none; border: 1px solid #111;
-      }
-      .fn-connect-label { display: block; font-size: 0.875rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--lime, #b2f81d); }
-      .fn-connect-line { display: block; font-size: clamp(1.5rem, 3vw, 2.5rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; margin: 0.5rem 0 1rem; }
-      .fn-connect .arrow-link { color: var(--lime, #b2f81d); }
-      .fn-date { font-size: 0.75rem; font-weight: 700; color: #666; letter-spacing: 0.02em; }
-      .fn-count { font-weight: 500; opacity: 0.7; }
-      .fn-more-btn {
-        display: block; margin: 1.5rem auto 0; font: inherit; font-weight: 800; font-size: 0.9375rem;
-        letter-spacing: 0.04em; text-transform: uppercase; padding: 0.875rem 2rem;
-        border: 1px solid #111; background: #fff; color: #111; cursor: pointer;
-      }
-      .fn-more-btn:hover { background: #111; color: #fff; }
-      .fn-more-btn[hidden] { display: none; }
-      /* Full-screen note takeover. The close button sits exactly where the site's
-         Menu button does, in the same dark square, so it reads as part of the page. */
-      html.fn-tk-open { overflow: hidden; }
-      .fn-takeover {
-        position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none;
-        margin: 0; padding: 0; border: 0; background: #f4f4f4; color: #111; overflow-y: auto;
-      }
-      .fn-takeover::backdrop { background: #f4f4f4; }
-      .fn-tk-close {
-        position: fixed; top: 0; right: 0; z-index: 2; width: 95px; height: 80px;
-        border: 0; background: #333; color: #fff; cursor: pointer; font: inherit;
-        font-weight: 800; font-size: 0.875rem; letter-spacing: 0.12em; text-transform: uppercase;
-      }
-      .fn-tk-close:focus-visible { outline: 3px solid var(--lime, #b2f81d); outline-offset: -6px; }
-      .fn-tk-inner { max-width: 1100px; margin: 0 auto; padding: 6.5rem 2rem 4rem; }
-      .fn-tk-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0 0 0.75rem; }
-      .fn-tk-meta .status-tag { margin: 0; font-size: 0.6875rem; padding: 0.15rem 0.5rem; }
-      .fn-takeover .fn-tk-title {
-        font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em;
-        text-transform: none; margin: 0 0 0.75rem;
-      }
-      .fn-tk-teaser { font-size: 1.25rem; line-height: 1.5; color: #444; max-width: 50ch; margin: 0 0 2rem; }
-      .fn-tk-body { padding: 0; max-width: none; }
-      .fn-tk-body > p, .fn-tk-body > h3, .fn-tk-body > ul { max-width: 70ch; }
-      .fn-tk-body p { font-size: 1.0625rem; line-height: 1.65; margin: 0 0 1rem; }
-      .fn-tk-body h3 { font-size: 1.25rem; font-weight: 800; margin: 2rem 0 0.5rem; text-transform: none; }
-      .fn-tk-body > img, .fn-tk-hero { width: 100%; height: auto; display: block; margin: 0 0 1.5rem; border: 1px solid #111; }
-      .fn-tk-body .fn-pics { max-width: none; margin: 1rem 0 1.5rem; }
-      .fn-tk-body .fn-pen-frame iframe { height: min(72dvh, 760px); }
-      .fn-tk-nav {
-        display: flex; justify-content: space-between; gap: 1rem; margin-top: 3rem;
-        padding-top: 1.5rem; border-top: 1px solid #111;
-      }
-      .fn-tk-nav button {
-        font: inherit; font-weight: 800; font-size: 0.875rem; letter-spacing: 0.04em; text-transform: uppercase;
-        background: none; border: 0; padding: 0.5rem 0; cursor: pointer; color: #111; text-align: left;
-      }
-      .fn-tk-nav .fn-tk-next { text-align: right; margin-left: auto; }
-      .fn-tk-nav button:hover span { text-decoration: underline; text-underline-offset: 4px; }
-      .fn-tk-nav button[hidden] { display: none; }
-      @media (max-width: 768px) {
-        .fn-tk-close { width: 88px; height: 60px; }
-        .fn-tk-inner { padding: 5rem 1.25rem 3rem; }
-        .fn-tk-teaser { font-size: 1.0625rem; }
-      }
-      @media (max-width: 1100px) { .fn-index { grid-template-columns: repeat(3, 1fr); } }
-      @media (max-width: 800px) {
-        .fn-index { grid-template-columns: repeat(2, 1fr); }
-        details[open] > .fn-face { display: flex; }
-        details[open] > .fn-face .fn-thumb { margin-bottom: 0.875rem; }
-      }
-      @media (max-width: 520px) { .fn-index { grid-template-columns: 1fr; } }
-    </style>
 
     <link rel="canonical" href="https://heathernew.com/field-notes/" />
     <meta property="og:type" content="website" />
@@ -472,7 +52,7 @@
     <meta name="twitter:image:alt" content="A Raspberry Pi wired to a small touchscreen showing a colorful music player, mid-build" />
   </head>
 
-  <body>
+  <body id="field-notes-page">
     <a href="#main-content" class="skip-to-content">Skip to main content</a>
     <header class="site-header">
       <div class="header-content">
@@ -481,21 +61,27 @@
     </header>
 
     <main id="main-content">
-      <header class="page-hero">
-        <div class="hero-title-block">
-          <h1 class="section-title">Field Notes</h1>
-          <p class="subtitle">
+      <header class="ds-page-hero fn-hero">
+        <div class="ds-page-hero__text">
+          <p class="ds-page-hero__eyebrow">Side quests</p>
+          <h1 class="ds-page-hero__title">Field Notes</h1>
+          <p class="ds-page-hero__subtitle">
             I'm often getting new ideas and side quests to prove out ideas, test new tech, and
             experiment. Here are some of those ventures, some ideas are more cooked than others. All
             taught me things I carry forward.
           </p>
         </div>
-        <div class="hero-visual-block">
-          <div id="fn-grid-container"></div>
+        <div class="ds-page-hero__media">
+          <div class="shape-field"></div>
         </div>
       </header>
-
-      <div class="portfolio-section fn-index-section">
+      <div class="ds-page-body">
+        <nav aria-label="Breadcrumb">
+          <ol class="ds-breadcrumb">
+            <li><a href="/">Home</a></li>
+            <li aria-current="page">Field Notes</li>
+          </ol>
+        </nav>
         <div class="fn-index-wrap">
           <div class="fn-filters" role="group" aria-label="Filter Field Notes">
             <button type="button" aria-pressed="true" data-filter="all">All</button>
@@ -1043,11 +629,13 @@
               </nav>
             </article>
           </dialog>
-          <a href="/contact" class="fn-connect">
-            <span class="fn-connect-label">Want to nerd out?</span>
-            <span class="fn-connect-line">These are my side experiments, they satisfy that curious itch.</span>
-            <span class="arrow-link">Get in touch <span>→</span></span>
-          </a>
+          <div class="ds-grid fn-connect-grid">
+            <a id="tile-field-notes-connect" class="ds-tile ds-tone--dark-teal ds-span--full" href="/contact">
+              <span class="ds-tile__meta">Want to nerd out?</span>
+              <h2 class="ds-tile__title">These are my side experiments, they satisfy that curious itch.</h2>
+              <span class="ds-tile__link">Get in touch <span aria-hidden="true">→</span></span>
+            </a>
+          </div>
         </div>
       </div>
     </main>
@@ -1057,6 +645,7 @@
     </div>
 
     <script type="module" src="/src/js/site-core.js"></script>
+    <script type="module" src="/src/js/shape-field.js"></script>
     <script>
       fetch('/data/grace-archive.json')
         .then((res) => res.json())
@@ -1069,102 +658,6 @@
           if (el) el.textContent = 'Days and counting';
         });
 
-      document.addEventListener('DOMContentLoaded', () => {
-        const container = document.getElementById('fn-grid-container');
-        const colors = [
-          '#1BB1A5',
-          '#146068',
-          '#F6B352',
-          '#FF7500',
-          '#B2F81D',
-          '#E0E0E0',
-          '#CCCCCC',
-        ];
-        const sizeScales = [0.15, 0.35, 0.6, 0.9, 1.2];
-        let gridItems = [];
-        const radius = 180;
-        const shapeSize = 35;
-        const gridGap = 30;
-
-        function generateGrid() {
-          container.innerHTML = '';
-          gridItems = [];
-          const parent = container.parentElement;
-          const containerWidth = parent.clientWidth - 40;
-          const containerHeight = parent.clientHeight - 40;
-          const cols = Math.floor(containerWidth / (shapeSize + gridGap));
-          const rows = Math.floor(containerHeight / (shapeSize + gridGap));
-          container.style.width = `${cols * (shapeSize + gridGap)}px`;
-          container.style.height = `${rows * (shapeSize + gridGap)}px`;
-
-          for (let i = 0; i < cols * rows; i++) {
-            const wrapper = document.createElement('div');
-            wrapper.classList.add('fn-shape-wrapper');
-            const shape = document.createElement('div');
-            const isSquare = Math.random() > 0.85;
-            const scaleClass = sizeScales[Math.floor(Math.random() * sizeScales.length)];
-            shape.classList.add('fn-shape', isSquare ? 'square' : 'circle');
-            shape.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-            gsap.set(shape, { scale: scaleClass });
-            wrapper.appendChild(shape);
-            container.appendChild(wrapper);
-            gridItems.push({
-              el: shape,
-              isSquare,
-              baseScale: scaleClass,
-              active: false,
-              cx: 0,
-              cy: 0,
-            });
-          }
-          gridItems.forEach((item) => {
-            const rect = item.el.getBoundingClientRect();
-            item.cx = rect.left + rect.width / 2;
-            item.cy = rect.top + rect.height / 2;
-          });
-        }
-
-        window.addEventListener('resize', () => {
-          clearTimeout(window.resizeTimer);
-          window.resizeTimer = setTimeout(generateGrid, 150);
-        });
-
-        generateGrid();
-
-        window.addEventListener('mousemove', (e) => {
-          gridItems.forEach((item) => {
-            const dx = item.cx - e.clientX;
-            const dy = item.cy - e.clientY;
-            const dist = Math.sqrt(dx * dx + dy * dy);
-            if (dist < radius) {
-              const force = (radius - dist) / radius;
-              gsap.to(item.el, {
-                scale: item.baseScale + force * 1.5,
-                x: -dx * force * 0.4,
-                y: -dy * force * 0.4,
-                rotation: item.isSquare ? force * 90 : force * -45,
-                borderRadius: item.isSquare ? `${force * 50}%` : `${50 - force * 20}%`,
-                duration: 0.4,
-                ease: 'power2.out',
-                overwrite: 'auto',
-              });
-              item.active = true;
-            } else if (item.active) {
-              gsap.to(item.el, {
-                scale: item.baseScale,
-                x: 0,
-                y: 0,
-                rotation: 0,
-                borderRadius: item.isSquare ? '0%' : '50%',
-                duration: 0.8,
-                ease: 'elastic.out(1, 0.4)',
-                overwrite: 'auto',
-              });
-              item.active = false;
-            }
-          });
-        });
-      });
     </script>
 
     <script>
