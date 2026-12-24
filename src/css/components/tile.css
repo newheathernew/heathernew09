@@ -95,3 +95,54 @@ a.ds-image-tile:focus-visible {
   outline: 3px solid var(--text-dark);
   outline-offset: 3px;
 }
+
+/* Tile alignment: content to the top, the vertical middle, or dead center */
+.ds-tile--top {
+  justify-content: flex-start;
+}
+.ds-tile--middle {
+  justify-content: center;
+}
+.ds-tile--center {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Stat tile: a big number in the tile's own ink, a heading and a line */
+.ds-tile--stat {
+  --ds-stat-color: currentColor;
+  justify-content: space-between;
+}
+.ds-tile--stat .ds-stat__number {
+  font-size: clamp(3rem, 6vw, 5rem);
+}
+.ds-tile--stat p {
+  font-size: 0.875rem;
+}
+
+/* Statement: one big unattributed line, no quote marks or author */
+.ds-statement {
+  max-width: 1000px;
+  margin: 0;
+  font-size: clamp(1.125rem, 2.2vw, 1.75rem);
+  font-weight: var(--font-weight-extrabold);
+  line-height: 1.4;
+}
+.ds-statement--small {
+  font-size: 0.9375rem;
+  font-weight: var(--font-weight-bold);
+}
+
+/* Embed tile: holds a live demo (game, CodePen, video player) edge to
+   edge, and clips anything the demo draws past its edges */
+.ds-embed {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 240px;
+  overflow: hidden;
+  background-color: var(--ds-bg, var(--dark-gray));
+  color: var(--ds-ink, var(--text-on-dark));
+}

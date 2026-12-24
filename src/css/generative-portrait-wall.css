@@ -1,0 +1,204 @@
+/* Generative Portrait Wall. Grid, tiles, hero, breadcrumb, facts,
+   statement, process steps, credits and pager are design system components
+   (src/css/components); this file holds only this page's pieces: the block
+   diagram, the driver cards and the portrait gallery. */
+
+body#generative-portrait-wall-page {
+  background-color: var(--surface-page);
+}
+
+.gpw-hero .ds-page-hero__media {
+  min-height: 320px;
+}
+@media (max-width: 767px) {
+  .gpw-hero .ds-page-hero__media {
+    min-height: 220px;
+  }
+}
+
+.gpw-role dd {
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+.gpw-hook {
+  font-size: clamp(1.75rem, 4vw, 3.25rem);
+  line-height: 1.1;
+  letter-spacing: -1px;
+}
+.gpw-measure {
+  max-width: 760px;
+}
+.ds-tile p + p {
+  margin-top: var(--space-4);
+}
+.gpw-caption {
+  margin-top: var(--space-2);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+.gpw-tag {
+  display: inline-block;
+  margin: var(--space-5) 0 var(--space-3);
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--lime);
+  font-size: 0.6875rem;
+  font-weight: var(--font-weight-extrabold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+.gpw-lime {
+  font-weight: var(--font-weight-bold);
+  color: var(--lime);
+}
+
+/* Hardware steps sit inside the grid, so they drop their own outer border */
+.gpw-steps {
+  border: 0;
+}
+
+/* Block diagram: the variable grid the portraits compose into */
+.block-system {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(3, auto);
+  gap: 4px;
+  width: 100%;
+  border: 1px solid var(--border-strong);
+}
+.block {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 80px;
+  padding: 1rem;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-raised);
+}
+.block-label {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.block.filled-teal .block-label,
+.block.filled-lime .block-label,
+.block.filled-yellow .block-label,
+.block.filled-orange .block-label {
+  color: var(--text-dark);
+}
+.block.filled-teal { background: var(--teal); }
+.block.filled-lime { background: var(--lime); }
+.block.filled-yellow { background: var(--yellow); }
+.block.filled-orange { background: var(--orange); }
+.block.filled-dark {
+  background: var(--mid-gray);
+  color: var(--white);
+}
+.block.filled-dark .block-label {
+  color: var(--white);
+}
+.block.span-2 { grid-column: span 2; }
+.block.span-3 { grid-column: span 3; }
+.block.tall { grid-row: span 2; }
+.block-note {
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Driver cards: what people chose, and what the system pulled from */
+.gpw-drivers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  width: 100%;
+  margin: 0;
+  background: var(--border-strong);
+  border: 1px solid var(--border-strong);
+}
+.gpw-drivers > div {
+  padding: 1.25rem;
+  background: var(--surface-raised);
+}
+.gpw-drivers dt {
+  margin-bottom: 0.5rem;
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-link);
+}
+.gpw-drivers dd {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 800;
+}
+.gpw-drivers .gpw-driver--lime {
+  background: var(--lime);
+}
+.gpw-drivers .gpw-driver--lime dt {
+  color: var(--text-dark);
+}
+.gpw-drivers .gpw-driver--wide {
+  grid-column: span 2;
+}
+.gpw-driver-big {
+  font-size: 1.5rem !important;
+}
+
+/* Portrait gallery: three across, then two centered under them */
+.portrait-gallery {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1.5rem;
+  width: 100%;
+}
+.portrait-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  grid-column: span 2;
+}
+.portrait-img:nth-child(4) {
+  grid-column: 2 / span 2;
+}
+.portrait-img:nth-child(5) {
+  grid-column: 4 / span 2;
+}
+@media (max-width: 767px) {
+  .portrait-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+  .portrait-img,
+  .portrait-img:nth-child(4),
+  .portrait-img:nth-child(5) {
+    grid-column: span 1;
+  }
+  /* Phones: the diagram goes two across, and the driver cards too */
+  .block-system {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .block.span-2,
+  .block.span-3 {
+    grid-column: span 1;
+  }
+  .block {
+    min-height: 72px;
+  }
+  .gpw-drivers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* The pager sits under the credits inside the same tile */
+#tile-gpw-credits .ds-pager {
+  margin-top: var(--space-6);
+}

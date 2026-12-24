@@ -26,564 +26,8 @@
     <script type="module" src="/src/js/site-core.js"></script>
     <script type="module" src="/src/js/hero-shapes.js"></script>
     <link rel="stylesheet" href="/src/css/global.css" />
+    <link rel="stylesheet" href="/src/css/generative-portrait-wall.css" />
 
-    <style>
-      :root {
-        --bg: #f4f4f4;
-        /* global.css's shared body/footer rules reference --bg-color
-           specifically (not this page's own --bg) — see
-           built-different.html's session notes on why this must be
-           defined even though this page uses a differently-named
-           variable for its own body rule. */
-        --bg-color: #f4f4f4;
-        --black: #111111;
-        --border: 1px solid var(--black);
-        --gap: 30px;
-      }
-
-      * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-
-      body {
-        background: var(--bg);
-        color: var(--black);
-        font-family: 'Manrope', sans-serif;
-        overflow-x: hidden;
-      }
-
-      /* ─── HERO ─────────────────────────────────────────── */
-      .hero {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        border-bottom: var(--border);
-        width: 100%;
-        max-width: 1800px;
-        margin: 0 auto;
-      }
-
-      .hero-left {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-      }
-      .hero-title-block {
-        padding: 5vw 2vw 3vw;
-      }
-      .hero-meta {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        border-top: var(--border);
-      }
-      .hero-visual-block {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        overflow: hidden;
-        min-height: 560px;
-      }
-
-      .hero-title-block h1 {
-        font-size: clamp(2.5rem, 6vw, 7rem);
-        line-height: 0.85;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: -0.04em;
-      }
-
-      .hero-title-block .subtitle {
-        font-size: clamp(0.9rem, 1.5vw, 1.2rem);
-        font-weight: 600;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        color: var(--dark-teal);
-        margin-top: 1.5rem;
-      }
-
-      .hero-role {
-        padding: 2.5vw;
-        border-right: var(--border);
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        gap: 0.5rem;
-      }
-
-      .hero-role .role-label {
-        font-size: 0.6875rem;
-        font-weight: 700;
-        letter-spacing: 0.15em;
-        text-transform: uppercase;
-        color: var(--dark-teal);
-      }
-
-      .hero-role .role-value {
-        font-size: clamp(1rem, 2vw, 1.4rem);
-        font-weight: 800;
-        text-transform: uppercase;
-      }
-
-      .hero-hook {
-        padding: 2.5vw;
-        display: flex;
-        align-items: center;
-      }
-
-      .hero-hook blockquote {
-        font-size: clamp(1.1rem, 2.5vw, 1.8rem);
-        font-weight: 700;
-        line-height: 1.2;
-        font-style: italic;
-      }
-
-      /* ─── SECTION BASE ──────────────────────────────────── */
-      /* Mirrors roller-derby: main.portfolio-section centres a width-capped
-         column and carries the page gutter, the column holds the content. */
-      main#main-content {
-        padding: 4rem 2vw 8rem;
-        display: flex;
-        justify-content: center;
-      }
-      .page-wrapper {
-        max-width: 1400px;
-        width: 100%;
-      }
-
-      .section {
-        border-bottom: var(--border);
-        /* the outer main supplies the page gutter; this is the tile-level
-           padding, matching roller-derby's 2.5rem inside each b-tile */
-        padding: 5vw 2.5rem;
-      }
-
-      .section-label {
-        font-size: 0.6875rem;
-        font-weight: 700;
-        letter-spacing: 0.2em;
-        text-transform: uppercase;
-        color: var(--dark-teal);
-        margin-bottom: 1rem;
-      }
-
-      .section h2 {
-        font-size: clamp(1.8rem, 5vw, 4rem);
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: -0.03em;
-        line-height: 0.9;
-        margin-bottom: 2rem;
-      }
-
-      .section p {
-        font-size: clamp(0.95rem, 1.5vw, 1.1rem);
-        line-height: 1.7;
-        max-width: 70ch;
-      }
-
-      .section p + p {
-        margin-top: 1rem;
-      }
-
-      /* ─── GRID LAYOUTS ──────────────────────────────────── */
-      .grid-2 {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: var(--gap);
-        align-items: start;
-      }
-
-      .grid-3 {
-        display: grid;
-        grid-template-columns: 1fr 1fr 1fr;
-        gap: var(--gap);
-      }
-
-      /* ─── BLOCK SYSTEM ──────────────────────────────────── */
-      /* The portrait wall's logic blocks, used as visual design elements */
-      .block-system {
-        display: grid;
-        grid-template-columns: repeat(6, 1fr);
-        grid-template-rows: repeat(3, auto);
-        gap: 4px;
-        margin: 2rem 0;
-        border: var(--border);
-      }
-
-      .block {
-        border: var(--border);
-        padding: 1rem;
-        position: relative;
-        min-height: 80px;
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-end;
-      }
-
-      .block-label {
-        font-size: 0.625rem;
-        font-weight: 700;
-        letter-spacing: 0.15em;
-        text-transform: uppercase;
-        color: var(--mid-gray);
-        position: absolute;
-        top: 0.5rem;
-        left: 0.5rem;
-      }
-
-      /* Labels on the bright blocks use the dark text color; grey fades into them. */
-      .block.filled-teal .block-label,
-      .block.filled-lime .block-label,
-      .block.filled-yellow .block-label,
-      .block.filled-orange .block-label {
-        color: var(--text-dark);
-      }
-
-      .block.filled-teal {
-        background: var(--teal);
-      }
-      .block.filled-lime {
-        background: var(--lime);
-      }
-      .block.filled-yellow {
-        background: var(--yellow);
-      }
-      .block.filled-orange {
-        background: var(--orange);
-      }
-      .block.filled-dark {
-        background: #666666;
-        color: var(--bg);
-      }
-
-      .block.span-2 {
-        grid-column: span 2;
-      }
-      .block.span-3 {
-        grid-column: span 3;
-      }
-      .block.tall {
-        grid-row: span 2;
-      }
-
-      .block-note {
-        font-size: 0.75rem;
-        font-weight: 600;
-        line-height: 1.3;
-      }
-
-      /* ─── HARDWARE FLOW ─────────────────────────────────── */
-      .hardware-flow {
-        display: grid;
-        grid-template-columns: 1fr auto 1fr auto 1fr;
-        gap: 0;
-        align-items: center;
-        margin: 2.5rem 0;
-        border: var(--border);
-      }
-
-      .hw-step {
-        padding: 2rem 1.5rem;
-        border-right: var(--border);
-      }
-
-      .hw-step:last-child {
-        border-right: none;
-      }
-
-      .hw-arrow {
-        padding: 0 1rem;
-        font-size: 1.5rem;
-        color: var(--teal);
-        font-weight: 800;
-      }
-
-      .hw-num {
-        font-size: 0.625rem;
-        font-weight: 700;
-        letter-spacing: 0.2em;
-        text-transform: uppercase;
-        color: var(--dark-teal);
-        margin-bottom: 0.5rem;
-      }
-
-      .hw-title {
-        font-size: 1.125rem;
-        font-weight: 800;
-        text-transform: uppercase;
-        margin-bottom: 0.5rem;
-      }
-
-      .hw-spec {
-        font-size: 0.8125rem;
-        color: #555;
-        line-height: 1.5;
-      }
-
-      /* ─── COMPLIANCE CALLOUT ────────────────────────────── */
-      .compliance-block {
-        background: var(--black);
-        color: var(--bg);
-        padding: 3vw;
-        margin: 2rem 0 0;
-      }
-
-      .compliance-block h3 {
-        font-size: clamp(1.5rem, 4vw, 3rem);
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: -0.02em;
-        margin-bottom: 1rem;
-      }
-
-      .compliance-block p {
-        font-size: clamp(0.9rem, 1.5vw, 1.05rem);
-        line-height: 1.7;
-        max-width: 65ch;
-        color: var(--light-gray);
-      }
-
-      .compliance-split {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 2rem;
-        align-items: center;
-      }
-
-      @media (max-width: 600px) {
-        .compliance-split {
-          grid-template-columns: 1fr;
-        }
-      }
-
-      .compliance-tag {
-        display: inline-block;
-        background: var(--lime);
-        color: var(--black);
-        font-size: 0.625rem;
-        font-weight: 700;
-        letter-spacing: 0.15em;
-        text-transform: uppercase;
-        padding: 0.25rem 0.6rem;
-        margin-bottom: 1rem;
-      }
-
-      /* ─── BRAND ATTRIBUTES ──────────────────────────────── */
-      .attributes-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr 1fr;
-        gap: 0;
-        border: var(--border);
-        margin: 2rem 0;
-      }
-
-      .attribute-card {
-        padding: 2rem 1.5rem;
-        border-right: var(--border);
-      }
-
-      .attribute-card:last-child {
-        border-right: none;
-      }
-
-      .attribute-card h3 {
-        font-size: clamp(1.2rem, 3vw, 2rem);
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: -0.02em;
-        margin-bottom: 0.75rem;
-      }
-
-      .attribute-card p {
-        font-size: 0.875rem;
-        line-height: 1.6;
-        color: #444;
-      }
-
-      /* ─── RESULTS / PORTRAIT GALLERY ────────────────────── */
-      .portrait-gallery {
-        display: grid;
-        grid-template-columns: repeat(6, 1fr);
-        gap: 1.5rem;
-        margin: 2rem 0;
-      }
-
-      .portrait-img {
-        width: 100%;
-        aspect-ratio: 3 / 4;
-        object-fit: cover;
-        display: block;
-        grid-column: span 2;
-      }
-      .portrait-img:nth-child(4) {
-        grid-column: 2 / span 2;
-      }
-      .portrait-img:nth-child(5) {
-        grid-column: 4 / span 2;
-      }
-      .portrait-placeholder {
-        background: var(--light-gray);
-        aspect-ratio: 9 / 16;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 0.6875rem;
-        font-weight: 700;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        color: var(--mid-gray);
-      }
-
-      .portrait-placeholder.tall {
-        grid-row: span 2;
-        aspect-ratio: auto;
-      }
-
-      /* ─── BUILT SERIES (links year one to year two) ───────── */
-      .built-series { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid #111; margin-top: 3rem; }
-      .built-series a { padding: 1.5rem 2rem; text-decoration: none; color: inherit; font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em; }
-      .built-series a span { display: block; font-size: 0.6875rem; letter-spacing: 0.15em; color: var(--dark-teal); margin-bottom: 0.35rem; }
-      .built-series .current { background: #e5e5e5; border-right: 1px solid #111; }
-      .built-series a:hover { background: #b2f81d; }
-      @media (max-width: 700px) { .built-series { grid-template-columns: 1fr; } .built-series .current { border-right: none; border-bottom: 1px solid #111; } }
-
-      /* ─── CREDITS ───────────────────────────────────────── */
-      .credits-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: var(--gap);
-        margin-top: 2rem;
-      }
-
-      .credits-grid h4 {
-        font-size: 0.6875rem;
-        font-weight: 700;
-        letter-spacing: 0.15em;
-        text-transform: uppercase;
-        color: var(--dark-teal);
-        margin-bottom: 1rem;
-      }
-
-      .credits-grid ul {
-        list-style: none;
-      }
-
-      .credits-grid li {
-        font-size: 0.875rem;
-        line-height: 1.8;
-        border-bottom: 1px solid var(--light-gray);
-        padding-bottom: 0.25rem;
-      }
-
-      .credits-grid li strong {
-        display: block;
-        font-size: 0.75rem;
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
-        color: var(--dark-teal);
-      }
-
-      .heather-credit {
-      }
-
-      .asset-disclosure {
-        font-size: 0.8125rem !important;
-        color: var(--text-grey);
-        margin-top: 2rem;
-        line-height: 1.6;
-        text-align: center;
-        width: 100%;
-        max-width: none !important;
-        border-top: none !important;
-        padding-top: 0 !important;
-      }
-
-      /* ─── RESPONSIVE ────────────────────────────────────── */
-      @media (max-width: 768px) {
-        .hero-visual-block {
-          order: -1;
-          height: 360px;
-        }
-        .hero-meta {
-          grid-template-columns: 1fr;
-        }
-      }
-      @media (max-width: 600px) {
-        .brand-split {
-          grid-template-columns: 1fr !important;
-        }
-      }
-
-      @media (max-width: 900px) {
-        .hero {
-          grid-template-columns: 1fr;
-        }
-        .hero-visual-block {
-          min-height: 0;
-          height: 300px;
-        }
-        .hero-role {
-          border-right: none;
-          border-bottom: var(--border);
-        }
-        .grid-2 {
-          grid-template-columns: 1fr;
-        }
-        .grid-3 {
-          grid-template-columns: 1fr;
-        }
-        .hardware-flow {
-          grid-template-columns: 1fr;
-        }
-        .hw-arrow {
-          display: none;
-        }
-        .hw-step {
-          border-right: none;
-          border-bottom: var(--border);
-        }
-        .attributes-grid {
-          grid-template-columns: 1fr;
-        }
-        .attribute-card {
-          border-right: none;
-          border-bottom: var(--border);
-        }
-        .portrait-gallery {
-          grid-template-columns: repeat(4, 1fr);
-        }
-        .portrait-img,
-        .portrait-img:nth-child(4),
-        .portrait-img:nth-child(5) {
-          grid-column: span 2;
-        }
-        .credits-grid {
-          grid-template-columns: 1fr;
-        }
-        .block-system {
-          grid-template-columns: repeat(3, 1fr);
-        }
-      }
-
-      @media (max-width: 768px) {
-        .portrait-gallery {
-          grid-template-columns: repeat(2, 1fr);
-        }
-        .portrait-img,
-        .portrait-img:nth-child(4),
-        .portrait-img:nth-child(5) {
-          grid-column: span 1;
-        }
-        .block-system {
-          grid-template-columns: repeat(2, 1fr);
-        }
-        .block.span-2,
-        .block.span-3 {
-          grid-column: span 1;
-        }
-      }
-    </style>
 
     <link rel="canonical" href="https://heathernew.com/work/generative-portrait-wall" />
     <meta property="og:type" content="website" />
@@ -619,43 +63,34 @@
     </header>
 
     <main id="main-content">
-      <div class="page-wrapper">
-        <!-- HERO -->
-        <section id="tile-gpw-intro" class="hero" aria-label="Project title">
-          <div class="hero-left">
-            <div class="hero-title-block">
-              <h1>Generative<br />Portrait Wall</h1>
-              <p class="subtitle">Algorithmic Art Direction &amp; Event Technology, MERGE</p>
-            </div>
-            <div class="hero-meta">
-              <div class="hero-role">
-                <span class="role-label">My Role</span>
-                <span class="role-value">UX/UI Designer<br />+ Developer</span>
-              </div>
-              <div class="hero-hook">
-                <blockquote>"We turned a survey<br />into a work of art."</blockquote>
-              </div>
-            </div>
-          </div>
-          <div class="hero-visual-block">
-            <div class="hero-shapes" data-shapes="portrait"></div>
-          </div>
-        </section>
+      <header class="ds-page-hero gpw-hero">
+        <div class="ds-page-hero__text">
+          <h1 class="ds-page-hero__title">Generative<br />Portrait Wall</h1>
+          <p class="ds-page-hero__subtitle">Algorithmic Art Direction &amp; Event Technology, MERGE</p>
+        </div>
+        <div class="ds-page-hero__media" aria-hidden="true">
+          <div class="hero-shapes" data-shapes="portrait"></div>
+        </div>
+      </header>
 
-        <!-- SECTION 1: ALGORITHMIC DESIGN -->
-        <!-- Breadcrumb placeholder: Heather is choosing the final design. -->
-        <nav class="breadcrumb-cell" aria-label="Breadcrumb">
-          <ol>
-            <li><a href="/">Home</a></li>
-            <li><a href="/work/">Work</a></li>
-            <li aria-current="page">Generative Portrait Wall</li>
-          </ol>
-        </nav>
-        <section id="tile-gpw-algo-design" class="section" aria-labelledby="algo-heading">
-          <p class="section-label">01 / The Algorithmic Design</p>
-          <div class="grid-2">
+      <div class="ds-page-body">
+        <load src="../src/partials/components/breadcrumb.html" section="Work" section_href="/work/" title="Generative Portrait Wall" />
+        <div class="ds-grid">
+          <!-- What used to sit in the hero: my role and the one-line hook -->
+          <div id="tile-gpw-role" class="ds-tile ds-tone--dark-teal ds-span--quarter ds-tile--middle">
+            <dl class="ds-facts gpw-role">
+              <div><dt>My Role</dt><dd>UX/UI Designer<br />+ Developer</dd></div>
+            </dl>
+          </div>
+          <div id="tile-gpw-intro" class="ds-tile ds-tone--yellow ds-span--three-quarter ds-tile--middle">
+            <p class="ds-statement gpw-hook">“We turned a survey into a work of art.”</p>
+          </div>
+
+          <!-- The algorithmic design -->
+          <article id="tile-gpw-algo-design" class="ds-tile ds-tone--white ds-span--half ds-tile--top">
             <div>
-              <h2 id="algo-heading">Automating the Art Director</h2>
+              <span class="ds-tile__meta">The Algorithmic Design</span>
+              <h2 class="ds-tile__title">Automating the Art Director</h2>
               <p>
                 It started as a side project. MERGE's rebrand paired the tagline "Built Different" with three gridded faces, and I wanted to make my own from things that resonated with me. I worked out the framing in Figma, picked a grid, then coded the grid to match. The result composes each portrait in real time, mapping every answer to a tagged image, formatted for an 85-inch 4K display.
               </p>
@@ -663,121 +98,69 @@
                 When I showed it to my manager, Dan Boehne, he wanted everyone to be able to make their own. So in my spare time I added a short quiz of personal questions, since MERGE is about personalization, and a webcam: after the quiz there's a countdown, you pose, and your photo becomes the background with the gridded images over it.
               </p>
             </div>
-
-            <!-- Block System Diagram -->
-            <div id="tile-gpw-block-diagram">
-              <div
-                class="block-system"
-                role="img"
-                aria-label="Variable grid layout diagram showing Blocks A through H"
-              >
-                <div class="block span-2 tall filled-teal">
-                  <span class="block-label">Block A</span>
-                  <span class="block-note">Anchor portrait</span>
-                </div>
-                <div class="block filled-lime">
-                  <span class="block-label">Block B</span>
-                </div>
-                <div class="block filled-yellow">
-                  <span class="block-label">Block D</span>
-                </div>
-                <div class="block span-2 filled-dark">
-                  <span class="block-label">Block E</span>
-                  <span class="block-note">Dominant trait weight</span>
-                </div>
-                <div class="block">
-                  <span class="block-label">Block B</span>
-                </div>
-                <div class="block filled-orange">
-                  <span class="block-label">Block D</span>
-                </div>
-                <div class="block span-3 filled-lime">
-                  <span class="block-label">Block G</span>
-                  <span class="block-note">Dominant trait anchor</span>
-                </div>
-                <div class="block span-2 filled-teal">
-                  <span class="block-label">Block H</span>
-                </div>
-                <div class="block">
-                  <span class="block-label">Block H</span>
-                </div>
-              </div>
-              <p style="font-size: 0.75rem; color: var(--text-grey); margin-top: 0.5rem">
-                Grid logic: Blocks A-H compose dynamically based on psychographic input
-              </p>
+          </article>
+          <figure id="tile-gpw-block-diagram" class="ds-tile ds-tone--light-gray ds-span--half ds-tile--middle">
+            <div class="block-system" role="img" aria-label="Variable grid layout diagram showing Blocks A through H">
+              <div class="block span-2 tall filled-teal"><span class="block-label">Block A</span><span class="block-note">Anchor portrait</span></div>
+              <div class="block filled-lime"><span class="block-label">Block B</span></div>
+              <div class="block filled-yellow"><span class="block-label">Block D</span></div>
+              <div class="block span-2 filled-dark"><span class="block-label">Block E</span><span class="block-note">Dominant trait weight</span></div>
+              <div class="block"><span class="block-label">Block B</span></div>
+              <div class="block filled-orange"><span class="block-label">Block D</span></div>
+              <div class="block span-3 filled-lime"><span class="block-label">Block G</span><span class="block-note">Dominant trait anchor</span></div>
+              <div class="block span-2 filled-teal"><span class="block-label">Block H</span></div>
+              <div class="block"><span class="block-label">Block H</span></div>
             </div>
-          </div>
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem">
-            <figure id="tile-gpw-grid-wireframe" style="margin: 0">
-              <img
-                src="/assets/merge/gpw-grid-wireframe.webp"
-                alt="Grid layout, wireframe state"
-                style="width: 100%; display: block"
-              />
-              <figcaption style="font-size: 0.6875rem; color: var(--text-grey); margin-top: 0.4rem">
-                Wireframe
-              </figcaption>
-            </figure>
-            <figure id="tile-gpw-wall-reveal" style="margin: 0">
-              <img
-                src="/assets/merge/gpw-wall-reveal.webp"
-                alt="The portrait wall, full reveal at the event"
-                style="width: 100%; display: block"
-              />
-              <figcaption style="font-size: 0.6875rem; color: var(--text-grey); margin-top: 0.4rem">
-                At Scale
-              </figcaption>
-            </figure>
-          </div>
-        </section>
+            <figcaption class="gpw-caption">Grid logic: Blocks A to H compose dynamically based on psychographic input</figcaption>
+          </figure>
+          <figure id="tile-gpw-grid-wireframe" class="ds-image-tile ds-image-tile--on-color ds-tone--white ds-span--half">
+            <img src="/assets/merge/gpw-grid-wireframe.webp" alt="Grid layout, wireframe state" />
+            <figcaption class="ds-image-tile__caption">Wireframe</figcaption>
+          </figure>
+          <figure id="tile-gpw-wall-reveal" class="ds-image-tile ds-image-tile--on-color ds-tone--white ds-span--half">
+            <img src="/assets/merge/gpw-wall-reveal.webp" alt="The portrait wall, full reveal at the event" />
+            <figcaption class="ds-image-tile__caption">At Scale</figcaption>
+          </figure>
 
-        <!-- SECTION 2: HARDWARE ECOSYSTEM -->
-        <section id="tile-gpw-hardware-ecosystem" class="section" aria-labelledby="hw-heading">
-          <p class="section-label">02 / The Hardware Ecosystem</p>
-          <h2 id="hw-heading">Orchestrating the Stack</h2>
-          <p>
-            Dan pitched it to the BUILT 2025 marketing team, who loved it. I scaled it up for the event and worked with a vendor to run it as a photo booth on site, across three pieces of hardware: an input console, an auto-framing camera and a large-format display.
-          </p>
-
-          <div
-            id="tile-gpw-hardware-flow"
-            class="hardware-flow"
-            role="img"
-            aria-label="Hardware flow: touchscreen input to camera processing to portrait display"
-          >
-            <div class="hw-step">
-              <p class="hw-num">Step 01 / Input</p>
-              <p class="hw-title">43" Touchscreen</p>
-              <p class="hw-spec">
-                Landscape orientation<br />Five psychographic questions<br />Audio output enabled
-              </p>
-            </div>
-            <div class="hw-arrow" aria-hidden="true">&rarr;</div>
-            <div class="hw-step">
-              <p class="hw-num">Step 02 / Processing</p>
-              <p class="hw-title">Dell WB7022 Camera</p>
-              <p class="hw-spec">
-                Auto-framing, portrait mode<br />65-90° field of view<br />Round housing, rotated
-                90°
-              </p>
-            </div>
-            <div class="hw-arrow" aria-hidden="true">&rarr;</div>
-            <div class="hw-step">
-              <p class="hw-num">Step 03 / Output</p>
-              <p class="hw-title">85" Portrait Display</p>
-              <p class="hw-spec">
-                4K resolution<br />74.1" × 41.7" active area<br />Unique collage, every time
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <!-- SECTION 3: PSYCHOGRAPHIC INPUT -->
-        <section id="tile-gpw-psych-input" class="section" aria-labelledby="psych-heading">
-          <p class="section-label">03 / From Data to Visuals</p>
-          <div class="grid-2">
+          <!-- The hardware ecosystem -->
+          <article id="tile-gpw-hardware-ecosystem" class="ds-tile ds-tone--dark-teal ds-span--full">
             <div>
-              <h2 id="psych-heading">The Experience Wasn't Random</h2>
+              <span class="ds-tile__meta">The Hardware Ecosystem</span>
+              <h2 class="ds-tile__title">Orchestrating the Stack</h2>
+              <p class="gpw-measure">
+                Dan pitched it to the BUILT 2025 marketing team, who loved it. I scaled it up for the event and worked with a vendor to run it as a photo booth on site, across three pieces of hardware: an input console, an auto-framing camera and a large-format display.
+              </p>
+            </div>
+          </article>
+          <div id="tile-gpw-hardware-flow" class="ds-process-steps ds-span--full gpw-steps" aria-label="Hardware flow: touchscreen input to camera processing to portrait display">
+            <article class="ds-tile ds-tone--white">
+              <div>
+                <span class="ds-tile__meta">Step 01 / Input</span>
+                <h3 class="ds-tile__title">43" Touchscreen</h3>
+                <p>Landscape orientation<br />Five psychographic questions<br />Audio output enabled</p>
+              </div>
+            </article>
+            <article class="ds-tile ds-tone--light-gray">
+              <div>
+                <span class="ds-tile__meta">Step 02 / Processing</span>
+                <h3 class="ds-tile__title">Dell WB7022 Camera</h3>
+                <p>Auto-framing, portrait mode<br />65-90° field of view<br />Round housing, rotated 90°</p>
+              </div>
+            </article>
+            <article class="ds-tile ds-tone--white">
+              <div>
+                <span class="ds-tile__meta">Step 03 / Output</span>
+                <h3 class="ds-tile__title">85" Portrait Display</h3>
+                <p>4K resolution<br />74.1" × 41.7" active area<br />Unique collage, every time</p>
+              </div>
+            </article>
+          </div>
+
+          <!-- From data to visuals -->
+          <article id="tile-gpw-psych-input" class="ds-tile ds-tone--white ds-span--half ds-tile--top">
+            <div>
+              <span class="ds-tile__meta">From Data to Visuals</span>
+              <h2 class="ds-tile__title">The Experience Wasn't Random</h2>
               <p>
                 We asked users to self-identify their drivers: Deep Sleep. Adventure. Nature. The
                 system then pulled from a library of 96 curated assets to visually represent their
@@ -788,289 +171,135 @@
                 inevitable.
               </p>
             </div>
-            <div id="tile-gpw-driver-cards" class="grid-3" style="align-content: start">
-              <div style="border: var(--border); padding: 1.25rem">
-                <p
-                  style="
-                    font-size: 0.625rem;
-                    font-weight: 700;
-                    letter-spacing: 0.15em;
-                    text-transform: uppercase;
-                    color: var(--dark-teal);
-                    margin-bottom: 0.5rem;
-                  "
-                >
-                  Driver
-                </p>
-                <p style="font-weight: 800; font-size: 1.125rem">Wellness</p>
-              </div>
-              <div style="border: var(--border); padding: 1.25rem">
-                <p
-                  style="
-                    font-size: 0.625rem;
-                    font-weight: 700;
-                    letter-spacing: 0.15em;
-                    text-transform: uppercase;
-                    color: var(--dark-teal);
-                    margin-bottom: 0.5rem;
-                  "
-                >
-                  Driver
-                </p>
-                <p style="font-weight: 800; font-size: 1.125rem">Happiness</p>
-              </div>
-              <div style="border: var(--border); padding: 1.25rem">
-                <p
-                  style="
-                    font-size: 0.625rem;
-                    font-weight: 700;
-                    letter-spacing: 0.15em;
-                    text-transform: uppercase;
-                    color: var(--dark-teal);
-                    margin-bottom: 0.5rem;
-                  "
-                >
-                  Driver
-                </p>
-                <p style="font-weight: 800; font-size: 1.125rem">Inspiration</p>
-              </div>
-              <div style="border: var(--border); padding: 1.25rem; background: var(--lime)">
-                <p
-                  style="
-                    font-size: 0.625rem;
-                    font-weight: 700;
-                    letter-spacing: 0.15em;
-                    text-transform: uppercase;
-                    margin-bottom: 0.5rem;
-                  "
-                >
-                  Assets
-                </p>
-                <p style="font-weight: 800; font-size: 1.5rem">96</p>
-              </div>
-              <div style="border: var(--border); padding: 1.25rem; grid-column: span 2">
-                <p
-                  style="
-                    font-size: 0.625rem;
-                    font-weight: 700;
-                    letter-spacing: 0.15em;
-                    text-transform: uppercase;
-                    margin-bottom: 0.5rem;
-                  "
-                >
-                  Output
-                </p>
-                <p style="font-weight: 800; font-size: 1.125rem">Unique portrait</p>
-              </div>
-            </div>
+          </article>
+          <div id="tile-gpw-driver-cards" class="ds-tile ds-tone--light-gray ds-span--half ds-tile--middle">
+            <dl class="gpw-drivers">
+              <div><dt>Driver</dt><dd>Wellness</dd></div>
+              <div><dt>Driver</dt><dd>Happiness</dd></div>
+              <div><dt>Driver</dt><dd>Inspiration</dd></div>
+              <div class="gpw-driver--lime"><dt>Assets</dt><dd class="gpw-driver-big">96</dd></div>
+              <div class="gpw-driver--wide"><dt>Output</dt><dd>Unique portrait</dd></div>
+            </dl>
           </div>
-        </section>
 
-        <!-- SECTION 4: SECURITY BY DESIGN -->
-        <section id="tile-gpw-security" class="section" aria-labelledby="security-heading">
-          <p class="section-label">04 / Security by Design</p>
-          <h2 id="security-heading">Enterprise Maturity</h2>
-          <p>This is the part most creative technologists don't think about. I do.</p>
-
-          <div id="tile-gpw-compliance-block" class="compliance-block">
-            <div class="compliance-split">
-              <div>
-                <span class="compliance-tag">HIPAA / HiTrust Compliant</span>
-                <h3>No Direct Attachments.<br />Ever.</h3>
-                <p>
-                  In the healthcare space, data privacy is paramount. I architected the email
-                  delivery system to use expiring download links rather than direct image
-                  attachments, ensuring user data was never at risk, and the system met HiTrust
-                  compliance requirements from day one.
-                </p>
-                <p style="margin-top: 1rem; color: var(--lime); font-weight: 700">
-                  Links expire after two weeks. User data stays protected. Always.
-                </p>
-              </div>
-              <img
-                src="/assets/merge/gpw-email.webp"
-                alt="HIPAA-compliant expiring email delivery system"
-                style="width: 100%; display: block"
-              />
-            </div>
-          </div>
-        </section>
-
-        <!-- SECTION 5: BRAND TRANSLATION -->
-        <section id="tile-gpw-brand-translation" class="section" aria-labelledby="brand-heading">
-          <p class="section-label">05 / Brand Translation</p>
-          <div
-            class="brand-split"
-            style="
-              display: grid;
-              grid-template-columns: 60fr 40fr;
-              gap: 2rem;
-              align-items: start;
-              margin-bottom: 2rem;
-            "
-          >
+          <!-- Security by design -->
+          <article id="tile-gpw-security" class="ds-tile ds-tone--dark-teal ds-span--half ds-tile--top">
             <div>
-              <h2 id="brand-heading">User-Generated.<br />Still On Brand.</h2>
+              <span class="ds-tile__meta">Security by Design</span>
+              <h2 class="ds-tile__title">Enterprise Maturity</h2>
+              <p>This is the part most creative technologists don't think about. I do.</p>
+              <span class="gpw-tag">HIPAA / HiTrust Compliant</span>
+              <h3>No Direct Attachments. Ever.</h3>
+              <p>
+                In the healthcare space, data privacy is paramount. I architected the email
+                delivery system to use expiring download links rather than direct image
+                attachments, ensuring user data was never at risk, and the system met HiTrust
+                compliance requirements from day one.
+              </p>
+              <p class="gpw-lime">Links expire after two weeks. User data stays protected. Always.</p>
+            </div>
+          </article>
+          <figure id="tile-gpw-compliance-block" class="ds-image-tile ds-image-tile--on-color ds-tone--dark-gray ds-span--half">
+            <img src="/assets/merge/gpw-email.webp" alt="HIPAA-compliant expiring email delivery system" />
+          </figure>
+
+          <!-- Brand translation -->
+          <article id="tile-gpw-brand-translation" class="ds-tile ds-tone--white ds-span--half ds-tile--top">
+            <div>
+              <span class="ds-tile__meta">Brand Translation</span>
+              <h2 class="ds-tile__title">User-Generated.<br />Still On Brand.</h2>
               <p>
                 The challenge: how do you make user-generated content look on-brand? By building a strict visual framework around the agency's core attributes, so even user-created collages felt like polished agency marketing material. MERGE's brand pairs two words with a plus, like Science + Soul, so every portrait gets a pair of its own. Mine is Curious + Creative.
               </p>
             </div>
-            <img
-              id="tile-gpw-booth-wide"
-              src="/assets/merge/gpw-booth-wide.webp"
-              alt="The MERGE Gen Portrait booth at the event"
-              style="width: 100%; display: block"
-            />
+          </article>
+          <div id="tile-gpw-booth-wide" class="ds-image-tile ds-span--half">
+            <img src="/assets/merge/gpw-booth-wide.webp" alt="The MERGE Gen Portrait booth at the event" />
           </div>
-
-          <div id="tile-gpw-attributes" class="attributes-grid">
-            <div class="attribute-card">
+          <article class="ds-tile ds-tone--white ds-span--quarter ds-tile--top" id="tile-gpw-attributes">
+            <div>
               <h3>Curious</h3>
-              <p>
-                Questions designed to surface personality, not demographics. The system rewards
-                honest answers with surprising results.
-              </p>
+              <p>Questions designed to surface personality, not demographics. The system rewards honest answers with surprising results.</p>
             </div>
-            <div class="attribute-card" style="background: var(--teal); color: var(--text-dark)">
+          </article>
+          <article class="ds-tile ds-tone--teal ds-span--quarter ds-tile--top">
+            <div>
               <h3>Transformative</h3>
-              <p style="color: inherit">
-                A standard event survey becomes a mirror of your internal state. Data becomes art.
-                Instantly.
-              </p>
+              <p>A standard event survey becomes a mirror of your internal state. Data becomes art. Instantly.</p>
             </div>
-            <div class="attribute-card">
+          </article>
+          <article class="ds-tile ds-tone--white ds-span--quarter ds-tile--top">
+            <div>
               <h3>Genuine</h3>
+              <p>No two portraits are the same. The system generates from real input, the result feels personal because it is.</p>
+            </div>
+          </article>
+          <div id="tile-gpw-kiosk-photos" class="ds-image-tile ds-span--quarter">
+            <img src="/assets/merge/gpw-touchscreen-kiosk.webp" alt="43-inch touchscreen survey console" />
+          </div>
+
+          <!-- Results -->
+          <article id="tile-gpw-results" class="ds-tile ds-tone--lime ds-span--half">
+            <div>
+              <span class="ds-tile__meta">Results</span>
+              <h2 class="ds-tile__title">The Wall in Action</h2>
               <p>
-                No two portraits are the same. The system generates from real input, the result
-                feels personal because it is.
+                Each portrait generated in real time, unique to the person who walked up. A side project that became an event experience, and a clear example of what MERGE means by storytelling + technology.
               </p>
             </div>
+          </article>
+          <div class="ds-image-tile ds-span--half">
+            <img src="/assets/merge/gpw-touchscreen-kiosk-1.webp" alt="Touchscreen kiosk in use at the event" />
           </div>
-        </section>
+          <div id="tile-gpw-portrait-gallery" class="ds-tile ds-tone--white ds-span--full" aria-label="Generated portrait wall results">
+            <div class="portrait-gallery">
+              <img src="/assets/merge/gpw-portrait-01.webp" alt="Generated portrait, attendee 01" class="portrait-img" />
+              <img src="/assets/merge/gpw-portrait-01-1.webp" alt="Generated portrait, attendee 02" class="portrait-img" />
+              <img src="/assets/merge/gpw-portrait-01-2.webp" alt="Generated portrait, attendee 03" class="portrait-img" />
+              <img src="/assets/merge/gpw-portrait-01-3.webp" alt="Generated portrait, attendee 04" class="portrait-img" />
+              <img src="/assets/merge/gpw-portrait-01-4.webp" alt="Generated portrait, attendee 05" class="portrait-img" />
+            </div>
+          </div>
 
-        <!-- RESULTS: PORTRAIT GALLERY -->
-        <div
-          id="tile-gpw-kiosk-photos"
-          style="
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1rem;
-            padding: 3vw 2vw;
-            border-bottom: var(--border);
-          "
-        >
-          <img
-            src="/assets/merge/gpw-touchscreen-kiosk.webp"
-            alt="43-inch touchscreen survey console"
-            style="width: 100%; display: block"
-          />
-          <img
-            src="/assets/merge/gpw-touchscreen-kiosk-1.webp"
-            alt="Touchscreen kiosk in use at the event"
-            style="width: 100%; display: block"
-          />
+          <!-- Credits -->
+          <div id="tile-gpw-credits" class="ds-tile ds-tone--white ds-span--full">
+            <span class="ds-tile__meta">Credits</span>
+            <div class="ds-credits">
+              <div class="ds-credits__columns">
+                <div class="ds-credits__group">
+                  <ul class="ds-list">
+                    <li><strong>UX/UI Designer + Developer:</strong> Heather New</li>
+                    <li><strong>Project Manager:</strong> Jess Bonfig</li>
+                    <li><strong>Copywriter:</strong> Allison Martin</li>
+                    <li><strong>Creative / Photography:</strong> Jeff Schroer</li>
+                  </ul>
+                </div>
+                <div class="ds-credits__group">
+                  <ul class="ds-list">
+                    <li><strong>Studio Director:</strong> Dan Boehne</li>
+                    <li><strong>Print Manager:</strong> Casey Luttrell</li>
+                    <li><strong>Retoucher:</strong> Rob Tucker</li>
+                    <li><strong>Tech Ops Support:</strong> Nicole Rastall</li>
+                  </ul>
+                </div>
+              </div>
+              <p id="tile-gpw-disclosure" class="ds-credits__disclosure">
+                All photos, videos, and assets have individual credits due to a variety of contributors.
+                Please request additional info for IP and usage rights by emailing
+                <a href="mailto:contact@heathernew.com">contact@heathernew.com</a>
+              </p>
+            </div>
+            <load
+              src="../src/partials/components/project-pager.html"
+              prev_href="/work/"
+              prev_label="← All work"
+              prev_title="Work"
+              next_href="/work/built-26"
+              next_label="Year two · BUILT 2026 →"
+              next_title="Scan Station Alpha"
+            />
+          </div>
         </div>
-
-        <section id="tile-gpw-results" class="section" aria-labelledby="results-heading">
-          <p class="section-label">06 / Results</p>
-          <h2 id="results-heading">The Wall in Action</h2>
-          <p>
-            Each portrait generated in real time, unique to the person who walked up. A side project that became an event experience, and a clear example of what MERGE means by storytelling + technology.
-          </p>
-
-          <div
-            id="tile-gpw-portrait-gallery"
-            class="portrait-gallery"
-            aria-label="Generated portrait wall results"
-          >
-            <img
-              src="/assets/merge/gpw-portrait-01.webp"
-              alt="Generated portrait, attendee 01"
-              class="portrait-img"
-            />
-            <img
-              src="/assets/merge/gpw-portrait-01-1.webp"
-              alt="Generated portrait, attendee 02"
-              class="portrait-img"
-            />
-            <img
-              src="/assets/merge/gpw-portrait-01-2.webp"
-              alt="Generated portrait, attendee 03"
-              class="portrait-img"
-            />
-            <img
-              src="/assets/merge/gpw-portrait-01-3.webp"
-              alt="Generated portrait, attendee 04"
-              class="portrait-img"
-            />
-            <img
-              src="/assets/merge/gpw-portrait-01-4.webp"
-              alt="Generated portrait, attendee 05"
-              class="portrait-img"
-            />
-          </div>
-        </section>
-
-        <!-- CREDITS -->
-        <section
-          id="tile-gpw-credits"
-          class="section"
-          aria-labelledby="credits-heading"
-          style="border-bottom: none"
-        >
-          <p class="section-label">Credits</p>
-          <h2 id="credits-heading">The Team</h2>
-
-          <div class="credits-grid">
-            <ul>
-              <li class="heather-credit">
-                <strong>UX/UI Designer + Developer</strong>
-                Heather New
-              </li>
-              <li>
-                <strong>Project Manager</strong>
-                Jess Bonfig
-              </li>
-              <li>
-                <strong>Copywriter</strong>
-                Allison Martin
-              </li>
-              <li>
-                <strong>Creative / Photography</strong>
-                Jeff Schroer
-              </li>
-            </ul>
-            <ul>
-              <li>
-                <strong>Studio Director</strong>
-                Dan Boehne
-              </li>
-              <li>
-                <strong>Print Manager</strong>
-                Casey Luttrell
-              </li>
-              <li>
-                <strong>Retoucher</strong>
-                Rob Tucker
-              </li>
-              <li>
-                <strong>Tech Ops Support</strong>
-                Nicole Rastall
-              </li>
-            </ul>
-          </div>
-
-          <p id="tile-gpw-disclosure" class="asset-disclosure">
-            All photos, videos, and assets have individual credits due to a variety of contributors.
-            Please request additional info for IP and usage rights by emailing
-            <a href="mailto:contact@heathernew.com">contact@heathernew.com</a>
-          </p>
-
-          <nav class="built-series" aria-label="BUILT series">
-            <a class="current" href="/work/generative-portrait-wall"><span>Year one · BUILT 2025</span>Generative Portrait Wall</a>
-            <a href="/work/built-26"><span>Year two · BUILT 2026</span>Scan Station Alpha &rarr;</a>
-          </nav>
-        </section>
       </div>
     </main>
 
