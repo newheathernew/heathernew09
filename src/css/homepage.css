@@ -132,17 +132,39 @@ body {
   .home-cluster > * {
     min-height: 240px;
   }
-  #tile-home-parasite-game-intro { order: 1; }
-  #tile-home-parasite-intro { order: 2; }
-  #tile-home-parasite-boom { order: 3; }
-  #tile-home-results { order: 4; }
-  #tile-home-parasite-leaderboard { order: 5; }
-  #tile-home-comic-intro { order: 6; }
-  #tile-home-parasite-dalmatian { order: 7; }
-  #tile-home-swatch-link { order: 1; }
-  #tile-home-swatch-img { order: 2; }
-  #tile-home-derby-throwback { order: 3; }
-  #tile-home-command-z { order: 4; }
+  #tile-home-parasite-game-intro {
+    order: 1;
+  }
+  #tile-home-parasite-intro {
+    order: 2;
+  }
+  #tile-home-parasite-boom {
+    order: 3;
+  }
+  #tile-home-results {
+    order: 4;
+  }
+  #tile-home-parasite-leaderboard {
+    order: 5;
+  }
+  #tile-home-comic-intro {
+    order: 6;
+  }
+  #tile-home-parasite-dalmatian {
+    order: 7;
+  }
+  #tile-home-swatch-link {
+    order: 1;
+  }
+  #tile-home-swatch-img {
+    order: 2;
+  }
+  #tile-home-derby-throwback {
+    order: 3;
+  }
+  #tile-home-command-z {
+    order: 4;
+  }
 }
 
 /* One-off tiles */
@@ -214,9 +236,15 @@ img.scully {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.home-link--lime { color: var(--lime); }
-.home-link--yellow { color: var(--yellow); }
-.home-link--white { color: var(--white); }
+.home-link--lime {
+  color: var(--lime);
+}
+.home-link--yellow {
+  color: var(--yellow);
+}
+.home-link--white {
+  color: var(--white);
+}
 
 /* Idea block: the circle is a real button. Clicking it turns the idea
    (circle) into the built thing (square) and flips the tile to lime. */
