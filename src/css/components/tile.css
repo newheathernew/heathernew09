@@ -33,7 +33,12 @@
 }
 
 /* A plain h3 inside a tile is a subheading */
-.ds-tile :where(h3:not([class])) { margin: 0 0 var(--space-2); font-size: 1.25rem; font-weight: var(--font-weight-bold); line-height: 1.3; }
+.ds-tile :where(h3:not([class])) {
+  margin: 0 0 var(--space-2);
+  font-size: 1.25rem;
+  font-weight: var(--font-weight-bold);
+  line-height: 1.3;
+}
 
 .ds-tile__body {
   margin: 0;

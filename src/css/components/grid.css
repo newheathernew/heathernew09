@@ -1,5 +1,7 @@
 /* Page body: the side gutter around the breadcrumb and grid below a hero */
-.ds-page-body { padding: 0 4vw 4vw; }
+.ds-page-body {
+  padding: 0 4vw 4vw;
+}
 
 /* Grid: one baseplate everywhere, written phone first.
    The plate is ink with a 1px gap, so tiles never draw borders; the lines
