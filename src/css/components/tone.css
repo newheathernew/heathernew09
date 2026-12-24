@@ -3,16 +3,56 @@
    quote marks) together, matching the Figma Tile and Testimonial colors.
    Color meaning: orange is code, teal is design, lime is strategy. */
 
-.ds-tone--page { --ds-bg: var(--surface-page); --ds-ink: var(--text-heading); --ds-accent: var(--text-link); }
-.ds-tone--white { --ds-bg: var(--surface-raised); --ds-ink: var(--text-heading); --ds-accent: var(--text-link); }
-.ds-tone--light-gray { --ds-bg: var(--light-gray); --ds-ink: var(--text-heading); --ds-accent: var(--orange); }
-.ds-tone--teal { --ds-bg: var(--teal); --ds-ink: var(--text-heading); --ds-accent: var(--yellow); }
-.ds-tone--orange { --ds-bg: var(--orange); --ds-ink: var(--text-heading); --ds-accent: var(--light-gray); }
-.ds-tone--lime { --ds-bg: var(--lime); --ds-ink: var(--text-heading); --ds-accent: var(--dark-teal); }
-.ds-tone--yellow { --ds-bg: var(--yellow); --ds-ink: var(--text-heading); --ds-accent: var(--teal); }
-.ds-tone--dark-teal { --ds-bg: var(--dark-teal); --ds-ink: var(--text-on-dark); --ds-accent: var(--lime); }
-.ds-tone--mid-gray { --ds-bg: var(--mid-gray); --ds-ink: var(--text-on-dark); --ds-accent: var(--lime); }
-.ds-tone--dark-gray { --ds-bg: var(--dark-gray); --ds-ink: var(--text-on-dark); --ds-accent: var(--lime); }
+.ds-tone--page {
+  --ds-bg: var(--surface-page);
+  --ds-ink: var(--text-heading);
+  --ds-accent: var(--text-link);
+}
+.ds-tone--white {
+  --ds-bg: var(--surface-raised);
+  --ds-ink: var(--text-heading);
+  --ds-accent: var(--text-link);
+}
+.ds-tone--light-gray {
+  --ds-bg: var(--light-gray);
+  --ds-ink: var(--text-heading);
+  --ds-accent: var(--orange);
+}
+.ds-tone--teal {
+  --ds-bg: var(--teal);
+  --ds-ink: var(--text-heading);
+  --ds-accent: var(--yellow);
+}
+.ds-tone--orange {
+  --ds-bg: var(--orange);
+  --ds-ink: var(--text-heading);
+  --ds-accent: var(--light-gray);
+}
+.ds-tone--lime {
+  --ds-bg: var(--lime);
+  --ds-ink: var(--text-heading);
+  --ds-accent: var(--dark-teal);
+}
+.ds-tone--yellow {
+  --ds-bg: var(--yellow);
+  --ds-ink: var(--text-heading);
+  --ds-accent: var(--teal);
+}
+.ds-tone--dark-teal {
+  --ds-bg: var(--dark-teal);
+  --ds-ink: var(--text-on-dark);
+  --ds-accent: var(--lime);
+}
+.ds-tone--mid-gray {
+  --ds-bg: var(--mid-gray);
+  --ds-ink: var(--text-on-dark);
+  --ds-accent: var(--lime);
+}
+.ds-tone--dark-gray {
+  --ds-bg: var(--dark-gray);
+  --ds-ink: var(--text-on-dark);
+  --ds-accent: var(--lime);
+}
 
 [class*='ds-tone--'] {
   background-color: var(--ds-bg);

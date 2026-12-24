@@ -15,18 +15,42 @@
   text-transform: uppercase;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
 }
-.ds-button:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
+.ds-button:focus-visible {
+  outline: 3px solid var(--lime);
+  outline-offset: 3px;
+}
 
-.ds-button--primary { background: var(--dark-teal); color: var(--text-on-dark); }
-.ds-button--primary:hover { background: var(--text-dark); }
+.ds-button--primary {
+  background: var(--dark-teal);
+  color: var(--text-on-dark);
+}
+.ds-button--primary:hover {
+  background: var(--text-dark);
+}
 
-.ds-button--outline { border-color: var(--dark-teal); color: var(--text-link); background: transparent; }
-.ds-button--outline:hover { background: var(--dark-teal); color: var(--text-on-dark); }
+.ds-button--outline {
+  border-color: var(--dark-teal);
+  color: var(--text-link);
+  background: transparent;
+}
+.ds-button--outline:hover {
+  background: var(--dark-teal);
+  color: var(--text-on-dark);
+}
 
-.ds-button--outline-on-dark { border-color: var(--white); color: var(--text-on-dark); background: transparent; }
-.ds-button--outline-on-dark:hover { background: var(--white); color: var(--text-heading); }
+.ds-button--outline-on-dark {
+  border-color: var(--white);
+  color: var(--text-on-dark);
+  background: transparent;
+}
+.ds-button--outline-on-dark:hover {
+  background: var(--white);
+  color: var(--text-heading);
+}
 
 .ds-button--text-link {
   padding: 0;
@@ -36,7 +60,9 @@
   text-transform: none;
   color: var(--text-link);
 }
-.ds-button--text-link:hover { text-decoration: underline; }
+.ds-button--text-link:hover {
+  text-decoration: underline;
+}
 
 .ds-button--secondary {
   border-radius: var(--radius-sm);
@@ -46,7 +72,11 @@
   letter-spacing: 0;
   text-transform: none;
 }
-.ds-button--secondary:hover { background: var(--dark-gray); color: var(--text-on-dark); transform: translateY(-2px); }
+.ds-button--secondary:hover {
+  background: var(--dark-gray);
+  color: var(--text-on-dark);
+  transform: translateY(-2px);
+}
 
 .ds-button--circle {
   justify-content: center;
@@ -58,4 +88,7 @@
   font-size: 0.875rem;
   letter-spacing: 0.04em;
 }
-.ds-button--circle:hover { background: var(--text-dark); color: var(--text-on-dark); }
+.ds-button--circle:hover {
+  background: var(--text-dark);
+  color: var(--text-on-dark);
+}

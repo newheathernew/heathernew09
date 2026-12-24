@@ -22,9 +22,13 @@
 }
 
 /* Fill photos zoom a little on hover, like every photo tile on the site */
-.ds-image-tile:not(.ds-image-tile--on-color) img { transition: transform var(--duration-slow) var(--ease-out); }
+.ds-image-tile:not(.ds-image-tile--on-color) img {
+  transition: transform var(--duration-slow) var(--ease-out);
+}
 @media (hover: hover) {
-  .ds-image-tile:not(.ds-image-tile--on-color):hover img { transform: scale(1.04); }
+  .ds-image-tile:not(.ds-image-tile--on-color):hover img {
+    transform: scale(1.04);
+  }
 }
 
 .ds-image-tile--on-color {
@@ -44,4 +48,6 @@
   font-weight: var(--font-weight-bold);
   line-height: 1.5;
 }
-.ds-image-tile__caption a { color: inherit; }
+.ds-image-tile__caption a {
+  color: inherit;
+}
