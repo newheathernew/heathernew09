@@ -23,395 +23,11 @@
     <meta name="apple-mobile-web-app-title" content="HeatherNew" />
     <link rel="manifest" href="/favicon/site.webmanifest" />
     <link rel="stylesheet" href="/src/css/global.css" />
-    <link rel="stylesheet" href="/src/css/home.css" />
-    <link rel="stylesheet" href="/src/css/home-hero.css" />
+    <link rel="stylesheet" href="/src/css/about.css" />
 
     <!-- Import GSAP for high-performance elevated motion -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 
-    <style>
-      :root {
-        --bg-color: #f4f4f4;
-        --grid-gap: 50px;
-        --shape-size: 140px;
-      }
-
-      * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-
-      body {
-        background-color: var(--bg-color);
-        color: var(--text-dark);
-        font-family: 'Manrope', sans-serif;
-        overflow-x: hidden;
-      }
-
-      /* --- HERO SECTION --- */
-      .hero {
-        position: relative;
-        width: 100%;
-        max-width: 1800px;
-        margin: 0 auto;
-        height: 70vh; /* Shorter hero for the about page */
-        max-height: 760px;
-        min-height: 500px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        overflow: hidden;
-        background-color: var(--bg-color);
-      }
-
-      #grid-container {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        align-content: center;
-        width: 100%;
-        height: 100%;
-        padding: 40px;
-        gap: var(--grid-gap);
-      }
-
-      .hero-inner {
-        position: absolute;
-        top: 0;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        margin: 0 auto;
-        width: 100%;
-        max-width: 1400px;
-        pointer-events: none;
-      }
-
-      .hero-overlay {
-        position: absolute;
-        top: 50%;
-        left: 40px;
-        transform: translateY(-50%);
-        text-align: left;
-        background: rgba(244, 244, 244, 0.9);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        padding: 1rem;
-        border-radius: 0;
-        box-shadow: 15px 15px 0px rgba(0, 0, 0, 0.08);
-        pointer-events: none;
-        border: 2px solid var(--text-dark);
-        z-index: 100;
-        max-width: 500px;
-      }
-
-      /* Hero card headline: 48px, the same as the homepage card (Foundations / Type) */
-      .hero-overlay h1 {
-        font-size: 3rem;
-        color: var(--text-dark);
-        margin-bottom: 1rem;
-        letter-spacing: -2px;
-        font-weight: 800;
-        line-height: 1;
-      }
-
-      .hero-overlay p {
-        font-size: 0.8125rem;
-        color: #333;
-        line-height: 1.6;
-        font-weight: 600;
-      }
-
-      .hero-illustration {
-        position: absolute;
-        bottom: 0;
-        right: 40px;
-        height: 85%;
-        z-index: 105;
-        pointer-events: none;
-        object-fit: contain;
-        filter: drop-shadow(-15px 15px 25px rgba(0, 0, 0, 0.15));
-      }
-
-      /* --- SHAPE COMPONENTS --- */
-      .shape-wrapper {
-        position: relative;
-        width: var(--shape-size);
-        height: var(--shape-size);
-        display: flex;
-        justify-content: center;
-        align-items: center;
-      }
-
-      .shape {
-        width: 100%;
-        height: 100%;
-        position: absolute;
-        transform-origin: center center;
-        will-change: transform, border-radius;
-        transform: translateZ(0);
-        cursor: pointer;
-      }
-
-      .shape.circle {
-        border-radius: 50%;
-      }
-      .shape.square {
-        border-radius: 0%;
-      }
-
-      /* --- STRICT BAUHAUS GRID SECTION --- */
-      .portfolio-section {
-        padding: 4rem 2vw 8rem;
-        background-color: var(--bg-color);
-        display: flex;
-        justify-content: center;
-      }
-
-      .bauhaus-grid {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        grid-auto-rows: minmax(240px, auto);
-        width: 100%;
-        max-width: 1400px;
-        /* The defining borders of the structural grid */
-        border-top: 1px solid #000;
-        border-left: 1px solid var(--text-dark);
-        background: var(--bg-color);
-      }
-
-      .b-tile {
-        /* Enables scaling child typography based on container width */
-        container-type: inline-size;
-        border-right: 1px solid var(--text-dark);
-        border-bottom: 1px solid var(--text-dark);
-        padding: 2.5rem;
-        position: relative;
-        overflow: hidden;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        transition:
-          background-color 0.4s ease,
-          color 0.4s ease;
-      }
-
-      /* Nested Grids for Content Density */
-      .inner-grid-3,
-      .inner-grid-4 {
-        display: grid;
-        gap: 2rem;
-        margin-top: 1.5rem;
-      }
-      .inner-grid-3 {
-        grid-template-columns: repeat(3, 1fr);
-      }
-      .inner-grid-4 {
-        grid-template-columns: repeat(4, 1fr);
-      }
-
-      /* Grid Spans */
-      .span-col-2 {
-        grid-column: span 2;
-      }
-      .span-col-3 {
-        grid-column: span 3;
-      }
-      .span-col-4 {
-        grid-column: span 4;
-      }
-      .span-row-2 {
-        grid-row: span 2;
-      }
-
-      /* Mobile adjustments */
-      @media (max-width: 900px) {
-        .bauhaus-grid {
-          grid-template-columns: repeat(2, 1fr);
-        }
-        .span-col-3,
-        .span-col-4 {
-          grid-column: span 2;
-        }
-
-        .hero-overlay {
-          left: 20px;
-          right: 20px;
-          max-width: calc(100vw - 40px);
-          padding: 1rem;
-        }
-        .hero-overlay h1 {
-          font-size: 2rem;
-        }
-        .hero-illustration {
-          right: auto;
-          left: 50%;
-          top: 50%;
-          transform: translate(-50%, -50%);
-          height: 85%;
-          opacity: 1;
-          z-index: 50; /* Lowered from 105 so it sits behind the overlay (which is 100) */
-        }
-      }
-      /* Prevent image blowouts */
-      .bauhaus-grid > *,
-      .b-tile {
-        min-width: 0;
-      }
-      .b-tile img,
-      .img-tile img {
-        max-width: 100%;
-        height: auto;
-      }
-
-      @media (max-width: 768px) {
-        .inner-grid-3,
-        .inner-grid-4 {
-          grid-template-columns: 1fr;
-        }
-        .bauhaus-grid > *,
-        .span-col-2,
-        .span-col-3,
-        .span-col-4 {
-          grid-column: 1 / -1 !important;
-        }
-        .span-row-2 {
-          grid-row: auto !important;
-          min-height: 300px;
-        }
-        .hero-overlay {
-          max-width: 62%;
-          padding: 1.25rem 1rem;
-          left: 10px;
-        }
-        .hero-overlay h1 {
-          font-size: 1.75rem;
-          letter-spacing: -1px;
-        }
-        .hero-overlay p {
-          font-size: 0.8125rem;
-          line-height: 1.5;
-        }
-        .hero-illustration {
-          height: 80%;
-          z-index: 106;
-          right: 0;
-          left: auto;
-          bottom: 0;
-          top: auto;
-          transform: none;
-        }
-      }
-
-      /* Tile Content Typography */
-      .b-tile h2 {
-        font-size: 2.5rem;
-        font-weight: 800;
-        line-height: 1.1;
-        margin-bottom: 1rem;
-        text-transform: uppercase;
-        letter-spacing: -1px;
-      }
-
-      .b-tile h3 {
-        font-size: 1.25rem;
-        font-weight: 600;
-        margin-bottom: 0.5rem;
-        text-transform: uppercase;
-      }
-
-      .b-tile p {
-        font-size: 1.0625rem;
-        line-height: 1.6;
-        font-weight: 400;
-      }
-
-      .b-tile .meta {
-        font-size: 0.875rem;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        margin-bottom: 0.5rem;
-        display: block;
-      }
-
-      /* Background Colors */
-      /* Image & Video Tiles */
-      .img-tile {
-        padding: 0;
-        display: block;
-      }
-      .img-tile img,
-      .img-tile video {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
-      }
-      .img-tile:hover img,
-      .img-tile:hover video {
-        transform: scale(1.05);
-      }
-
-      /* Specific Interactive Hover Effects */
-      .hover-invert:hover {
-        background-color: #666666 !important;
-        color: var(--lime) !important;
-      }
-
-      .arrow-link {
-        /* inline-block, not inline-flex: a flex item cannot escape the
-           parent underline, an atomic inline can. */
-        display: inline-block;
-        margin-top: auto;
-        font-weight: 800;
-        font-size: 1.5rem;
-        text-decoration: none;
-        color: inherit;
-      }
-      .arrow-link span {
-        display: inline-block;
-        transition: transform 0.3s ease;
-      }
-      .b-tile:hover .arrow-link span {
-        transform: translateX(10px);
-      }
-
-      /* Graphic Elements within tiles */
-      .bauhaus-circle {
-        width: 80px;
-        height: 80px;
-        border-radius: 50%;
-        background-color: var(--text-dark);
-        margin-bottom: 2rem;
-      }
-      .bauhaus-square {
-        width: 80px;
-        height: 80px;
-        background-color: #fff;
-        margin-bottom: 2rem;
-      }
-
-      /* Utility Classes */
-      .list-clean {
-        list-style: none;
-        line-height: 2;
-        font-weight: 600;
-        font-size: 1.0625rem;
-      }
-      .job-title {
-        font-size: 1.1875rem;
-        font-weight: 800;
-        margin-bottom: 0.2rem;
-      }
-      .job-company {
-        font-size: 1rem;
-        font-weight: 600;
-        margin-bottom: 0.5rem;
-        opacity: 0.8;
-      }
-    </style>
 
     <link rel="canonical" href="https://heathernew.com/about" />
     <meta property="og:type" content="website" />
@@ -438,7 +54,7 @@
     <meta name="twitter:image" content="https://heathernew.com/assets/heathernew-og.png" />
   </head>
 
-  <body>
+  <body id="about-page">
     <a href="#main-content" class="skip-to-content">Skip to main content</a>
     <header class="site-header">
       <div class="header-content">
@@ -469,149 +85,78 @@
         </div>
       </header>
 
-      <!-- Structural Bauhaus Grid Section -->
-      <div class="portfolio-section">
-        <div class="bauhaus-grid">
-          <!-- Row 1: Heavy Opening -->
-          <div id="tile-about-intro" class="b-tile bg-dark-teal span-col-3">
-            <div
-              style="
-                font-size: 13cqi;
-                font-weight: 800;
-                line-height: 1;
-                letter-spacing: -2px;
-                margin-top: 1rem;
-              "
-            >
-              DESIGN IS A<br />LIFESTYLE.
-            </div>
+      <div class="ds-page-body">
+        <nav aria-label="Breadcrumb">
+          <ol class="ds-breadcrumb">
+            <li><a href="/">Home</a></li>
+            <li aria-current="page">About</li>
+          </ol>
+        </nav>
+        <div class="ds-grid">
+          <!-- ROW 1: OPENING -->
+          <div id="tile-about-intro" class="ds-tile ds-tone--dark-teal ds-span--three-quarter ds-tile--middle">
+            <p class="ab-display">DESIGN IS A<br />LIFESTYLE.</p>
           </div>
+          <figure id="tile-about-profile" class="ds-image-tile ds-image-tile--on-color ds-tone--lime ds-span--quarter">
+            <img src="/assets/Heather-New-Logo-CrHloEHp.png" alt="Heather New Logo" />
+          </figure>
 
-          <div
-            id="tile-about-profile"
-            class="b-tile bg-lime"
-            style="align-items: center; justify-content: center; padding: 1.5rem"
-          >
-            <img
-              src="/assets/Heather-New-Logo-CrHloEHp.png"
-              alt="Heather New Logo"
-              style="width: 150px; height: 150px; object-fit: contain; filter: none"
-            />
-          </div>
-
-          <!-- Row 2: Editorial Quote -->
-          <div id="tile-about-dodie" class="b-tile img-tile">
+          <!-- ROW 2: EDITORIAL QUOTE -->
+          <figure id="tile-about-dodie" class="ds-image-tile ds-span--quarter">
             <img src="/assets/dodie-computer-CVYft9mU.png" alt="Dodie at the computer" />
-          </div>
-
-          <div id="tile-about-quote" class="b-tile bg-yellow span-col-3">
-            <div
-              style="
-                font-size: 2.1875rem;
-                font-weight: 800;
-                line-height: 1.2;
-                letter-spacing: -1px;
-                margin-bottom: 2rem;
-                max-width: 900px;
-              "
-            >
+          </figure>
+          <div id="tile-about-quote" class="ds-tile ds-tone--yellow ds-span--three-quarter ds-tile--middle">
+            <p class="ds-statement ab-quote">
               "You are so fun to work with because you are a real renaissance designer, one that
               appreciates all the visual elements of design and creating digital art/engagement."
-            </div>
-          </div>
-
-          <!-- Row 3: Origin Story Cluster -->
-          <div id="tile-about-eggdrop" class="b-tile img-tile">
-            <img src="/images/eggdrop.png" alt="Abstract geometric structure" />
-          </div>
-
-          <div id="tile-about-hexagon" class="b-tile span-col-2 bg-light-gray">
-            <div>
-              <h2>The Hexagon</h2>
-            </div>
-            <p>
-              In 2005, a Design 1 challenge changed everything: create a paper container to protect
-              an egg dropped from a flight of stairs. Inspired by soccer ball geometry, I built an
-              inverted dome with a hexagonal structure.<br /><br />It wasn't just about the drop, it
-              was about geometric precision and thinking differently. Nearly 20 years later, that
-              same egg is still intact, serving as a reminder that built-to-last solutions require a
-              foundation of bold experimentation.
             </p>
           </div>
 
-          <div id="tile-about-hyperstudio" class="b-tile bg-teal" style="justify-content: center">
-            <h2 style="font-size: 2rem; margin: 0; line-height: 1.1">
-              Hyper Studio was my gateway drug.
-            </h2>
+          <!-- ROW 3: ORIGIN STORY -->
+          <figure id="tile-about-eggdrop" class="ds-image-tile ds-span--quarter">
+            <img src="/images/eggdrop.png" alt="Abstract geometric structure" />
+          </figure>
+          <div id="tile-about-hexagon" class="ds-tile ds-tone--light-gray ds-span--half">
+            <h2 class="ds-tile__title">The Hexagon</h2>
+            <p>
+              In 2005, a Design 1 challenge changed everything: create a paper container to protect
+              an egg dropped from a flight of stairs. Inspired by soccer ball geometry, I built an
+              inverted dome with a hexagonal structure.
+            </p>
+            <p>
+              It wasn't just about the drop, it was about geometric precision and thinking
+              differently. Nearly 20 years later, that same egg is still intact, serving as a
+              reminder that built-to-last solutions require a foundation of bold experimentation.
+            </p>
+          </div>
+          <div id="tile-about-hyperstudio" class="ds-tile ds-tone--teal ds-span--quarter ds-tile--middle">
+            <h2 class="ds-tile__title">Hyper Studio was my gateway drug.</h2>
           </div>
 
-          <!-- Row 4: Resilience & Derby Cluster -->
-          <div
-            id="tile-about-grit"
-            class="b-tile bg-white span-col-2"
-            style="justify-content: flex-end"
-          >
-            <div>
-              <h3 style="margin-bottom: 1rem">Built with Grit</h3>
-              <p style="font-size: 1.0625rem">
-                Before the "Creative Technologist" title, I was a Roller Derby MVP. That same spirit
-                of teamwork defines my approach to technical problem-solving today. I don't believe
-                in dead ends, only different paths forward.
-              </p>
-            </div>
+          <!-- ROW 4: RESILIENCE + DERBY -->
+          <div id="tile-about-grit" class="ds-tile ds-tone--white ds-span--half">
+            <h3>Built with Grit</h3>
+            <p>
+              Before the "Creative Technologist" title, I was a Roller Derby MVP. That same spirit
+              of teamwork defines my approach to technical problem-solving today. I don't believe
+              in dead ends, only different paths forward.
+            </p>
           </div>
-
-          <a
-            id="tile-about-derby-posters"
-            href="/about/roller-derby"
-            class="b-tile img-tile"
-            style="text-decoration: none; position: relative"
-          >
+          <a id="tile-about-derby-posters" class="ds-image-tile ds-span--quarter" href="/about/roller-derby">
             <img src="/assets/ictrollergirls-heat.png" alt="ICT Rollergirls Poster" />
-            <div style="position: absolute; bottom: 2.5rem; left: 2.5rem; z-index: 2">
-              <span
-                class="arrow-link"
-                style="
-                  color: var(--lime);
-                  font-size: 1.1875rem;
-                  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
-                "
-                >Roller Derby X Design <span>→</span></span
-              >
-            </div>
+            <span class="ds-tile__link ab-poster-label">Roller Derby X Design <span aria-hidden="true">→</span></span>
           </a>
-
-          <div id="tile-about-animation" class="b-tile bg-lime" style="padding: 0">
-            <div style="padding: 2.5rem; padding-bottom: 1.5rem">
-              <div
-                class="bauhaus-circle"
-                style="background-color: var(--teal); margin-bottom: 0"
-              ></div>
-            </div>
-            <div class="img-tile" style="flex-grow: 1; height: 100%">
-              <img src="/images/gif/charcoal.webp" data-animated alt="Charcoal Animation" />
-            </div>
+          <div id="tile-about-animation" class="ds-tile ds-tone--lime ds-span--quarter ab-animation">
+            <div class="ab-shape" style="--shape: var(--teal)" aria-hidden="true"></div>
+            <img src="/images/gif/charcoal.webp" data-animated alt="Charcoal Animation" />
           </div>
 
-          <!-- Row 4: Travel / Inspiration -->
-          <div id="tile-about-travel-img" class="b-tile img-tile span-col-2">
-            <img
-              src="https://eurotrip.heather.codes/images/marseille_heather.jpg"
-              alt="Architecture in Spain and France"
-            />
-          </div>
-
-          <a
-            href="https://eurotrip.heather.codes"
-            target="_blank"
-            rel="noopener"
-            class="b-tile bg-teal span-col-2"
-            id="tile-about-travel-text"
-            style="text-decoration: none"
-          >
-            <div>
-              <h2>Inspiration gathering in the Catalans</h2>
-            </div>
+          <!-- ROW 5: TRAVEL -->
+          <figure id="tile-about-travel-img" class="ds-image-tile ds-span--half">
+            <img src="https://eurotrip.heather.codes/images/marseille_heather.jpg" alt="Architecture in Spain and France" />
+          </figure>
+          <a id="tile-about-travel-text" class="ds-tile ds-tone--teal ds-span--half" href="https://eurotrip.heather.codes" target="_blank" rel="noopener">
+            <h2 class="ds-tile__title">Inspiration gathering in the Catalans</h2>
             <p>
               Experiencing another country was life changing, I was inspired in so many ways. Jo and
               I came home and decided to build our own Trencadís inspired by Antoni Gaudi and his
@@ -619,59 +164,52 @@
               spice cabinet in our kitchen. I can't wait for our next trip. Japan is my number one
               destination spot.
             </p>
-            <span class="arrow-link">View Project <span>→</span></span>
+            <span class="ds-tile__link">View Project <span aria-hidden="true">→</span></span>
           </a>
 
-          <!-- Massive Panoramic Break, full width, sits above the triptych -->
-          <div
-            id="tile-about-panoramic"
-            class="b-tile img-tile span-col-4"
-            style="aspect-ratio: 16 / 9"
-          >
+          <!-- ROW 6: PANORAMA -->
+          <figure id="tile-about-panoramic" class="ds-image-tile ds-span--full ab-panorama">
             <img src="/assets/chartruse_thoughts.jpg" alt="Chartreuse Thoughts" />
-          </div>
+          </figure>
 
-          <!-- Row 5: The Triptych + Bridging -->
-          <div id="tile-about-engineer" class="b-tile bg-dark-teal">
-            <h3 style="margin-bottom: 1rem">The Engineer</h3>
-            <p style="font-size: 0.9375rem">
+          <!-- ROW 7: THE TRIPTYCH + BRIDGING -->
+          <div id="tile-about-engineer" class="ds-tile ds-tone--dark-teal ds-span--quarter">
+            <h3>The Engineer</h3>
+            <p>
               Rooted in logic and structure. Whether building robust digital systems or
               experimenting with AI models, I focus on performance, accessibility, and clean
               architecture.
             </p>
           </div>
-
-          <div id="tile-about-artist" class="b-tile bg-white">
-            <h3 style="margin-bottom: 1rem">The Artist</h3>
-            <p style="font-size: 0.9375rem">
+          <div id="tile-about-artist" class="ds-tile ds-tone--white ds-span--quarter">
+            <h3>The Artist</h3>
+            <p>
               Driven by narrative and aesthetic. I bridge the gap between abstract creative vision
               and tangible user experiences that feel modern, "alive," and polished.
             </p>
           </div>
-
-          <div id="tile-about-leader" class="b-tile bg-lime">
-            <h3 style="margin-bottom: 1rem">The Leader</h3>
-            <p style="font-size: 0.9375rem">
+          <div id="tile-about-leader" class="ds-tile ds-tone--lime ds-span--quarter">
+            <h3>The Leader</h3>
+            <p>
               Defined by momentum. I’ve managed multidisciplinary teams for over 10 years, fostering
               environments where innovation, ethics, and people-first design thrive.
             </p>
           </div>
-
-          <div id="tile-about-philosophy" class="b-tile bg-orange">
-            <h3 style="margin-bottom: 1rem">Bridging the Divide</h3>
-            <p style="font-size: 0.9375rem">
+          <div id="tile-about-philosophy" class="ds-tile ds-tone--orange ds-span--quarter">
+            <h3>Bridging the Divide</h3>
+            <p>
               I thrive in the space between design and engineering. As a Studio Manager and Creative
               Technologist leading AI and innovation efforts, I prioritize ethics, accessibility,
               and people.
             </p>
           </div>
 
-          <!-- Row 5: Capabilities & Education -->
-          <div id="tile-about-capabilities" class="b-tile bg-white span-col-3">
-            <div class="inner-grid-3">
+          <!-- ROW 8: CAPABILITIES + EDUCATION -->
+          <div id="tile-about-capabilities" class="ds-tile ds-tone--white ds-span--three-quarter ds-tile--top">
+            <div class="ab-columns">
               <div>
-                <h3 style="color: var(--text-orange)">Creative Tech</h3>
-                <ul class="list-clean">
+                <h3 class="ab-orange">Creative Tech</h3>
+                <ul class="ds-list">
                   <li>WebAR</li>
                   <li>Interactive Displays / Kiosks</li>
                   <li>HTML5 / CSS3 / JS / PHP</li>
@@ -680,8 +218,8 @@
                 </ul>
               </div>
               <div>
-                <h3 style="color: var(--dark-teal)">Art Direction</h3>
-                <ul class="list-clean">
+                <h3>Art Direction</h3>
+                <ul class="ds-list">
                   <li>UI/UX Architecture</li>
                   <li>Adobe Creative Suite</li>
                   <li>3D &amp; Motion Concepting</li>
@@ -690,8 +228,8 @@
                 </ul>
               </div>
               <div>
-                <h3 style="color: var(--dark-teal)">Strategy &amp; Ops</h3>
-                <ul class="list-clean">
+                <h3>Strategy &amp; Ops</h3>
+                <ul class="ds-list">
                   <li>Design Systems</li>
                   <li>Vendor Management</li>
                   <li>Cross-Functional Leadership</li>
@@ -701,245 +239,104 @@
               </div>
             </div>
           </div>
-
-          <div id="tile-about-education" class="b-tile bg-yellow">
+          <div id="tile-about-education" class="ds-tile ds-tone--yellow ds-span--quarter ds-tile--top ab-education">
             <h3>Management Cert</h3>
-            <p style="margin-bottom: 1rem">MERGE University</p>
+            <p>MERGE University</p>
             <h3>User Experience Design Cert</h3>
-            <p style="margin-bottom: 1rem">Loyola University Chicago</p>
+            <p>Loyola University Chicago</p>
             <h3>BFA Graphic Design</h3>
             <p>Fort Hays State University</p>
           </div>
 
-          <!-- Row 6: Timeline Full Width -->
-          <div id="tile-about-timeline" class="b-tile bg-light-gray span-col-4">
-            <div class="inner-grid-4">
-              <div style="border-top: 4px solid var(--teal); padding-top: 1rem">
-                <div class="meta" style="color: var(--dark-teal)">Feb 2022 - Present</div>
-                <div class="job-title">Studio Manager / Creative Technologist</div>
-                <div class="job-company">MERGE</div>
-                <p style="font-size: 0.875rem">
+          <!-- ROW 9: TIMELINE -->
+          <div id="tile-about-timeline" class="ds-tile ds-tone--light-gray ds-span--full ds-tile--top">
+            <div class="ab-columns ab-columns--4">
+              <div class="ab-role" style="--rule: var(--teal)">
+                <span class="ds-tile__meta">Feb 2022 - Present</span>
+                <p class="ab-role-title">Studio Manager / Creative Technologist</p>
+                <p class="ab-role-company">MERGE</p>
+                <p>
                   Leading technical execution and creative strategy for interactive trade show
                   experiences, AR activations, and enterprise web systems.
                 </p>
               </div>
-              <div style="border-top: 4px solid var(--orange); padding-top: 1rem">
-                <div class="meta" style="color: var(--text-orange)">Feb 2021 - Feb 2022</div>
-                <div class="job-title">Principal Designer &amp; Developer</div>
-                <div class="job-company">Heather New LLC</div>
-                <p style="font-size: 0.875rem">
+              <div class="ab-role" style="--rule: var(--orange); --rule-ink: var(--text-orange)">
+                <span class="ds-tile__meta">Feb 2021 - Feb 2022</span>
+                <p class="ab-role-title">Principal Designer &amp; Developer</p>
+                <p class="ab-role-company">Heather New LLC</p>
+                <p>
                   Full-stack web development and brand identity for small businesses and startups.
                 </p>
               </div>
-              <div style="border-top: 4px solid var(--yellow); padding-top: 1rem">
-                <div class="meta" style="color: var(--text-dark)">March 2016 - Feb 2021</div>
-                <div class="job-title">Lead Digital Developer</div>
-                <div class="job-company">Greteman Group</div>
+              <div class="ab-role" style="--rule: var(--yellow); --rule-ink: var(--text-dark)">
+                <span class="ds-tile__meta">March 2016 - Feb 2021</span>
+                <p class="ab-role-title">Lead Digital Developer</p>
+                <p class="ab-role-company">Greteman Group</p>
               </div>
-              <div style="border-top: 4px solid var(--dark-teal); padding-top: 1rem">
-                <div class="meta" style="color: var(--dark-teal)">March 2014 - March 2016</div>
-                <div class="job-title">Web Developer / Designer</div>
-                <div class="job-company">Prime Concepts Group, Inc.</div>
+              <div class="ab-role" style="--rule: var(--dark-teal)">
+                <span class="ds-tile__meta">March 2014 - March 2016</span>
+                <p class="ab-role-title">Web Developer / Designer</p>
+                <p class="ab-role-company">Prime Concepts Group, Inc.</p>
               </div>
             </div>
           </div>
 
-          <!-- Row 8: Constant Iteration -->
-          <div
-            id="tile-about-dots"
-            class="b-tile bg-yellow span-col-2"
-            style="justify-content: flex-end"
-          >
-            <div>
-              <h2>Connecting<br />the dots</h2>
-              <p>
-                Whether it's a new feature in Figma or a cutting-edge AI tool, I'm always learning.
-                I've branded startups, run my own business, and led multidisciplinary teams for over
-                15 years. Every project is an opportunity to partner on something that matters.
-              </p>
-            </div>
+          <!-- ROW 10: CONNECTING THE DOTS -->
+          <div id="tile-about-dots" class="ds-tile ds-tone--yellow ds-span--half">
+            <h2 class="ds-tile__title">Connecting<br />the dots</h2>
+            <p>
+              Whether it's a new feature in Figma or a cutting-edge AI tool, I'm always learning.
+              I've branded startups, run my own business, and led multidisciplinary teams for over
+              15 years. Every project is an opportunity to partner on something that matters.
+            </p>
           </div>
-
-          <div id="tile-about-computer" class="b-tile img-tile span-col-2">
+          <figure id="tile-about-computer" class="ds-image-tile ds-span--half">
             <img src="/assets/heather-working-computer.png" alt="Heather working at computer" />
-          </div>
+          </figure>
 
-          <!-- --- REMIXED FINAL SECTION --- -->
-
-          <!-- Row 10 & 11: Giant Image next to 2x2 Staccato Grid -->
-          <div id="tile-about-printer" class="b-tile img-tile span-col-2 span-row-2">
+          <!-- ROWS 11-12: PRINTER + FOUR WORDS -->
+          <figure id="tile-about-printer" class="ds-image-tile ds-span--half ds-span--tall">
             <img src="/assets/heather-3d-printer.png" alt="Heather with 3D Printer" />
+          </figure>
+          <div id="tile-about-deco-1" class="ds-tile ds-tone--white ds-span--quarter">
+            <div class="ab-shape ab-shape--square" style="--shape: var(--dark-teal); --corners: 0 50% 50% 50%" aria-hidden="true"></div>
+            <p class="ab-word" style="color: var(--dark-teal)">Design</p>
+          </div>
+          <div id="tile-about-deco-2" class="ds-tile ds-tone--orange ds-span--quarter">
+            <div class="ab-shape" style="--shape: var(--surface-page)" aria-hidden="true"></div>
+            <p class="ab-word">Tech</p>
+          </div>
+          <div id="tile-about-deco-3" class="ds-tile ds-tone--mid-gray ds-span--quarter">
+            <div class="ab-shape ab-shape--square" style="--shape: var(--teal); --corners: 50% 0 0 0" aria-hidden="true"></div>
+            <p class="ab-word">Code</p>
+          </div>
+          <div id="tile-about-deco-4" class="ds-tile ds-tone--teal ds-span--quarter">
+            <div class="ab-shape" style="--shape: var(--dark-teal); --corners: 0 0 50% 50%" aria-hidden="true"></div>
+            <p class="ab-word">Strategy</p>
           </div>
 
-          <div id="tile-about-deco-1" class="b-tile bg-white">
-            <div
-              class="bauhaus-square"
-              style="background-color: var(--dark-teal); border-radius: 0 50% 50% 50%"
-            ></div>
-            <div
-              style="
-                font-size: 2.1875rem;
-                font-weight: 800;
-                letter-spacing: -1px;
-                line-height: 1;
-                text-transform: uppercase;
-                color: var(--dark-teal);
-              "
-            >
-              Design
-            </div>
-          </div>
-          <div id="tile-about-deco-2" class="b-tile bg-orange">
-            <div class="bauhaus-circle" style="background-color: var(--bg-color)"></div>
-            <div
-              style="
-                font-size: 2.1875rem;
-                font-weight: 800;
-                letter-spacing: -1px;
-                line-height: 1;
-                text-transform: uppercase;
-                color: var(--text-dark);
-              "
-            >
-              Tech
-            </div>
-          </div>
-
-          <!-- (Row 11 continuation) -->
-          <div id="tile-about-deco-3" class="b-tile bg-mid-gray">
-            <div
-              class="bauhaus-square"
-              style="background-color: var(--teal); border-radius: 50% 0 0 0"
-            ></div>
-            <div
-              style="
-                font-size: 2.1875rem;
-                font-weight: 800;
-                letter-spacing: -1px;
-                line-height: 1;
-                text-transform: uppercase;
-                color: #fff;
-              "
-            >
-              Code
-            </div>
-          </div>
-          <div id="tile-about-deco-4" class="b-tile bg-teal">
-            <div
-              class="bauhaus-circle"
-              style="background-color: var(--dark-teal); border-radius: 0 0 50% 50%"
-            ></div>
-            <div
-              style="
-                font-size: 2.1875rem;
-                font-weight: 800;
-                letter-spacing: -1px;
-                line-height: 1;
-                text-transform: uppercase;
-                color: var(--text-dark);
-              "
-            >
-              Strategy
-            </div>
-          </div>
-
-          <!-- AI Field Notes CTA -->
-          <a
-            href="/field-notes/"
-            class="b-tile bg-orange span-col-4"
-            id="tile-about-ai-cta"
-            style="text-decoration: none"
-          >
-            <div
-              style="
-                display: flex;
-                flex-direction: column;
-                justify-content: space-between;
-                height: 100%;
-                gap: 2rem;
-              "
-            >
-              <div>
-                <h2
-                  style="
-                    font-size: clamp(2.5rem, 5vw, 4.5rem);
-                    letter-spacing: -2px;
-                    margin-top: 0.5rem;
-                    text-transform: uppercase;
-                    line-height: 1;
-                    max-width: 16ch;
-                  "
-                >
-                  Field Notes
-                </h2>
-              </div>
-              <div
-                style="
-                  display: flex;
-                  align-items: flex-end;
-                  justify-content: space-between;
-                  flex-wrap: wrap;
-                  gap: 2rem;
-                "
-              >
-                <p style="font-size: 1.125rem; line-height: 1.6; max-width: 55ch; opacity: 0.85">
-                  A living document of the AI agents, Raspberry Pi builds, and automation tools I
-                  run day to day, what they do, what problem they solve, and what's still in
-                  progress.
-                </p>
-                <span class="arrow-link" style="font-size: 1.3125rem; white-space: nowrap"
-                  >View Field Notes <span>→</span></span
-                >
-              </div>
-            </div>
+          <!-- ROW 13: FIELD NOTES -->
+          <a id="tile-about-ai-cta" class="ds-tile ds-tone--orange ds-span--full" href="/field-notes/">
+            <h2 class="ds-tile__title ab-display">Field Notes</h2>
+            <p class="ab-measure">
+              A living document of the AI agents, Raspberry Pi builds, and automation tools I run
+              day to day, what they do, what problem they solve, and what's still in progress.
+            </p>
+            <span class="ds-tile__link">View Field Notes <span aria-hidden="true">→</span></span>
           </a>
 
-          <!-- Row 12: Footer Area -->
-          <a href="#" class="b-tile bg-lime" id="tile-about-back-top" style="text-decoration: none">
-            <div
-              class="bauhaus-circle"
-              style="background-color: var(--text-dark); border-radius: 50% 0 50% 50%"
-            ></div>
-            <span class="arrow-link" style="margin-top: auto">Back to Top <span>↑</span></span>
+          <!-- ROW 14: BACK TO TOP + HELLO -->
+          <a id="tile-about-back-top" class="ds-tile ds-tone--lime ds-span--quarter" href="#main-content">
+            <div class="ab-shape" style="--corners: 50% 0 50% 50%" aria-hidden="true"></div>
+            <span class="ds-tile__link">Back to Top <span aria-hidden="true">↑</span></span>
           </a>
-
-          <div id="tile-about-connect" class="b-tile bg-dark-teal span-col-3">
-            <h2
-              style="
-                font-size: clamp(2.5rem, 5vw, 4rem);
-                letter-spacing: -2px;
-                margin-top: 1rem;
-                text-transform: none;
-              "
-            >
-              console.log("Hello World");
-            </h2>
-            <div style="display: flex; gap: 2rem; margin-top: 2rem; flex-wrap: wrap">
-              <a
-                href="mailto:contact@heathernew.com"
-                target="_blank"
-                rel="noopener"
-                class="arrow-link"
-                style="color: var(--lime); font-size: 1.1875rem"
-                >Email Me <span>→</span></a
-              >
-              <a
-                href="https://linkedin.com/in/newheather"
-                target="_blank"
-                rel="noopener"
-                class="arrow-link"
-                style="color: var(--yellow); font-size: 1.1875rem"
-                >LinkedIn <span>→</span></a
-              >
-              <a
-                href="https://github.com/newheathernew"
-                target="_blank"
-                rel="noopener"
-                class="arrow-link"
-                style="color: #fff; font-size: 1.1875rem"
-                >GitHub <span>→</span></a
-              >
-            </div>
+          <div id="tile-about-connect" class="ds-tile ds-tone--dark-teal ds-span--three-quarter">
+            <h2 class="ab-hello">console.log("Hello World");</h2>
+            <p class="ab-links">
+              <a class="ds-tile__link" href="mailto:contact@heathernew.com">Email Me <span aria-hidden="true">→</span></a>
+              <a class="ds-tile__link" href="https://linkedin.com/in/newheather" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">→</span></a>
+              <a class="ds-tile__link" href="https://github.com/newheathernew" target="_blank" rel="noopener">GitHub <span aria-hidden="true">→</span></a>
+            </p>
           </div>
         </div>
       </div>
@@ -1196,6 +593,5 @@
 
     <!-- Scripts -->
     <script type="module" src="/src/js/site-core.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
   </body>
 </html>

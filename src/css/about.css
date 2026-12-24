@@ -1,0 +1,325 @@
+/* About. The hero (the shape field behind the headline card, plus the
+   illustration) is this page's own, like the homepage hero; everything below
+   it is design system components (src/css/components). This file holds the
+   hero, the brand shapes, the capability lists and the timeline. */
+
+body#about-page {
+  --bg-color: var(--surface-page);
+  --grid-gap: 50px;
+  --shape-size: 140px;
+  background-color: var(--surface-page);
+}
+
+/* --- Hero --- */
+.hero {
+  position: relative;
+  width: 100%;
+  max-width: 1800px;
+  margin: 0 auto;
+  height: 70vh; /* Shorter hero for the about page */
+  max-height: 760px;
+  min-height: 500px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background-color: var(--bg-color);
+}
+
+#grid-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 40px;
+  gap: var(--grid-gap);
+}
+
+.hero-inner {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 1400px;
+  pointer-events: none;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 50%;
+  left: 40px;
+  transform: translateY(-50%);
+  text-align: left;
+  background: rgba(244, 244, 244, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 1rem;
+  border-radius: 0;
+  box-shadow: 15px 15px 0px rgba(0, 0, 0, 0.08);
+  pointer-events: none;
+  border: 2px solid var(--text-dark);
+  z-index: 100;
+  max-width: 500px;
+}
+
+/* Hero card headline: 48px, the same as the homepage card (Foundations / Type) */
+.hero-overlay h1 {
+  font-size: 3rem;
+  color: var(--text-dark);
+  margin-bottom: 1rem;
+  letter-spacing: -2px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.hero-overlay p {
+  font-size: 0.8125rem;
+  color: #333;
+  line-height: 1.6;
+  font-weight: 600;
+}
+
+.hero-illustration {
+  position: absolute;
+  bottom: 0;
+  right: 40px;
+  height: 85%;
+  z-index: 105;
+  pointer-events: none;
+  object-fit: contain;
+  filter: drop-shadow(-15px 15px 25px rgba(0, 0, 0, 0.15));
+}
+
+/* --- SHAPE COMPONENTS --- */
+.shape-wrapper {
+  position: relative;
+  width: var(--shape-size);
+  height: var(--shape-size);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.shape {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  transform-origin: center center;
+  will-change: transform, border-radius;
+  transform: translateZ(0);
+  cursor: pointer;
+}
+
+.shape.circle {
+  border-radius: 50%;
+}
+.shape.square {
+  border-radius: 0%;
+}
+
+@media (max-width: 900px) {
+  .hero-overlay {
+    left: 20px;
+    right: 20px;
+    max-width: calc(100vw - 40px);
+    padding: 1rem;
+  }
+  .hero-overlay h1 {
+    font-size: 2rem;
+  }
+  .hero-illustration {
+    right: auto;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    height: 85%;
+    opacity: 1;
+    z-index: 50;
+  }
+}
+@media (max-width: 768px) {
+  .hero-overlay {
+    max-width: 62%;
+    padding: 1.25rem 1rem;
+    left: 10px;
+  }
+  .hero-overlay h1 {
+    font-size: 1.75rem;
+    letter-spacing: -1px;
+  }
+  .hero-overlay p {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+  .hero-illustration {
+    height: 80%;
+    z-index: 106;
+    right: 0;
+    left: auto;
+    bottom: 0;
+    top: auto;
+    transform: none;
+  }
+}
+
+/* --- Tiles --- */
+.ab-display {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: clamp(2.5rem, 7vw, 6.5rem);
+  font-weight: var(--font-weight-extrabold);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.ab-quote {
+  max-width: 900px;
+  font-size: clamp(1.5rem, 2.6vw, 2.1875rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.ab-word {
+  margin: 0;
+  font-size: 2.1875rem;
+  font-weight: var(--font-weight-extrabold);
+  line-height: 1;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+}
+.ab-measure {
+  max-width: 55ch;
+}
+
+/* Brand shapes: a circle or square, each with its own corner cut */
+.ab-shape {
+  width: 80px;
+  height: 80px;
+  margin-bottom: var(--space-6);
+  background: var(--shape, var(--text-dark));
+  border-radius: var(--corners, 50%);
+}
+.ab-shape--square {
+  border-radius: var(--corners, 0);
+}
+
+/* Logo on lime, at a fixed size */
+#tile-about-profile img {
+  width: 150px;
+  height: 150px;
+  margin: auto;
+}
+
+/* Derby poster: the link label sits on the photo */
+.ab-poster-label {
+  position: absolute;
+  left: var(--space-tile);
+  bottom: var(--space-tile);
+  z-index: 2;
+  color: var(--lime);
+  font-size: 1.1875rem;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+/* Lime tile: a teal circle above the charcoal animation */
+.ab-animation {
+  padding: 0;
+}
+.ab-animation .ab-shape {
+  margin: var(--space-tile) var(--space-tile) var(--space-5);
+}
+.ab-animation img {
+  display: block;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  object-fit: cover;
+}
+
+.ab-panorama {
+  aspect-ratio: 16 / 9;
+}
+
+/* Capabilities: three lists side by side */
+.ab-columns {
+  display: grid;
+  gap: var(--space-6);
+}
+@media (min-width: 768px) {
+  .ab-columns {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .ab-columns--4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+.ab-columns h3 {
+  margin: 0 0 var(--space-2);
+  font-size: 1.25rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--dark-teal);
+}
+.ab-columns h3.ab-orange {
+  color: var(--text-orange);
+}
+.ab-columns .ds-list {
+  font-weight: var(--font-weight-semibold, 600);
+  line-height: 2;
+}
+
+/* Timeline: a coloured rule above each role */
+.ab-role {
+  padding-top: var(--space-4);
+  border-top: 4px solid var(--rule, var(--teal));
+}
+.ab-role .ds-tile__meta {
+  color: var(--rule-ink, var(--dark-teal));
+}
+.ab-role-title {
+  margin: 0 0 0.2rem;
+  font-size: 1.1875rem;
+  font-weight: var(--font-weight-extrabold);
+}
+.ab-role-company {
+  margin: 0 0 var(--space-2);
+  font-weight: var(--font-weight-semibold, 600);
+  opacity: 0.8;
+}
+.ab-role p:last-child {
+  font-size: 0.875rem;
+}
+
+.ab-education h3 + p {
+  margin-top: 0;
+}
+.ab-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+}
+.ab-links .ds-tile__link {
+  font-size: 1.1875rem;
+  color: var(--lime);
+}
+.ab-links .ds-tile__link:nth-child(2) {
+  color: var(--yellow);
+}
+.ab-links .ds-tile__link:nth-child(3) {
+  color: #fff;
+}
+#tile-about-back-top .ds-tile__link {
+  margin-top: auto;
+}
+
+/* Code-cased sign-off: lowercase, sized to stay on one or two lines */
+.ab-hello {
+  margin: 0;
+  font-size: clamp(1.75rem, 4.5vw, 4rem);
+  font-weight: var(--font-weight-extrabold);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
