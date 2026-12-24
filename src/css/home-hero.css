@@ -1,107 +1,16 @@
 /* ============================================
    HERO SECTION
    ============================================ */
-.hero-section {
-  min-height: 100vh;
-  position: relative;
-  background: var(--white);
-  transition: background 1s ease;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: 4rem 2rem;
-  /*overflow: hidden;*/
-}
-
-.hero-section h1 {
-  font-size: 3.8125rem;
-  font-weight: 800;
-  line-height: var(--line-height-tight);
-  letter-spacing: -0.02em;
-  margin-bottom: 1rem;
-  color: var(--dark-gray);
-}
-
-#home-intro-container h1 {
-  font-size: 1.5rem;
-  font-weight: 400;
-  line-height: var(--line-height-relaxed);
-  mix-blend-mode: multiply;
-  text-align: left;
-}
 
 /* ============================================
    ORGANIC SHAPES & BACKGROUND
    ============================================ */
-.background-container {
-  position: absolute;
-  top: -20%;
-  left: -20%;
-  width: 140%;
-  height: 140%;
-  z-index: 1;
-  transform: translate3d(0, 0, 0); /* Force GPU acceleration */
-}
-
-.organic-bg {
-  width: 100%;
-  height: 100%;
-}
 
 /* Color system remains identical to your design */
-.design-circle path {
-  fill: var(--primary-teal);
-  transition: fill 1s ease;
-  will-change: transform;
-}
-.code-circle path {
-  fill: #f9b416;
-  transition: fill 1s ease;
-  will-change: transform;
-}
-.strategy-circle path {
-  fill: var(--accent-lime);
-  transition: fill 1s ease;
-  will-change: transform;
-}
-.accent-1 path {
-  fill: #ffa500;
-  transition: fill 1s ease;
-  will-change: transform;
-}
-.accent-2 path {
-  fill: #20b2aa;
-  transition: fill 1s ease;
-  will-change: transform;
-}
 
 /* ============================================
    LOGO & NAVIGATION ICONS
    ============================================ */
-.logo-container {
-  position: absolute;
-  top: 36%;
-  left: 36%;
-  transform: translate(-50%, -50%);
-  z-index: 35;
-}
-
-.logo-hero svg {
-  width: 100%;
-  height: 100%;
-  transform: scale(0.5);
-  filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.3));
-}
-
-.nav-icons {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 40;
-}
 
 .icon {
   position: absolute;
@@ -119,18 +28,8 @@
    ============================================ */
 
 /* Main background container breathing */
-.organic-bg {
-  width: 100%;
-  height: 100%;
-  animation: breathe 12s ease-in-out infinite;
-}
 
 /* Individual shape wobble animation */
-.organic-shape {
-  animation: wobble 10s ease-in-out infinite;
-  transform-origin: center;
-  will-change: transform;
-}
 
 /* Stagger animations so shapes don't move in sync */
 .organic-shape:nth-child(1) {
@@ -153,9 +52,6 @@
 }
 
 /* Logo floating animation */
-.logo-hero {
-  animation: float 4s ease-in-out infinite;
-}
 
 /* Keyframe Definitions */
 @keyframes breathe {
@@ -195,17 +91,6 @@
 }
 
 /* Performance: Pause animations when section not visible */
-section[data-is-intersecting='false'] .organic-shape,
-section[data-is-intersecting='false'] .organic-bg,
-section[data-is-intersecting='false'] .logo-hero {
-  animation-play-state: paused !important;
-}
-
-section[data-is-intersecting='true'] .organic-shape,
-section[data-is-intersecting='true'] .organic-bg,
-section[data-is-intersecting='true'] .logo-hero {
-  animation-play-state: running;
-}
 
 /* ============================================
    END HERO ANIMATIONS
@@ -214,147 +99,17 @@ section[data-is-intersecting='true'] .logo-hero {
    MOBILE OPTIMIZATIONS (Max-width: 768px)
    ============================================ */
 @media (max-width: 768px) {
-  .hero-section {
-    display: flex !important;
-    flex-direction: column !important;
-    min-height: 100vh;
-    padding: 0 !important;
-    justify-content: flex-start !important;
-    overflow: visible;
-    background: var(--white);
-  }
 
   /* 1. Blobs/Stage at the top */
-  .background-container {
-    position: absolute !important; /* Stay inside the hero, don't float over other sections */
-    top: 0 !important;
-    left: 0 !important;
-    width: 100% !important;
-    height: 50vh !important;
-    z-index: 1;
-    pointer-events: none;
-    opacity: 1 !important; /* Full color vibrancy */
-  }
-
-  .organic-bg {
-    transform: scale(1.5);
-    transform-origin: center;
-  }
-
-  .logo-container {
-    top: 25vh !important; /* Center in the blobs area */
-    left: 50% !important;
-    transform: translate(-50%, -50%) scale(0.6) !important;
-    z-index: 5;
-  }
 
   /* 2. Text overlaying blobs or below */
-  .content-overlay {
-    position: relative !important;
-    width: 100% !important;
-    min-height: 100vh;
-    padding: 45vh 1.5rem 10rem !important; /* Start text below logo */
-    background: transparent !important;
-    z-index: 10;
-    display: flex !important;
-    flex-direction: column;
-    justify-content: flex-start;
-  }
-
-  #home-intro-container {
-    width: 100% !important;
-    margin: 0 !important;
-    text-align: left !important;
-    background: transparent !important; /* Remove frosted background to show full color */
-    backdrop-filter: none !important;
-    padding: 2rem 1.5rem;
-  }
-
-  #home-intro-container h1 {
-    font-size: 1.375rem !important;
-    color: var(--dark-gray) !important;
-    mix-blend-mode: multiply !important; /* Restore the blend mode for better interaction with shapes */
-    line-height: 1.5 !important;
-  }
 
   /* 3. Icons FIXED to bottom of browser */
-  .nav-icons {
-    position: fixed !important;
-    bottom: 0 !important;
-    top: auto !important;
-    left: 0 !important;
-    width: 100% !important;
-    height: auto !important;
-    display: flex !important;
-    flex-direction: row !important;
-    justify-content: space-around !important;
-    align-items: center !important;
-    gap: 0 !important;
-    padding: 1rem 1rem 2rem !important; /* Extra bottom padding for safe area */
-    z-index: 1000;
-    background: rgba(255, 255, 255, 0.9);
-    backdrop-filter: blur(10px);
-    border-top: 1px solid rgba(0, 0, 0, 0.05);
-    box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.1);
-  }
-
-  .nav-icons .icon {
-    position: relative !important;
-    top: auto !important;
-    left: auto !important;
-    right: auto !important;
-    bottom: auto !important;
-    width: 44px !important;
-    height: 44px !important;
-    background: transparent !important;
-    box-shadow: none !important;
-  }
-
-  .nav-icons .icon svg {
-    width: 28px !important;
-    height: 28px !important;
-  }
-
-  #search-icon {
-    display: none !important;
-  }
 }
 
 /* If the section manager says it's NOT intersecting, kill the animation */
-section[data-is-intersecting='false'] .organic-shape {
-  animation-play-state: paused !important;
-}
 
 /* When in focus, let it run */
-section[data-is-intersecting='true'] .organic-shape {
-  animation-play-state: running;
-}
-
-.content-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%; /* Match background scale */
-  display: flex;
-  justify-content: center; /* Horizontal Center */
-  align-items: center; /* Vertical Center */
-  z-index: 30; /* Sit on top of shapes */
-}
-
-#home-intro-container {
-  width: 50%; /* Desktop specific width */
-  text-align: center;
-  pointer-events: auto; /* Re-enable clicking for links inside text */
-}
-
-#home-intro-container h1 {
-  font-size: 1.5rem;
-  line-height: var(--line-height-relaxed);
-  mix-blend-mode: multiply;
-  margin: 0; /* Remove default spacing that offsets centering */
-  color: var(--light-gray);
-}
 
 /* ============================================
    ADDITIONAL HOME HERO STYLES
@@ -362,126 +117,12 @@ section[data-is-intersecting='true'] .organic-shape {
    ============================================ */
 
 /* Spotlight Overlay */
-#spotlight-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.95);
-  z-index: 200;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.5s ease;
-  --x: 50%;
-  --y: 50%;
-  -webkit-mask: radial-gradient(circle 150px at var(--x) var(--y), transparent 0%, black 100%);
-  mask: radial-gradient(circle 150px at var(--x) var(--y), transparent 0%, black 100%);
-}
-
-#spotlight-overlay.active {
-  opacity: 1;
-  pointer-events: all;
-}
-
-#spotlight-overlay .close-icon {
-  position: fixed;
-  top: 20px;
-  right: 20px;
-  width: 40px;
-  height: 40px;
-  cursor: pointer;
-  z-index: 201;
-  pointer-events: all;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.3s ease;
-}
-
-#spotlight-overlay .close-icon:hover {
-  background: rgba(255, 255, 255, 0.2);
-  transform: rotate(90deg) scale(1.1);
-}
-
-#spotlight-instructions {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  color: white;
-  background: rgba(0, 0, 0, 0.8);
-  padding: 20px 30px;
-  border-radius: 15px;
-  text-align: center;
-  font-size: 1.125rem;
-  line-height: 1.5;
-  max-width: 350px;
-  pointer-events: none;
-}
 
 /* Skill Words - Hidden until spotlight activates */
-.skill-word {
-  position: absolute;
-  color: var(--accent-lime);
-  font-size: 3rem;
-  font-weight: 800;
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  cursor: default;
-  pointer-events: none;
-  text-shadow: 0 0 20px rgba(191, 255, 0, 0.5);
-  z-index: 201;
-}
-
-.skill-word.visible {
-  opacity: 1;
-}
 
 /* Sound/Mute Tooltip */
-.mute-tooltip {
-  position: absolute;
-  bottom: 120%;
-  left: 50%;
-  transform: translateX(-50%);
-  background: rgba(0, 0, 0, 0.8);
-  color: var(--accent-lime);
-  padding: 5px 10px;
-  border-radius: 4px;
-  font-size: 12px;
-  white-space: nowrap;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.3s;
-  z-index: 20;
-}
-
-.icon[data-id='sound']:hover .mute-tooltip {
-  opacity: 1;
-}
 
 /* Phone Tooltip */
-.phone-tooltip {
-  position: fixed;
-  background: #1d1d1f;
-  color: white;
-  padding: 10px 15px;
-  border-radius: 8px;
-  font-size: 0.875rem;
-  font-weight: 600;
-  z-index: 9999;
-  pointer-events: none;
-  transform: translate(-50%, -100%);
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-  animation: tooltipPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-}
-
-.phone-tooltip.fade-out {
-  opacity: 0;
-  transition: opacity 0.5s ease;
-}
 
 @keyframes tooltipPop {
   from {
@@ -495,85 +136,10 @@ section[data-is-intersecting='true'] .organic-shape {
 }
 
 /* Testimonials Overlay */
-#testimonials-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background: rgba(0, 0, 0, 0.95);
-  backdrop-filter: blur(10px);
-  z-index: 9999;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s ease;
-  overflow-y: auto;
-  padding: 80px 40px 40px 40px;
-}
-
-#testimonials-overlay.active {
-  opacity: 1;
-  pointer-events: all;
-}
-
-.close-testimonials {
-  position: fixed;
-  top: 20px;
-  right: 20px;
-  width: 50px;
-  height: 50px;
-  cursor: pointer;
-  z-index: 10000;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.3s ease;
-}
-
-.close-testimonials:hover {
-  background: rgba(255, 255, 255, 0.2);
-  transform: rotate(90deg) scale(1.1);
-}
-
-.close-testimonials svg {
-  width: 30px;
-  height: 30px;
-}
-
-.close-testimonials svg path {
-  fill: white;
-}
 
 /* Testimonials Grid */
-.home-testimonials-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 24px;
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 20px 0;
-}
 
 /* Testimonial Cards */
-.home-testimonial-card {
-  border-radius: 12px;
-  padding: 28px;
-  position: relative;
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: 180px;
-}
-
-.home-testimonial-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
-}
 
 /* Alternating Colors */
 .home-testimonial-card:nth-child(4n + 1) {
@@ -596,23 +162,7 @@ section[data-is-intersecting='true'] .organic-shape {
   color: var(--dark-gray);
 }
 
-.home-quote-text {
-  font-size: 16px;
-  line-height: 1.6;
-  margin-bottom: 16px;
-}
-
-.home-quote-author {
-  font-size: 14px;
-  font-weight: 700;
-  text-align: right;
-  margin-top: auto;
-}
-
 /* Phone Icon - Enable transition for runaway */
-#phone-icon {
-  transition: all 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
-}
 
 /* Mail Icon - Ensure link is clickable */
 .icon[data-id='mail'] a {
@@ -639,86 +189,14 @@ section[data-is-intersecting='true'] .organic-shape {
 }
 
 /* Mobile: Hide spotlight, simplify interactions */
-@media (max-width: 768px) {
-  #spotlight-overlay,
-  #search-icon {
-    display: none !important;
-  }
-
-  .skill-word {
-    display: none;
-  }
-
-  #phone-icon {
-    transition: none !important;
-  }
-
-  .home-testimonials-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-
-  #testimonials-overlay {
-    padding: 80px 20px 40px 20px;
-  }
-}
 
 /* Galaxy Mode (optional) */
-body.galaxy-mode-active .hero-section {
-  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
-}
-
-body.galaxy-mode-active .design-circle path {
-  fill: var(--primary-teal);
-}
-body.galaxy-mode-active .code-circle path {
-  fill: #240046;
-}
-body.galaxy-mode-active .strategy-circle path {
-  fill: #10002b;
-}
-body.galaxy-mode-active .accent-1 path {
-  fill: #3c096c;
-}
-body.galaxy-mode-active .accent-2 path {
-  fill: #7209b7;
-}
 
 /* ============================================
    ORGANIC SHAPES & BACKGROUND
    ============================================ */
-.background-container {
-  pointer-events: none; /* ← ADD THIS */
-}
-
-.organic-bg {
-  pointer-events: none; /* ← ADD THIS */
-}
-
-.organic-shape {
-  pointer-events: none; /* ← ADD THIS */
-}
 
 /* Color system remains identical to your design */
-.design-circle path {
-  pointer-events: none; /* ← ADD THIS */
-}
-
-.code-circle path {
-  pointer-events: none; /* ← ADD THIS */
-}
-
-.strategy-circle path {
-  pointer-events: none; /* ← ADD THIS */
-}
-
-.accent-1 path {
-  pointer-events: none; /* ← ADD THIS */
-}
-
-.accent-2 path {
-  pointer-events: none; /* ← ADD THIS */
-}
 
 /* Sound icon states */
 .icon[data-id='sound'] svg path {
