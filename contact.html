@@ -26,7 +26,6 @@
     <link rel="stylesheet" href="/src/css/global.css" />
     <link rel="stylesheet" href="/src/css/contact.css" />
 
-
     <link rel="canonical" href="https://heathernew.com/contact" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Heather New" />
@@ -80,7 +79,10 @@
         </nav>
         <div class="ds-grid" id="mainGrid">
           <!-- FORM -->
-          <div id="tile-contact-form" class="ds-tile ds-tone--white ds-span--half ds-span--tall ds-tile--top">
+          <div
+            id="tile-contact-form"
+            class="ds-tile ds-tone--white ds-span--half ds-span--tall ds-tile--top"
+          >
             <form class="ds-form" id="contact-form" action="/contact-handler.php" method="POST">
               <div class="ds-field">
                 <label for="contact-name">Name</label>
@@ -104,15 +106,33 @@
           </div>
 
           <!-- WAYS TO REACH ME -->
-          <a id="tile-contact-email" class="ds-tile ds-tone--teal ds-span--quarter" href="mailto:contact@heathernew.com" target="_blank" rel="noopener">
+          <a
+            id="tile-contact-email"
+            class="ds-tile ds-tone--teal ds-span--quarter"
+            href="mailto:contact@heathernew.com"
+            target="_blank"
+            rel="noopener"
+          >
             <span class="ds-tile__meta">Email</span>
             <h2 class="ct-handle">contact@<br />heathernew.com</h2>
           </a>
-          <a id="tile-contact-linkedin" class="ds-tile ds-tone--yellow ds-span--quarter" href="https://linkedin.com/in/newheather" target="_blank" rel="noopener">
+          <a
+            id="tile-contact-linkedin"
+            class="ds-tile ds-tone--yellow ds-span--quarter"
+            href="https://linkedin.com/in/newheather"
+            target="_blank"
+            rel="noopener"
+          >
             <span class="ds-tile__meta">LinkedIn</span>
             <h2 class="ct-handle">in/<br />newheather</h2>
           </a>
-          <a id="tile-contact-github" class="ds-tile ds-tone--lime ds-span--quarter" href="https://github.com/newheathernew" target="_blank" rel="noopener">
+          <a
+            id="tile-contact-github"
+            class="ds-tile ds-tone--lime ds-span--quarter"
+            href="https://github.com/newheathernew"
+            target="_blank"
+            rel="noopener"
+          >
             <span class="ds-tile__meta">GitHub</span>
             <h2 class="ct-handle">github/<br />newheathernew</h2>
           </a>
@@ -212,7 +232,16 @@
       ];
 
       // Design system tones, cycled card by card
-      const themes = ['dark-teal', 'mid-gray', 'dark-gray', 'page', 'teal', 'orange', 'yellow', 'lime'];
+      const themes = [
+        'dark-teal',
+        'mid-gray',
+        'dark-gray',
+        'page',
+        'teal',
+        'orange',
+        'yellow',
+        'lime',
+      ];
 
       const insertionPoint = document.getElementById('testimonials-insertion-point');
       const cards = [];
@@ -256,7 +285,13 @@
           const newUnits = currentUnits + gap;
 
           lastCard.classList.remove('ds-span--quarter', 'ds-span--half');
-          lastCard.classList.add(newUnits >= 8 ? 'ds-span--full' : newUnits >= 6 ? 'ds-span--three-quarter' : 'ds-span--half');
+          lastCard.classList.add(
+            newUnits >= 8
+              ? 'ds-span--full'
+              : newUnits >= 6
+                ? 'ds-span--three-quarter'
+                : 'ds-span--half'
+          );
         }
       }
 
