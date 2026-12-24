@@ -2,37 +2,8 @@
    1. CORE SYSTEM: Typography & Variables
    ============================================ */
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap');
+@import './tokens.css';
 
-:root {
-  /* Color palette */
-  --primary-teal: #146068;
-  --teal: #1bb1a5;
-  --dark-teal: #146068;
-  --accent-lime: #b2f81d;
-  --lime: #b2f81d;
-  --orange: #ff7500;
-  --accent-orange: #ff7500;
-  --yellow: #f6b352;
-  --baby-blue: #e8f5f7;
-  --dark-gray: #333333;
-  --mid-gray: #666666;
-  --light-gray: #e0e0e0;
-  --white: #ffffff;
-  --text-dark: #111111;
-
-  /* Text versions of the brand colors. Bright teal, orange and light grey are
-     too pale to read as text on a light background (WCAG AA needs 4.5:1), so
-     text uses these and the bright ones stay for tiles and shapes.
-     Teal text uses --dark-teal (same value, so no separate token). */
-  --text-orange: #a84300;
-  --text-grey: #595959;
-
-  /* Typography scale - 1.25 (major third) ratio */
-  --base-size: 18px;
-  --line-height-tight: 1.2;
-  --line-height-normal: 1.5;
-  --line-height-relaxed: 1.7;
-}
 
 * {
   margin: 0;
