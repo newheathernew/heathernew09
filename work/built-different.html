@@ -22,436 +22,6 @@
     <link rel="stylesheet" href="../src/css/global.css" />
     <link rel="stylesheet" href="../src/css/built-different.css" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <style>
-      :root {
-        /* global.css's shared body/footer rules reference --bg-color and,
-           in the production build, Vite emits <link> tags for external CSS
-           AFTER this page's own inline <style> regardless of their order
-           in source — so global.css's rule wins the cascade there even
-           though this page's own inline body rule (below) wins in dev.
-           Defining it here means it resolves correctly either way. */
-        --bg-color: #f4f4f4;
-        --border: 1px solid var(--text-dark);
-      }
-
-      body {
-        background-color: #f4f4f4;
-      }
-
-      /* ─── HERO ─────────────────────────────────────────── */
-      .page-hero {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        width: 100%;
-        max-width: 1800px;
-        margin: 0 auto;
-        min-height: 60vh;
-      }
-      .hero-title-block {
-        grid-column: 1;
-        background-color: #f4f4f4;
-        padding: 7vw 4vw;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-      }
-      .hero-title-block h1 {
-        font-size: clamp(2.5rem, 8vw, 8rem);
-        line-height: 0.85;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: -0.04em;
-        margin-bottom: 2rem;
-        max-width: 8ch;
-      }
-      .hero-title-block .subtitle {
-        font-size: clamp(1rem, 1.8vw, 1.4rem);
-        font-weight: 500;
-        line-height: 1.5;
-        max-width: 50ch;
-        color: var(--text-dark);
-      }
-      .hero-visual-block {
-        grid-column: 2;
-        background-color: #f4f4f4;
-        position: relative;
-        overflow: hidden;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        -webkit-mask-image: url('/assets/merge-m.svg');
-        mask-image: url('/assets/merge-m.svg');
-        -webkit-mask-size: auto 80%;
-        mask-size: auto 80%;
-        -webkit-mask-repeat: no-repeat;
-        mask-repeat: no-repeat;
-        -webkit-mask-position: center;
-        mask-position: center;
-      }
-      #bd-grid-container {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        align-content: center;
-        width: 100%;
-        height: 100%;
-        gap: var(--grid-gap);
-      }
-      .bd-shape-wrapper {
-        position: relative;
-        width: var(--shape-size);
-        height: var(--shape-size);
-        display: flex;
-        justify-content: center;
-        align-items: center;
-      }
-      .bd-shape {
-        width: 100%;
-        height: 100%;
-        position: absolute;
-        transform-origin: center center;
-      }
-      .bd-shape.circle {
-        border-radius: 50%;
-      }
-      .bd-shape.square {
-        border-radius: 0;
-      }
-      @media (max-width: 768px) {
-        .page-hero {
-          grid-template-columns: 1fr;
-          min-height: auto;
-        }
-        .hero-title-block {
-          padding: 15vw 4vw 5vw;
-        }
-        .hero-visual-block {
-          display: none;
-        }
-      }
-
-      /* ─── BAUHAUS GRID ─────────────────────────────────── */
-      .portfolio-section {
-        /* was padding: 0, so the grid sat on the viewport edge below 1400px.
-           roller-derby uses 4rem 2vw 8rem; same rhythm here. */
-        padding: 4rem 2vw 8rem;
-        background-color: #f4f4f4;
-        display: flex;
-        justify-content: center;
-      }
-      .bauhaus-grid {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        grid-auto-rows: auto;
-        width: 100%;
-        max-width: 1400px;
-        border-top: 1px solid #000;
-        border-left: var(--border);
-        background: #f4f4f4;
-      }
-      .b-tile {
-        container-type: inline-size;
-        border-right: var(--border);
-        border-bottom: var(--border);
-        padding: 2.5rem;
-        position: relative;
-        overflow: hidden;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        min-height: 240px;
-        transition:
-          background-color 0.4s ease,
-          color 0.4s ease;
-      }
-      .b-tile h2 {
-        font-size: clamp(1.8rem, 3vw, 2.5rem);
-        font-weight: 800;
-        line-height: 1.1;
-        margin-bottom: 1rem;
-        letter-spacing: -1px;
-      }
-      .b-tile h3 {
-        font-size: 1.25rem;
-        font-weight: 700;
-        margin-bottom: 0.5rem;
-      }
-      .b-tile .meta {
-        font-size: 0.75rem;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 0.12em;
-        margin-bottom: 0.5rem;
-        display: block;
-      }
-
-      .span-col-2 {
-        grid-column: span 2;
-      }
-      .span-col-3 {
-        grid-column: span 3;
-      }
-      .span-col-4 {
-        grid-column: span 4;
-      }
-      .span-row-2 {
-        grid-row: span 2;
-      }
-
-      .span-col-404-text {
-        grid-column: span 3;
-      }
-      .span-col-404-img {
-        grid-column: span 1;
-      }
-
-      .bg-primary-teal {
-        --tile-bg: var(--primary-teal);
-        --tile-text: #fff;
-        background-color: var(--tile-bg);
-        color: var(--tile-text);
-      }
-      .bg-accent-lime {
-        --tile-bg: var(--accent-lime);
-        --tile-text: var(--text-dark);
-        background-color: var(--tile-bg);
-        color: var(--tile-text);
-      }
-      .bg-services {
-        --tile-bg: var(--yellow);
-        --tile-text: var(--text-dark);
-        background-color: var(--tile-bg);
-        color: var(--tile-text);
-      }
-
-      .img-tile {
-        padding: 0;
-        display: block;
-      }
-      .img-tile img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-        transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
-      }
-      .img-tile:hover img {
-        transform: scale(1.04);
-      }
-
-      .list-clean {
-        list-style: none;
-        line-height: 2;
-        font-size: 0.9375rem;
-      }
-      .testimonial-quote {
-        font-size: clamp(1.2rem, 2.5vw, 2rem);
-        font-style: italic;
-        font-weight: 500;
-        line-height: 1.3;
-        margin-bottom: 1.5rem;
-      }
-      .quote-icon {
-        background-color: var(--quote-color, var(--accent-lime));
-        mask-image: url("data:image/svg+xml,%3Csvg width='265' height='266' viewBox='0 0 265 266' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M82.8125 66.5C55.4779 66.5 33.125 88.9373 33.125 116.375V199.5H115.938V116.375H49.6875C49.6875 97.9316 64.4385 83.125 82.8125 83.125V66.5ZM198.75 66.5C171.415 66.5 149.062 88.9373 149.062 116.375V199.5H231.875V116.375H165.625C165.625 97.9316 180.376 83.125 198.75 83.125V66.5ZM49.6875 133H99.375V182.875H49.6875V133ZM165.625 133H215.312V182.875H165.625V133Z' fill='%23FF7500'/%3E%3C/svg%3E");
-        mask-size: contain;
-        mask-repeat: no-repeat;
-        -webkit-mask-image: url("data:image/svg+xml,%3Csvg width='265' height='266' viewBox='0 0 265 266' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M82.8125 66.5C55.4779 66.5 33.125 88.9373 33.125 116.375V199.5H115.938V116.375H49.6875C49.6875 97.9316 64.4385 83.125 82.8125 83.125V66.5ZM198.75 66.5C171.415 66.5 149.062 88.9373 149.062 116.375V199.5H231.875V116.375H165.625C165.625 97.9316 180.376 83.125 198.75 83.125V66.5ZM49.6875 133H99.375V182.875H49.6875V133ZM165.625 133H215.312V182.875H165.625V133Z' fill='%23FF7500'/%3E%3C/svg%3E");
-        -webkit-mask-size: contain;
-        -webkit-mask-repeat: no-repeat;
-        width: 60px;
-        height: 60px;
-        position: absolute;
-      }
-      .quote-icon.top {
-        top: 1.5rem;
-        left: 1.5rem;
-      }
-      .quote-icon.bottom {
-        bottom: 1.5rem;
-        right: 1.5rem;
-        transform: rotate(180deg);
-      }
-      .quote-text {
-        font-size: 1.125rem;
-        line-height: 1.4;
-        font-weight: 700;
-        margin-bottom: 2rem;
-        padding: 3rem 1rem 0;
-      }
-      .quote-author {
-        font-size: 0.8125rem;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-        margin-top: auto;
-        opacity: 0.8;
-        padding: 0 1rem 1rem;
-      }
-      .quote-author::before {
-        content: '';
-      }
-
-      /* Interaction Adjustments */
-      #section-mergeworld-container {
-        width: 100%;
-        height: 100%;
-        position: relative;
-        display: block;
-      }
-      #container-mergeworld {
-        height: 100%;
-        width: 100%;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        background: #f8fdfc;
-      }
-      #section-flappym-container {
-        width: 100%;
-        height: 100%;
-        display: block;
-      }
-      #container-flappym {
-        width: 100%;
-        height: 100%;
-        min-height: 450px;
-        background: var(--dark-gray);
-        border-top: none;
-      }
-      #section-erg-container {
-        width: 100%;
-        height: 100%;
-        min-height: 600px;
-        display: block;
-      }
-      #erg-canvas-container {
-        width: 100%;
-        height: 100%;
-        min-height: 500px;
-        background: #fff;
-      }
-
-      .web-thumb-tilted {
-        width: 100%;
-        transform: rotate(-12deg) scale(1.1);
-        margin-top: 2rem;
-      }
-      /* Phones: the tilted, scaled screenshot spilled 6px past the screen and
-         made the page scroll sideways. Keep the tilt, drop the upscale, clip it. */
-      @media (max-width: 768px) {
-        .web-thumb-tilted {
-          transform: rotate(-12deg) scale(0.92);
-        }
-        #tile-built-404-visual {
-          overflow: hidden !important;
-        }
-      }
-      .tshirt-render {
-        width: 100%;
-        height: auto;
-        object-fit: contain;
-      }
-
-      /* Mergeworld Bauhaus Grid Overrides */
-      #container-mergeworld .marketing-column {
-        display: none;
-      }
-      #container-mergeworld .page-container {
-        display: block;
-        height: 100%;
-        width: 100%;
-      }
-      #container-mergeworld .demo-column {
-        padding: 0;
-        height: 100%;
-        width: 100%;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-      }
-      #container-mergeworld .demo-container {
-        max-width: none;
-        border-radius: 0;
-        border: none;
-        box-shadow: none;
-        height: 100%;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        background: transparent;
-      }
-      #container-mergeworld .control-bar {
-        margin: 1rem auto;
-        width: 90%;
-      }
-
-      #container-mergeworld [data-stage] {
-        opacity: 0;
-        transition: opacity 0.5s ease;
-      }
-      #container-mergeworld [data-stage].visible {
-        opacity: 1;
-      }
-
-      /* Accessibility Button */
-      .btn-accessible {
-        display: inline-block;
-        padding: 12px 24px;
-        border: 2px solid var(--dark-teal);
-        color: var(--dark-teal);
-        background: transparent;
-        border-radius: 30px;
-        font-weight: 800;
-        text-decoration: none;
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-        transition: all 0.3s ease;
-      }
-      .btn-accessible:hover {
-        background: var(--dark-teal);
-        color: #fff;
-      }
-
-      /* Fix for data-stage transitions */
-      #container-mergeworld [data-stage] {
-        opacity: 0;
-        transform: translateY(20px);
-        transition:
-          opacity 0.6s ease,
-          transform 0.6s ease;
-      }
-      #container-mergeworld [data-stage].visible {
-        opacity: 1;
-        transform: translateY(0);
-      }
-
-      @media (max-width: 900px) {
-        .bauhaus-grid {
-          grid-template-columns: repeat(2, 1fr);
-        }
-        .span-col-3,
-        .span-col-4,
-        .span-col-404-text {
-          grid-column: span 2;
-        }
-        .span-col-404-img {
-          grid-column: span 1;
-        }
-      }
-      @media (max-width: 768px) {
-        .bauhaus-grid {
-          grid-template-columns: 1fr;
-        }
-        .span-col-2,
-        .span-col-3,
-        .span-col-4,
-        .span-col-404-text,
-        .span-col-404-img {
-          grid-column: span 1;
-        }
-      }
-    </style>
 
     <link rel="canonical" href="https://heathernew.com/work/built-different" />
     <meta property="og:type" content="website" />
@@ -486,58 +56,37 @@
     </header>
 
     <main id="main-content">
-      <!-- HERO HEADER -->
-      <header class="page-hero">
-        <div class="hero-title-block">
-          <h1>Built Different</h1>
-          <p class="subtitle">
+      <header class="ds-page-hero bd-hero">
+        <div class="ds-page-hero__text">
+          <h1 class="ds-page-hero__title">Built Different</h1>
+          <p class="ds-page-hero__subtitle">
             UI design for MERGE's agency website: I took the homepage concept across a lean set of twenty components and carried a half-finished design system to launch, on Sitecore, in a three-month sprint.
           </p>
         </div>
-        <div class="hero-visual-block">
+        <div class="ds-page-hero__media bd-hero-visual" aria-hidden="true">
           <div id="bd-grid-container"></div>
         </div>
       </header>
 
-      <div class="portfolio-section">
-        <!-- Breadcrumb placeholder: Heather is choosing the final design. -->
-        <nav class="breadcrumb-cell" aria-label="Breadcrumb">
-          <ol>
-            <li><a href="/">Home</a></li>
-            <li><a href="/work/">Work</a></li>
-            <li aria-current="page">Built Different</li>
-          </ol>
-        </nav>
-        <div class="bauhaus-grid">
-          <!-- MERGE HERO STATIC IMAGE -->
-          <div id="tile-built-static-hero" class="b-tile img-tile span-col-4">
+      <div class="ds-page-body">
+        <load src="../src/partials/components/breadcrumb.html" section="Work" section_href="/work/" title="Built Different" />
+        <div class="ds-grid">
+          <figure id="tile-built-static-hero" class="ds-image-tile ds-span--full">
             <img src="/assets/merge/static_hero.png" alt="MERGE Agency Website" />
-          </div>
+          </figure>
 
-          <!-- LEFT COLUMN: intro-text grows to fill, cro-quote pinned to bottom -->
-          <div class="span-col-2 span-row-2" style="display: flex; flex-direction: column">
-            <div
-              id="tile-built-intro-text"
-              class="b-tile"
-              style="flex: 1; justify-content: flex-start; gap: 2rem"
-            >
-              <div class="marketing-content">
-                <h2>Modular Design System &amp; Web Architecture</h2>
-
-                <div
-                  style="
-                    margin: 2rem 0;
-                    display: grid;
-                    grid-template-columns: 1fr 1fr;
-                    gap: 1rem;
-                    font-size: 0.875rem;
-                  "
-                >
-                  <div><strong>Client:</strong> MERGE</div>
-                  <div><strong>Role:</strong> UI Designer</div>
-                  <div><strong>Stakeholders:</strong> CMOs &amp; CTOs</div>
-                  <div><strong>Timeline:</strong> 3 Month Sprint</div>
-                </div>
+          <!-- Left column: intro grows to fill, the CRO quote sits under it -->
+          <div class="bd-stack ds-span--half ds-span--tall">
+            <article id="tile-built-intro-text" class="ds-tile ds-tone--light-gray bd-intro">
+              <div>
+                <h2 class="ds-tile__title">Modular Design System &amp; Web Architecture</h2>
+                <load
+                  src="../src/partials/components/project-metadata.html"
+                  label1="Client" value1="MERGE"
+                  label2="Role" value2="UI Designer"
+                  label3="Stakeholders" value3="CMOs &amp; CTOs"
+                  label4="Timeline" value4="3 month sprint"
+                />
 
                 <h3>Solving for Scale, Not Just Aesthetics</h3>
                 <p>
@@ -549,43 +98,27 @@
                   It launched at BUILT 2025, where the event was the deadline, as the MVP for MERGE's new brand: a modular foundation made to grow with the company. It did. The redesigned mergeworld.com is now live, carrying the brand further. Congratulations to the MERGE website team on the launch.
                 </p>
 
-                <a
-                  href="https://mergeworld.com"
-                  target="_blank"
-                  rel="noopener"
-                  class="btn-accessible"
-                  style="margin: 2rem 0"
-                  >Visit the new MERGEWORLD.COM</a
-                >
+                <a class="ds-button ds-button--outline bd-visit" href="https://mergeworld.com" target="_blank" rel="noopener">Visit the new MERGEWORLD.COM</a>
 
-                <h3>Bridging Design & Development</h3>
+                <h3>Bridging Design &amp; Development</h3>
                 <p>
                   Static Figma files don't always translate accurately to code, so I often built working demos of components to show the intent and get stakeholder approval. With a downsized team, I also filled in the gaps wherever the build needed it.
                 </p>
               </div>
-            </div>
-            <div
-              id="tile-built-cro-quote"
-              class="b-tile bg-dark-gray"
-              style="--quote-color: var(--accent-lime); min-height: 0"
-            >
-              <div class="quote-icon top"></div>
-              <div class="quote-text">
-                "The website proved to be a valuable co-pilot to my engagement! I know we want to do
-                more, but it’s just as exciting to celebrate the moments of impression along the
-                way!"
-              </div>
-              <div class="quote-author">Heidi West, CRO MERGE</div>
-              <div class="quote-icon bottom"></div>
-            </div>
+            </article>
+            <load
+              src="../src/partials/components/testimonial.html"
+              layout="tile"
+              tone="dark-gray"
+              span="half"
+              quote="“The website proved to be a valuable co-pilot to my engagement! I know we want to do more, but it’s just as exciting to celebrate the moments of impression along the way!”"
+              author="Heidi West"
+              role="CRO, MERGE"
+            />
           </div>
 
-          <!-- RIGHT COLUMN: interactive demo spans full height -->
-          <div
-            id="tile-built-interactive-demo"
-            class="b-tile span-col-2 span-row-2"
-            style="padding: 0"
-          >
+          <!-- Right column: the live homepage demo, full height -->
+          <div id="tile-built-interactive-demo" class="ds-image-tile ds-span--half ds-span--tall">
             <section id="section-mergeworld-container">
               <div id="container-mergeworld">
                 <load src="../src/partials/section-mergeworld.html" />
@@ -593,27 +126,17 @@
             </section>
           </div>
 
-          <!-- ROW 3: 404 WEB IMAGE TILTED + TEXT (~60%) -->
-          <div
-            id="tile-built-404-visual"
-            class="b-tile span-col-404-img bg-light-gray"
-            style="display: flex; align-items: center; justify-content: center; overflow: visible"
-          >
+          <div id="tile-built-404-visual" class="ds-tile ds-tone--light-gray ds-span--quarter bd-404-visual">
             <img src="/assets/404/search-desktop.png" alt="404 page" class="web-thumb-tilted" />
           </div>
-          <div
-            id="tile-built-404-text"
-            class="b-tile span-col-404-text bg-white"
-            style="justify-content: center"
-          >
-            <h2>Even our errors are Built Different.</h2>
-            <p style="font-size: 1.1875rem; line-height: 1.6">
+          <article id="tile-built-404-text" class="ds-tile ds-tone--white ds-span--three-quarter bd-center">
+            <h2 class="ds-tile__title">Even our errors are Built Different.</h2>
+            <p>
               A 404 page is usually where visitors leave. We turned the dead end into a brand moment: Flappy M, a physics-based browser game in plain JavaScript that keeps people playing even when they're lost.
             </p>
-          </div>
+          </article>
 
-          <!-- ROW 4: FLAPPY M GAME FULL WIDTH -->
-          <div id="tile-built-flappym" class="b-tile bg-dark-gray span-col-4" style="padding: 0">
+          <div id="tile-built-flappym" class="ds-image-tile ds-tone--dark-gray ds-span--full">
             <section id="section-flappym-container">
               <div id="container-flappym">
                 <load src="../src/partials/flappym.html" />
@@ -621,50 +144,25 @@
             </section>
           </div>
 
-          <!-- ROW 5: CULTURE T-SHIRT (2 COLS, TALL) -->
-          <div
-            id="tile-built-tshirt"
-            class="b-tile span-col-2"
-            style="
-              min-height: 800px;
-              display: flex;
-              align-items: center;
-              justify-content: center;
-              background: #fff;
-            "
-          >
-            <img
-              src="/assets/merge/built-different-tshirt2.png"
-              alt="MERGE Built Different Tshirt"
-              class="tshirt-render"
-            />
-          </div>
-          <div
-            id="tile-built-extending-brand"
-            class="b-tile bg-orange span-col-2"
-            style="justify-content: flex-start; gap: 3rem"
-          >
+          <figure id="tile-built-tshirt" class="ds-image-tile ds-image-tile--on-color ds-tone--white ds-span--half bd-tshirt">
+            <img src="/assets/merge/built-different-tshirt2.png" alt="MERGE Built Different Tshirt" />
+          </figure>
+          <article id="tile-built-extending-brand" class="ds-tile ds-tone--orange ds-span--half bd-top">
             <div>
-              <h2>Extending the Brand System</h2>
-              <p style="font-size: 1.125rem; line-height: 1.6; margin-bottom: 2rem">
+              <h2 class="ds-tile__title">Extending the Brand System</h2>
+              <p>
                 I meet the brand where it lives, whether that's in code, on a t-shirt, or within
                 internal culture.
               </p>
-
-              <h3 style="text-transform: uppercase; font-size: 1.1875rem">
-                Physical Brand (MMMERCH)
-              </h3>
-              <p>
-                Fun one: my T-shirt design was chosen and printed as MERGE merch.
-              </p>
+              <h3>Physical Brand (MMMERCH)</h3>
+              <p>Fun one: my T-shirt design was chosen and printed as MERGE merch.</p>
             </div>
-          </div>
+          </article>
 
-          <!-- ROW 6: ERG PHYSICS FULL WIDTH -->
-          <div id="tile-built-erg-physics" class="b-tile bg-white span-col-4" style="padding: 0">
+          <div id="tile-built-erg-physics" class="ds-image-tile ds-tone--white ds-span--full">
             <section id="section-erg-container">
-              <div style="padding: 2.5rem 2.5rem 0">
-                <h3>Inclusion in Motion: ERG branding</h3>
+              <div class="bd-erg-intro">
+                <h3 class="ds-tile__title">Inclusion in Motion: ERG Branding</h3>
                 <p>
                   MERGE has 9 ERGs including: Caregivers, Interfaith, Generational, LGBTQIA+,
                   Military, POC, Women in Tech, Remote, and Wellness. These ERGs have different
@@ -673,147 +171,73 @@
                   simple symbolism, M to tie us together. The interaction below became a quick idea
                   exploration to show them to you. It is using physics-based interaction models that
                   I feel conceptually fit our ecosystem.
-                  <strong
-                    >Click the logo coins below to interact. Hold to move. Mouse to the far right to
-                    keep scrolling down the page.</strong
-                  >
+                  <strong>Click the logo coins below to interact. Hold to move. Mouse to the far right to keep scrolling down the page.</strong>
                 </p>
               </div>
               <div id="erg-canvas-container"></div>
             </section>
           </div>
 
-          <!-- ROW 7: SECONDARY TESTIMONIALS (2 COLS) -->
-          <div
-            id="tile-built-maja-quote"
-            class="b-tile bg-dark-gray span-col-2"
-            style="--quote-color: var(--accent-lime)"
-          >
-            <div class="quote-icon top"></div>
-            <div class="quote-text">
-              "Heather - Your ability to jump in and take feedback with grace... has been invaluable
-              to the success of this build."
-            </div>
-            <div class="quote-author">Maja Cyrulik, Sr. Director, Digital Engineering</div>
-            <div class="quote-icon bottom"></div>
-          </div>
-          <div
-            id="tile-built-katie-quote"
-            class="b-tile bg-dark-gray span-col-2"
-            style="--quote-color: var(--accent-lime)"
-          >
-            <div class="quote-icon top"></div>
-            <div class="quote-text">
-              "This has been an incredible team to work with. The vision was matched by the
-              execution at every level."
-            </div>
-            <div class="quote-author">Katie Lukas, VP Group Experience Lead</div>
-            <div class="quote-icon bottom"></div>
-          </div>
+          <load
+            src="../src/partials/components/testimonial.html"
+            layout="tile"
+            tone="dark-gray"
+            span="half"
+            quote="“Heather - Your ability to jump in and take feedback with grace... has been invaluable to the success of this build.”"
+            author="Maja Cyrulik"
+            role="Sr. Director, Digital Engineering"
+          />
+          <load
+            src="../src/partials/components/testimonial.html"
+            layout="tile"
+            tone="dark-gray"
+            span="half"
+            quote="“This has been an incredible team to work with. The vision was matched by the execution at every level.”"
+            author="Katie Lukas"
+            role="VP Group Experience Lead"
+          />
 
-          <!-- ROW 8: CREDITS SOPHISTICATED -->
-          <div
-            id="tile-built-credits"
-            class="b-tile bg-primary-teal span-col-4"
-            style="padding: 4rem 2.5rem"
-          >
-            <span class="meta" style="color: var(--dark-teal); margin-bottom: 2rem"
-              >Collaborative Excellence, The Launch Squad</span
-            >
-            <div
-              style="
-                display: grid;
-                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-                gap: 3rem;
-              "
-            >
-              <div class="credit-group">
-                <h4
-                  style="
-                    font-weight: 800;
-                    text-transform: uppercase;
-                    font-size: 0.875rem;
-                    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
-                    padding-bottom: 0.5rem;
-                    margin-bottom: 1rem;
-                  "
-                >
-                  Core Team
-                </h4>
-                <ul class="list-clean" style="font-weight: 500">
-                  <li><strong style="font-weight: 800">Heather New:</strong> UI Designer</li>
-                  <li>
-                    <strong style="font-weight: 800">Austin Melendez:</strong> Dev Engineering
-                  </li>
-                  <li><strong style="font-weight: 800">Ryan Reece:</strong> Dev Engineering</li>
-                  <li><strong style="font-weight: 800">Tom Farina:</strong> Dev Engineering</li>
-                </ul>
+          <article id="tile-built-credits" class="ds-tile ds-tone--teal ds-span--full">
+            <span class="ds-tile__meta">Collaborative Excellence, The Launch Squad</span>
+            <div class="ds-credits">
+              <div class="ds-credits__columns">
+                <div class="ds-credits__group">
+                  <h3>Core Team</h3>
+                  <ul class="list-clean">
+                    <li><strong>Heather New:</strong> UI Designer</li>
+                    <li><strong>Austin Melendez:</strong> Dev Engineering</li>
+                    <li><strong>Ryan Reece:</strong> Dev Engineering</li>
+                    <li><strong>Tom Farina:</strong> Dev Engineering</li>
+                  </ul>
+                </div>
+                <div class="ds-credits__group">
+                  <h3>Leadership</h3>
+                  <ul class="list-clean">
+                    <li><strong>Katie Lukas:</strong> Leadership</li>
+                    <li><strong>TTa Cruver:</strong> Project Management</li>
+                    <li><strong>Suzanne Brendle:</strong> Content Strategy</li>
+                    <li><strong>Hanna Dodd:</strong> Requirements</li>
+                  </ul>
+                </div>
+                <div class="ds-credits__group">
+                  <h3>Support</h3>
+                  <ul class="list-clean">
+                    <li><strong>Misty Castaldi:</strong> UX Support</li>
+                    <li><strong>Adam Fox:</strong> UI Kit</li>
+                    <li><strong>Evan Cohen:</strong> Analytics</li>
+                  </ul>
+                </div>
               </div>
-              <div class="credit-group">
-                <h4
-                  style="
-                    font-weight: 800;
-                    text-transform: uppercase;
-                    font-size: 0.875rem;
-                    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
-                    padding-bottom: 0.5rem;
-                    margin-bottom: 1rem;
-                  "
-                >
-                  Leadership
-                </h4>
-                <ul class="list-clean" style="font-weight: 500">
-                  <li><strong style="font-weight: 800">Katie Lukas:</strong> Leadership</li>
-                  <li><strong style="font-weight: 800">TTa Cruver:</strong> Project Management</li>
-                  <li>
-                    <strong style="font-weight: 800">Suzanne Brendle:</strong> Content Strategy
-                  </li>
-                  <li><strong style="font-weight: 800">Hanna Dodd:</strong> Requirements</li>
-                </ul>
-              </div>
-              <div class="credit-group">
-                <h4
-                  style="
-                    font-weight: 800;
-                    text-transform: uppercase;
-                    font-size: 0.875rem;
-                    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
-                    padding-bottom: 0.5rem;
-                    margin-bottom: 1rem;
-                  "
-                >
-                  Support
-                </h4>
-                <ul class="list-clean" style="font-weight: 500">
-                  <li><strong style="font-weight: 800">Misty Castaldi:</strong> UX Support</li>
-                  <li><strong style="font-weight: 800">Adam Fox:</strong> UI Kit</li>
-                  <li><strong style="font-weight: 800">Evan Cohen:</strong> Analytics</li>
-                </ul>
-              </div>
+              <p id="built-different-disclosure" class="ds-credits__disclosure">
+                All MERGE brand assets and photography are copyright of MERGE. Collaborative
+                excellence drives every pixel.
+              </p>
             </div>
-          </div>
-
-          <!-- DISCLOSURE -->
-          <div
-            id="built-different-disclosure"
-            class="b-tile span-col-4"
-            style="text-align: center; padding: 1rem 2rem"
-          >
-            <p style="font-size: 0.8125rem; color: var(--text-grey)">
-              All MERGE brand assets and photography are copyright of MERGE. Collaborative
-              excellence drives every pixel.
-            </p>
-          </div>
+          </article>
         </div>
       </div>
     </main>
 
-    <style>
-      #built-different-disclosure {
-        min-height: 0 !important;
-        height: auto !important;
-      }
-    </style>
 
     <div id="footer-trigger"><load src="../src/partials/footer.html" /></div>
 

@@ -115,9 +115,10 @@
   text-transform: uppercase;
 }
 
-/* Project metadata: four facts; a row from lg, stacked on phones */
+/* Project metadata: four facts; 2 by 2, a row of four from lg */
 .ds-project-meta {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1px;
   margin: 0;
   background: var(--border-strong);

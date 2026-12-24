@@ -4,11 +4,10 @@
 .ds-breadcrumb {
   display: flex;
   max-width: 1400px;
-  margin-inline: auto;
   box-sizing: border-box;
   flex-wrap: wrap;
   gap: var(--space-2);
-  margin: 0;
+  margin: 0 auto;
   padding: var(--space-3) var(--space-4);
   list-style: none;
   background: var(--surface-page);
@@ -78,7 +77,7 @@
   font-weight: var(--font-weight-extrabold);
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--ds-ink, var(--text-muted));
 }
 .ds-credits__group ul {
   margin: 0;
@@ -89,16 +88,16 @@
   margin: 0;
   font-size: 1rem;
   line-height: 1.5;
-  color: var(--text-body);
+  color: var(--ds-ink, var(--text-body));
 }
 .ds-credits__disclosure {
   margin: 0;
   padding-top: var(--space-5);
-  border-top: 1px solid var(--light-gray);
+  border-top: 1px solid currentColor;
   font-size: 0.75rem;
   line-height: 1.67;
   text-align: center;
-  color: var(--text-muted);
+  color: var(--ds-ink, var(--text-muted));
 }
 
 /* Project pager */
@@ -147,7 +146,7 @@
     grid-template-columns: 1fr 1fr;
   }
   .ds-credits__columns {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   }
 }
 @media (min-width: 1024px) {
