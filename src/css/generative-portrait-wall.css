@@ -92,10 +92,18 @@ body#generative-portrait-wall-page {
 .block.filled-orange .block-label {
   color: var(--text-dark);
 }
-.block.filled-teal { background: var(--teal); }
-.block.filled-lime { background: var(--lime); }
-.block.filled-yellow { background: var(--yellow); }
-.block.filled-orange { background: var(--orange); }
+.block.filled-teal {
+  background: var(--teal);
+}
+.block.filled-lime {
+  background: var(--lime);
+}
+.block.filled-yellow {
+  background: var(--yellow);
+}
+.block.filled-orange {
+  background: var(--orange);
+}
 .block.filled-dark {
   background: var(--mid-gray);
   color: var(--white);
@@ -103,9 +111,15 @@ body#generative-portrait-wall-page {
 .block.filled-dark .block-label {
   color: var(--white);
 }
-.block.span-2 { grid-column: span 2; }
-.block.span-3 { grid-column: span 3; }
-.block.tall { grid-row: span 2; }
+.block.span-2 {
+  grid-column: span 2;
+}
+.block.span-3 {
+  grid-column: span 3;
+}
+.block.tall {
+  grid-row: span 2;
+}
 .block-note {
   font-size: 0.75rem;
   font-weight: 600;
