@@ -487,7 +487,9 @@
             windowWidth: document.documentElement.clientWidth,
             onclone: (doc) => {
               // The capture copy drops the buttons outright, so they leave no trailing page.
-              doc.querySelectorAll('.action-buttons, .skip-to-content, .hn-cookie').forEach((el) => el.remove());
+              doc
+                .querySelectorAll('.action-buttons, .skip-to-content, .hn-cookie')
+                .forEach((el) => el.remove());
               const card = doc.getElementById('export-content');
               if (card) card.style.paddingBottom = '0';
               // html2canvas cannot follow the data-state rules or currentColor on the
