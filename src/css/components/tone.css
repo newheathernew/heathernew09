@@ -1,7 +1,10 @@
 /* Tone: the tile color system shared by every organism.
    A tone sets the background, the text color and the accent (eyebrows,
    quote marks) together, matching the Figma Tile and Testimonial colors.
-   Color meaning: orange is code, teal is design, lime is strategy. */
+   Color meaning: orange is code, teal is design, lime is strategy.
+   Every accent is at least 3:1 against its background, so quote marks and
+   eyebrows stay visible (2026-12-25: light gray, teal, orange and yellow
+   accents darkened; they were 1.5 to 2:1). */
 
 .ds-tone--page {
   --ds-bg: var(--surface-page);
@@ -16,17 +19,17 @@
 .ds-tone--light-gray {
   --ds-bg: var(--light-gray);
   --ds-ink: var(--text-heading);
-  --ds-accent: var(--orange);
+  --ds-accent: var(--text-orange);
 }
 .ds-tone--teal {
   --ds-bg: var(--teal);
   --ds-ink: var(--text-heading);
-  --ds-accent: var(--yellow);
+  --ds-accent: var(--dark-gray);
 }
 .ds-tone--orange {
   --ds-bg: var(--orange);
   --ds-ink: var(--text-heading);
-  --ds-accent: var(--light-gray);
+  --ds-accent: var(--dark-gray);
 }
 .ds-tone--lime {
   --ds-bg: var(--lime);
@@ -36,7 +39,7 @@
 .ds-tone--yellow {
   --ds-bg: var(--yellow);
   --ds-ink: var(--text-heading);
-  --ds-accent: var(--teal);
+  --ds-accent: var(--dark-teal);
 }
 .ds-tone--dark-teal {
   --ds-bg: var(--dark-teal);
