@@ -4,57 +4,129 @@
    Color meaning: orange is code, teal is design, lime is strategy.
    Every accent is at least 3:1 against its background, so quote marks and
    eyebrows stay visible (2026-12-25: light gray, teal, orange and yellow
-   accents darkened; they were 1.5 to 2:1). */
+   accents darkened; they were 1.5 to 2:1).
+   Buttons and links follow the tone too (--ds-button-*, --ds-link,
+   --ds-pop-*, --ds-circle-*), so every button reads on every tile. */
 
 .ds-tone--page {
   --ds-bg: var(--surface-page);
   --ds-ink: var(--text-heading);
   --ds-accent: var(--text-link);
+  --ds-button-bg: var(--dark-teal);
+  --ds-button-ink: var(--text-on-dark);
+  --ds-link: var(--dark-teal);
+  --ds-pop-bg: var(--lime);
+  --ds-pop-ink: var(--text-heading);
+  --ds-circle-bg: var(--orange);
+  --ds-circle-ink: var(--text-heading);
 }
 .ds-tone--white {
   --ds-bg: var(--surface-raised);
   --ds-ink: var(--text-heading);
   --ds-accent: var(--text-link);
+  --ds-button-bg: var(--dark-teal);
+  --ds-button-ink: var(--text-on-dark);
+  --ds-link: var(--dark-teal);
+  --ds-pop-bg: var(--lime);
+  --ds-pop-ink: var(--text-heading);
+  --ds-circle-bg: var(--orange);
+  --ds-circle-ink: var(--text-heading);
 }
 .ds-tone--light-gray {
   --ds-bg: var(--light-gray);
   --ds-ink: var(--text-heading);
   --ds-accent: var(--text-orange);
+  --ds-button-bg: var(--dark-teal);
+  --ds-button-ink: var(--text-on-dark);
+  --ds-link: var(--dark-teal);
+  --ds-pop-bg: var(--lime);
+  --ds-pop-ink: var(--text-heading);
+  --ds-circle-bg: var(--orange);
+  --ds-circle-ink: var(--text-heading);
 }
 .ds-tone--teal {
   --ds-bg: var(--teal);
   --ds-ink: var(--text-heading);
   --ds-accent: var(--dark-gray);
+  --ds-button-bg: var(--dark-teal);
+  --ds-button-ink: var(--text-on-dark);
+  --ds-link: var(--text-heading);
+  --ds-pop-bg: var(--lime);
+  --ds-pop-ink: var(--text-heading);
+  --ds-circle-bg: var(--dark-gray);
+  --ds-circle-ink: var(--text-on-dark);
 }
 .ds-tone--orange {
   --ds-bg: var(--orange);
   --ds-ink: var(--text-heading);
   --ds-accent: var(--dark-gray);
+  --ds-button-bg: var(--dark-teal);
+  --ds-button-ink: var(--text-on-dark);
+  --ds-link: var(--text-heading);
+  --ds-pop-bg: var(--lime);
+  --ds-pop-ink: var(--text-heading);
+  --ds-circle-bg: var(--dark-gray);
+  --ds-circle-ink: var(--text-on-dark);
 }
 .ds-tone--lime {
   --ds-bg: var(--lime);
   --ds-ink: var(--text-heading);
   --ds-accent: var(--dark-teal);
+  --ds-button-bg: var(--dark-teal);
+  --ds-button-ink: var(--text-on-dark);
+  --ds-link: var(--dark-teal);
+  --ds-pop-bg: var(--dark-gray);
+  --ds-pop-ink: var(--text-on-dark);
+  --ds-circle-bg: var(--dark-gray);
+  --ds-circle-ink: var(--text-on-dark);
 }
 .ds-tone--yellow {
   --ds-bg: var(--yellow);
   --ds-ink: var(--text-heading);
   --ds-accent: var(--dark-teal);
+  --ds-button-bg: var(--dark-teal);
+  --ds-button-ink: var(--text-on-dark);
+  --ds-link: var(--text-heading);
+  --ds-pop-bg: var(--lime);
+  --ds-pop-ink: var(--text-heading);
+  --ds-circle-bg: var(--dark-gray);
+  --ds-circle-ink: var(--text-on-dark);
 }
 .ds-tone--dark-teal {
   --ds-bg: var(--dark-teal);
   --ds-ink: var(--text-on-dark);
   --ds-accent: var(--lime);
+  --ds-button-bg: var(--lime);
+  --ds-button-ink: var(--text-heading);
+  --ds-link: var(--text-on-dark);
+  --ds-pop-bg: var(--lime);
+  --ds-pop-ink: var(--text-heading);
+  --ds-circle-bg: var(--orange);
+  --ds-circle-ink: var(--text-heading);
 }
 .ds-tone--mid-gray {
   --ds-bg: var(--mid-gray);
   --ds-ink: var(--text-on-dark);
   --ds-accent: var(--lime);
+  --ds-button-bg: var(--lime);
+  --ds-button-ink: var(--text-heading);
+  --ds-link: var(--text-on-dark);
+  --ds-pop-bg: var(--lime);
+  --ds-pop-ink: var(--text-heading);
+  --ds-circle-bg: var(--orange);
+  --ds-circle-ink: var(--text-heading);
 }
 .ds-tone--dark-gray {
   --ds-bg: var(--dark-gray);
   --ds-ink: var(--text-on-dark);
   --ds-accent: var(--lime);
+  --ds-button-bg: var(--lime);
+  --ds-button-ink: var(--text-heading);
+  --ds-link: var(--text-on-dark);
+  --ds-pop-bg: var(--lime);
+  --ds-pop-ink: var(--text-heading);
+  --ds-circle-bg: var(--orange);
+  --ds-circle-ink: var(--text-heading);
 }
 
 [class*='ds-tone--'] {

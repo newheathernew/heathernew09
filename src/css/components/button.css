@@ -25,21 +25,22 @@
 }
 
 .ds-button--primary {
-  background: var(--dark-teal);
-  color: var(--text-on-dark);
+  background: var(--ds-button-bg, var(--dark-teal));
+  color: var(--ds-button-ink, var(--text-on-dark));
 }
 .ds-button--primary:hover {
-  background: var(--text-dark);
+  /* A darker shade of the tone's button, so the label keeps its contrast */
+  background: color-mix(in srgb, var(--ds-button-bg, var(--dark-teal)) 78%, #000);
 }
 
 .ds-button--outline {
-  border-color: var(--dark-teal);
-  color: var(--text-link);
+  border-color: var(--ds-link, var(--dark-teal));
+  color: var(--ds-link, var(--text-link));
   background: transparent;
 }
 .ds-button--outline:hover {
-  background: var(--dark-teal);
-  color: var(--text-on-dark);
+  background: var(--ds-link, var(--dark-teal));
+  color: var(--ds-bg, var(--text-on-dark));
 }
 
 .ds-button--outline-on-dark {
@@ -58,7 +59,7 @@
   border-radius: 0;
   letter-spacing: 0;
   text-transform: none;
-  color: var(--text-link);
+  color: var(--ds-link, var(--text-link));
 }
 .ds-button--text-link:hover {
   text-decoration: underline;
@@ -66,8 +67,8 @@
 
 .ds-button--secondary {
   border-radius: var(--radius-sm);
-  background: var(--lime);
-  color: var(--text-body);
+  background: var(--ds-pop-bg, var(--lime));
+  color: var(--ds-pop-ink, var(--text-body));
   font-weight: var(--font-weight-semibold);
   letter-spacing: 0;
   text-transform: none;
@@ -83,8 +84,8 @@
   width: 80px;
   height: 80px;
   padding: 0;
-  background: var(--orange);
-  color: var(--text-heading);
+  background: var(--ds-circle-bg, var(--orange));
+  color: var(--ds-circle-ink, var(--text-heading));
   font-size: 0.875rem;
   letter-spacing: 0.04em;
 }

@@ -708,6 +708,16 @@ a.b-tile:focus-visible .tile-link-text {
   h3 {
     font-size: 1.75rem;
   }
+  /* Keep the scale descending on phones: h4 was still 32px, above h3 */
+  h4 {
+    font-size: 1.5rem;
+  }
+  h5 {
+    font-size: 1.25rem;
+  }
+  h6 {
+    font-size: 1.125rem;
+  }
   .section {
     padding: 1rem 0;
   }
