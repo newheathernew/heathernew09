@@ -309,7 +309,9 @@
               <span class="ds-doc__spec" aria-live="off"></span>
             </div>
             <div class="ds-doc__type-sample" data-spec>
-              <p class="ds-statement">Each active ingredient is a character, with a reason to keep hunting.</p>
+              <p class="ds-statement">
+                Each active ingredient is a character, with a reason to keep hunting.
+              </p>
             </div>
           </div>
           <div class="ds-doc__type">
@@ -356,7 +358,9 @@
               <span class="ds-doc__spec" aria-live="off"></span>
             </div>
             <div class="ds-doc__type-sample" data-spec>
-              <p class="ds-page-hero__subtitle">One or two sentences on what it was, who it was for and what I did.</p>
+              <p class="ds-page-hero__subtitle">
+                One or two sentences on what it was, who it was for and what I did.
+              </p>
             </div>
           </div>
           <div class="ds-doc__type">
@@ -367,7 +371,10 @@
               <span class="ds-doc__spec" aria-live="off"></span>
             </div>
             <div class="ds-doc__type-sample" data-spec>
-              <p class="ds-doc__p">Rooted in logic and structure. Whether building robust digital systems or experimenting with AI models, I focus on performance and accessibility.</p>
+              <p class="ds-doc__p">
+                Rooted in logic and structure. Whether building robust digital systems or
+                experimenting with AI models, I focus on performance and accessibility.
+              </p>
             </div>
           </div>
           <div class="ds-doc__type">
@@ -378,7 +385,9 @@
               <span class="ds-doc__spec" aria-live="off"></span>
             </div>
             <div class="ds-doc__type-sample" data-spec>
-              <div class="ds-prose"><p>Long-form text at a 70 character measure, for policies and articles.</p></div>
+              <div class="ds-prose">
+                <p>Long-form text at a 70 character measure, for policies and articles.</p>
+              </div>
             </div>
           </div>
           <div class="ds-doc__type">
@@ -410,7 +419,9 @@
       </div>
 
       <h2 class="ds-doc__level">Atoms</h2>
-      <p class="ds-doc__name">Button · every variant on every tone (live contrast: label against its own fill)</p>
+      <p class="ds-doc__name">
+        Button · every variant on every tone (live contrast: label against its own fill)
+      </p>
       <div class="ds-grid">
         <div class="ds-tile ds-tone--page ds-span--full ds-doc__btnrow">
           <span class="ds-tile__meta">Page · ds-tone--page</span>
@@ -1073,8 +1084,14 @@
         const px = (v) => Math.round(parseFloat(v) * 10) / 10;
         const specs = () => {
           document.querySelectorAll('[data-spec]').forEach((box) => {
-            const el = box.querySelector('.ds-tile h3, :scope > *:not(.ds-tile), .ds-tile h3') || box.firstElementChild;
-            const t = el.matches('.ds-prose') ? el.querySelector('p') : el.matches('pre') ? el.querySelector('code') || el : el;
+            const el =
+              box.querySelector('.ds-tile h3, :scope > *:not(.ds-tile), .ds-tile h3') ||
+              box.firstElementChild;
+            const t = el.matches('.ds-prose')
+              ? el.querySelector('p')
+              : el.matches('pre')
+                ? el.querySelector('code') || el
+                : el;
             const c = getComputedStyle(t);
             const lh = c.lineHeight === 'normal' ? 'normal' : px(c.lineHeight) + 'px';
             const ls = c.letterSpacing === 'normal' ? '0' : px(c.letterSpacing) + 'px';
@@ -1115,10 +1132,16 @@
             tag.textContent = `${r.toFixed(1)}:1 ${r >= 4.5 ? 'AA' : r >= 3 ? 'AA large' : 'fails'}`;
           });
         };
-        const run = () => { specs(); ratios(); };
+        const run = () => {
+          specs();
+          ratios();
+        };
         (document.fonts ? document.fonts.ready : Promise.resolve()).then(run);
         let t;
-        window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(specs, 150); });
+        window.addEventListener('resize', () => {
+          clearTimeout(t);
+          t = setTimeout(specs, 150);
+        });
       })();
     </script>
   </body>
