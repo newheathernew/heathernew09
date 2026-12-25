@@ -22,6 +22,7 @@ body#grace-page {
   padding-bottom: var(--space-6);
 }
 .gm-gallery > .ds-tile__title,
+.gm-gallery > .ds-display,
 .gm-gallery > p {
   padding-inline: var(--space-tile);
   max-width: calc(70ch + 2 * var(--space-tile));
@@ -30,20 +31,8 @@ body#grace-page {
   color: var(--text-orange);
   font-weight: var(--font-weight-bold);
 }
-/* An auto-fill grid inside a flex tile would size to all its thumbnails */
-.gm-gallery .gallery-grid {
-  width: 100%;
-  min-width: 0;
-}
 #inktober-fest[hidden] {
   display: none;
-}
-
-/* Section headlines that run larger than a tile title */
-.gm-display {
-  font-size: clamp(2.25rem, 5vw, 4.5rem);
-  line-height: 1;
-  letter-spacing: -0.03em;
 }
 
 /* Dashboard: the robot spans the three story tiles beside it */
@@ -124,120 +113,6 @@ body#grace-page {
   .quote-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-}
-
-/* Hidden archive days stay hidden, even the failed tiles that set display: flex */
-.gallery-grid > [hidden] {
-  display: none !important;
-}
-.gallery-more {
-  display: block;
-  margin: 1.5rem auto 0;
-  font: inherit;
-  font-weight: 800;
-  font-size: 0.9375rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  padding: 0.875rem 2rem;
-  border: 1px solid currentColor;
-  background: transparent;
-  color: inherit;
-  cursor: pointer;
-}
-.gallery-more:hover {
-  background: #111;
-  color: #fff;
-}
-.gallery-more[hidden] {
-  display: none;
-}
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-  gap: 2px;
-  padding: 2px;
-  max-width: 1800px;
-  margin: 0 auto;
-}
-
-.grace-tile {
-  position: relative;
-  aspect-ratio: 1;
-  overflow: hidden;
-  cursor: pointer;
-  background: #000;
-}
-
-.grace-tile img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.4s ease;
-}
-
-.grace-tile:hover img {
-  transform: scale(1.08);
-}
-
-/* Keyboard focus shows what hover shows, plus a ring. The ring is drawn
-   on a pseudo-element so the image cannot cover it. */
-.grace-tile:focus-visible {
-  outline: none;
-}
-.grace-tile:focus-visible::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border: 4px solid var(--accent-lime, #b2f81d);
-  outline: 2px solid #111;
-  outline-offset: -6px;
-  pointer-events: none;
-}
-.grace-tile:focus-visible .tile-date {
-  opacity: 1;
-}
-
-.grace-tile .tile-date {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: 0.4rem 0.5rem;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.625rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  color: #fff;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.75), transparent);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.grace-tile:hover .tile-date {
-  opacity: 1;
-}
-
-.grace-tile.failed {
-  background: repeating-linear-gradient(135deg, #1a1a1a, #1a1a1a 8px, #111 8px, #111 16px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.grace-tile.failed .failed-label {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.625rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--orange);
-  text-align: center;
-  opacity: 0.85;
-}
-
-.grace-tile.failed .tile-date {
-  opacity: 1;
-  background: none;
 }
 
 .lightbox-image.failed {

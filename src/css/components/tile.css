@@ -146,3 +146,22 @@ a.ds-image-tile:focus-visible {
   background-color: var(--ds-bg, var(--dark-gray));
   color: var(--ds-ink, var(--text-on-dark));
 }
+
+/* Display headline: an oversized one-line statement in a tile ("Keep
+   Rolling.", "Design is a lifestyle."). Uppercase by default; add
+   ds-display--as-written to keep the text's own case (code, names). */
+.ds-display {
+  margin: 0;
+  font-size: clamp(2.25rem, 5vw, 4.5rem);
+  font-weight: var(--font-weight-extrabold);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.ds-display--xl {
+  font-size: clamp(2.5rem, 7vw, 6.5rem);
+}
+.ds-display--as-written {
+  text-transform: none;
+}

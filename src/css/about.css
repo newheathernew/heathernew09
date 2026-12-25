@@ -167,15 +167,6 @@ body#about-page {
   }
 }
 
-/* --- Tiles --- */
-.ab-display {
-  margin: 0;
-  overflow-wrap: anywhere;
-  font-size: clamp(2.5rem, 7vw, 6.5rem);
-  font-weight: var(--font-weight-extrabold);
-  line-height: 1;
-  letter-spacing: -0.03em;
-}
 .ab-quote {
   max-width: 900px;
   font-size: clamp(1.5rem, 2.6vw, 2.1875rem);
@@ -314,12 +305,3 @@ body#about-page {
   margin-top: auto;
 }
 
-/* Code-cased sign-off: lowercase, sized to stay on one or two lines */
-.ab-hello {
-  margin: 0;
-  font-size: clamp(1.75rem, 4.5vw, 4rem);
-  font-weight: var(--font-weight-extrabold);
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  overflow-wrap: anywhere;
-}

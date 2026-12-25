@@ -162,7 +162,7 @@
             class="ds-tile ds-tone--white ds-span--full gm-gallery"
             hidden
           >
-            <h2 class="ds-tile__title gm-display">Inktober</h2>
+            <h2 class="ds-display">Inktober</h2>
             <p>
               For all of October, Grace trades her usual photographic style for pure black-and-white
               ink illustration, one official Inktober prompt word a day, drawn as the single,
@@ -172,7 +172,7 @@
                 >r/Inktober</a
               >.
             </p>
-            <div class="gallery-grid" id="inktober-grid"></div>
+            <div class="ds-thumbs" id="inktober-grid"></div>
           </section>
 
           <!-- THE DAILY ARCHIVE -->
@@ -186,8 +186,8 @@
               represents a single day's generation. Click on any image to open the inspector, read
               the underlying narrative.
             </p>
-            <div class="gallery-grid" id="gallery-grid"></div>
-            <button type="button" class="gallery-more" id="gallery-more" hidden>
+            <div class="ds-thumbs" id="gallery-grid"></div>
+            <button type="button" class="ds-thumbs__more" id="gallery-more" hidden>
               Show more days
             </button>
           </section>
@@ -197,7 +197,7 @@
             id="tile-grace-dashboard"
             class="ds-tile ds-tone--white ds-span--full ds-tile--middle"
           >
-            <h2 class="ds-tile__title gm-display">The Dashboard</h2>
+            <h2 class="ds-display">The Dashboard</h2>
           </div>
           <figure
             id="tile-grace-robot"
@@ -238,7 +238,7 @@
             id="tile-grace-critiques"
             class="ds-tile ds-tone--white ds-span--full ds-tile--middle"
           >
-            <h2 class="ds-tile__title gm-display">
+            <h2 class="ds-display">
               AI (Paula) critiquing<br />
               AI's (Grace's)<br />
               creative capabilities.
@@ -383,16 +383,16 @@
         function tileHTML(e, i) {
           if (e.failed) {
             return `
-            <div class="grace-tile failed" data-index="${i}" role="button" tabindex="0" aria-haspopup="dialog">
-              <span class="failed-label">NO<br />SIGNAL</span>
-              <span class="tile-date">${formatShort(e.date)}</span>
+            <div class="ds-thumb is-failed" data-index="${i}" role="button" tabindex="0" aria-haspopup="dialog">
+              <span class="ds-thumb__failed">NO<br />SIGNAL</span>
+              <span class="ds-thumb__label">${formatShort(e.date)}</span>
             </div>
           `;
           }
           return `
-          <div class="grace-tile" data-index="${i}" role="button" tabindex="0" aria-haspopup="dialog">
+          <div class="ds-thumb" data-index="${i}" role="button" tabindex="0" aria-haspopup="dialog">
             <img src="${e.image}" alt="Grace's drawing from ${formatLong(e.date)}" loading="lazy" />
-            <span class="tile-date">${formatShort(e.date)}</span>
+            <span class="ds-thumb__label">${formatShort(e.date)}</span>
           </div>
         `;
         }
@@ -483,7 +483,7 @@
         }
 
         function handleTileClick(ev) {
-          const tile = ev.target.closest('.grace-tile');
+          const tile = ev.target.closest('.ds-thumb');
           if (!tile) return;
           opener = tile;
           openLightbox(parseInt(tile.dataset.index, 10));
@@ -491,7 +491,7 @@
         // Enter and Space open a tile, the same as a click.
         function handleTileKey(ev) {
           if (ev.key !== 'Enter' && ev.key !== ' ') return;
-          if (!ev.target.classList.contains('grace-tile')) return;
+          if (!ev.target.classList.contains('ds-thumb')) return;
           ev.preventDefault();
           handleTileClick(ev);
         }
