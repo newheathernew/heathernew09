@@ -16,12 +16,6 @@ body#roller-derby-page {
   justify-content: center;
 }
 
-/* Headlines that run larger than a tile title */
-.rd-display {
-  font-size: clamp(2.25rem, 4.5vw, 5rem);
-  line-height: 1;
-  letter-spacing: -0.03em;
-}
 .rd-measure {
   max-width: 60ch;
 }

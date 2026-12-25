@@ -85,35 +85,35 @@
           </ol>
         </nav>
         <div class="fn-index-wrap">
-          <div class="fn-filters" role="group" aria-label="Filter Field Notes">
-            <button type="button" aria-pressed="true" data-filter="all">All</button>
-            <button type="button" aria-pressed="false" data-filter="agents">Agents</button>
-            <button type="button" aria-pressed="false" data-filter="hardware">Hardware</button>
-            <button type="button" aria-pressed="false" data-filter="experiments">
+          <div class="ds-chips" role="group" aria-label="Filter Field Notes">
+            <button type="button" class="ds-chip" aria-pressed="true" data-filter="all">All</button>
+            <button type="button" class="ds-chip" aria-pressed="false" data-filter="agents">Agents</button>
+            <button type="button" class="ds-chip" aria-pressed="false" data-filter="hardware">Hardware</button>
+            <button type="button" class="ds-chip" aria-pressed="false" data-filter="experiments">
               Experiments
             </button>
-            <button type="button" aria-pressed="false" data-filter="tools">Tools</button>
+            <button type="button" class="ds-chip" aria-pressed="false" data-filter="tools">Tools</button>
           </div>
-          <ul class="fn-index">
-            <li class="fn-card" data-type="experiments" data-date="2026-12-11">
+          <ul class="ds-card-grid">
+            <li class="ds-card" data-type="experiments" data-date="2026-12-11">
               <details
                 class="fn-pen"
                 data-pen-embed="https://codepen.io/ladywebhawk/embed/01a2675f-27c8-7274-8a2e-80c017c4f6ed?default-tab=result"
                 data-pen-title="Gemini Chat Thinking Animation Mock"
               >
-                <summary class="fn-face">
-                  <span class="fn-thumb"
+                <summary class="ds-card__face">
+                  <span class="ds-card__thumb"
                     ><img
                       src="/assets/field-notes/pens/gemini-thinking.jpg"
                       alt="Screenshot of the Gemini Chat Thinking Animation Mock pen"
                   /></span>
-                  <span class="fn-meta"
-                    ><time class="fn-date" datetime="2026-12-11">Dec 2026</time
-                    ><span class="fn-type">CodePen</span></span
+                  <span class="ds-card__meta"
+                    ><time class="ds-card__date" datetime="2026-12-11">Dec 2026</time
+                    ><span class="ds-card__type">CodePen</span></span
                   >
-                  <h2 class="fn-card-title">Gemini Chat Thinking Animation Mock</h2>
-                  <span class="fn-teaser">A mock of the thinking animation in a chat.</span>
-                  <span class="fn-cta" aria-hidden="true"
+                  <h2 class="ds-card__title">Gemini Chat Thinking Animation Mock</h2>
+                  <span class="ds-card__teaser">A mock of the thinking animation in a chat.</span>
+                  <span class="ds-card__cta" aria-hidden="true"
                     ><span class="fn-more">Play</span><span class="fn-less">Close</span></span
                   >
                 </summary>
@@ -130,46 +130,46 @@
                 </div>
               </details>
             </li>
-            <li class="fn-card" data-type="hardware" data-date="2026-09-06">
-              <a class="fn-face" href="/field-notes/skate-mouse">
-                <span class="fn-thumb"
+            <li class="ds-card" data-type="hardware" data-date="2026-09-06">
+              <a class="ds-card__face" href="/field-notes/skate-mouse">
+                <span class="ds-card__thumb"
                   ><img
                     src="/assets/ictrg/rollermouse.jpg"
                     alt="A Magic Mouse fitted with tiny quad skate wheels"
                 /></span>
-                <span class="fn-meta"
-                  ><time class="fn-date" datetime="2026-09-06">Sep 2026</time
-                  ><span class="fn-type">Hardware</span></span
+                <span class="ds-card__meta"
+                  ><time class="ds-card__date" datetime="2026-09-06">Sep 2026</time
+                  ><span class="ds-card__type">Hardware</span></span
                 >
-                <h2 class="fn-card-title">Magic Mouse Quad Skate</h2>
-                <span class="fn-teaser"
+                <h2 class="ds-card__title">Magic Mouse Quad Skate</h2>
+                <span class="ds-card__teaser"
                   >An Apple Magic Mouse turned into a working mini quad skate.</span
                 >
-                <span class="fn-cta">Read the case study <span aria-hidden="true">→</span></span>
+                <span class="ds-card__cta">Read the case study <span aria-hidden="true">→</span></span>
               </a>
             </li>
-            <li class="fn-card" data-type="experiments" data-date="2026-08-12">
+            <li class="ds-card" data-type="experiments" data-date="2026-08-12">
               <details
                 class="fn-pen"
                 data-pen-embed="https://codepen.io/ladywebhawk/embed/019ff791-c2a3-7943-9407-1ded2f435290?default-tab=result"
                 data-pen-title="A Creative Tech Mind Map"
               >
-                <summary class="fn-face">
-                  <span class="fn-thumb"
+                <summary class="ds-card__face">
+                  <span class="ds-card__thumb"
                     ><img
                       src="/assets/field-notes/pens/creative-tech-mind-map.jpg"
                       alt="Screenshot of the A Creative Tech Mind Map pen"
                   /></span>
-                  <span class="fn-meta"
-                    ><time class="fn-date" datetime="2026-08-12">Aug 2026</time
-                    ><span class="fn-type">CodePen</span></span
+                  <span class="ds-card__meta"
+                    ><time class="ds-card__date" datetime="2026-08-12">Aug 2026</time
+                    ><span class="ds-card__type">CodePen</span></span
                   >
-                  <h2 class="fn-card-title">A Creative Tech Mind Map</h2>
-                  <span class="fn-teaser"
+                  <h2 class="ds-card__title">A Creative Tech Mind Map</h2>
+                  <span class="ds-card__teaser"
                     >Blair Neal&#x27;s map of creative technology, built as live, interactive
                     HTML.</span
                   >
-                  <span class="fn-cta" aria-hidden="true"
+                  <span class="ds-card__cta" aria-hidden="true"
                     ><span class="fn-more">Play</span><span class="fn-less">Close</span></span
                   >
                 </summary>
@@ -186,59 +186,59 @@
                 </div>
               </details>
             </li>
-            <li class="fn-card" data-type="experiments" data-date="2026-06-23">
-              <a class="fn-face" href="/field-notes/comfyui-sd">
-                <span class="fn-thumb"
+            <li class="ds-card" data-type="experiments" data-date="2026-06-23">
+              <a class="ds-card__face" href="/field-notes/comfyui-sd">
+                <span class="ds-card__thumb"
                   ><img
                     src="/assets/comfyui/final.png"
                     alt="A ComfyUI render of a glowing orange keyboard"
                 /></span>
-                <span class="fn-meta"
-                  ><time class="fn-date" datetime="2026-06-23">Jun 2026</time
-                  ><span class="fn-type">Experiment</span></span
+                <span class="ds-card__meta"
+                  ><time class="ds-card__date" datetime="2026-06-23">Jun 2026</time
+                  ><span class="ds-card__type">Experiment</span></span
                 >
-                <h2 class="fn-card-title">Deconstructing Diffusion</h2>
-                <span class="fn-teaser">How ComfyUI and Stable Diffusion draw, step by step.</span>
-                <span class="fn-cta">Read the case study <span aria-hidden="true">→</span></span>
+                <h2 class="ds-card__title">Deconstructing Diffusion</h2>
+                <span class="ds-card__teaser">How ComfyUI and Stable Diffusion draw, step by step.</span>
+                <span class="ds-card__cta">Read the case study <span aria-hidden="true">→</span></span>
               </a>
             </li>
-            <li class="fn-card" data-type="tools" data-date="2026-06-23">
-              <a class="fn-face" href="/tools/screen-reader-demo">
-                <span class="fn-thumb"
-                  ><span class="fn-thumb-mark" style="background: var(--teal)" aria-hidden="true"
+            <li class="ds-card" data-type="tools" data-date="2026-06-23">
+              <a class="ds-card__face" href="/tools/screen-reader-demo">
+                <span class="ds-card__thumb"
+                  ><span class="ds-card__mark" style="background: var(--teal)" aria-hidden="true"
                     >((·))</span
                   ></span
                 >
-                <span class="fn-meta"
-                  ><time class="fn-date" datetime="2026-06-23">Jun 2026</time
-                  ><span class="fn-type">Tool</span></span
+                <span class="ds-card__meta"
+                  ><time class="ds-card__date" datetime="2026-06-23">Jun 2026</time
+                  ><span class="ds-card__type">Tool</span></span
                 >
-                <h2 class="fn-card-title">Screen Reader Simulator</h2>
-                <span class="fn-teaser"
+                <h2 class="ds-card__title">Screen Reader Simulator</h2>
+                <span class="ds-card__teaser"
                   >Built on the Web Speech API, to show teams how their pages actually sound.</span
                 >
-                <span class="fn-cta">Try it <span aria-hidden="true">→</span></span>
+                <span class="ds-card__cta">Try it <span aria-hidden="true">→</span></span>
               </a>
             </li>
-            <li class="fn-card" data-type="tools" data-date="2026-06-22">
+            <li class="ds-card" data-type="tools" data-date="2026-06-22">
               <details
                 class="fn-pen"
                 data-pen-embed="https://codepen.io/ladywebhawk/embed/019ef287-8ec0-7386-9daf-4d596d3a46f3?default-tab=result"
                 data-pen-title="QR Code Generator"
               >
-                <summary class="fn-face">
-                  <span class="fn-thumb"
+                <summary class="ds-card__face">
+                  <span class="ds-card__thumb"
                     ><img
                       src="/assets/field-notes/pens/qr-code-generator.jpg"
                       alt="Screenshot of the QR Code Generator pen"
                   /></span>
-                  <span class="fn-meta"
-                    ><time class="fn-date" datetime="2026-06-22">Jun 2026</time
-                    ><span class="fn-type">CodePen</span></span
+                  <span class="ds-card__meta"
+                    ><time class="ds-card__date" datetime="2026-06-22">Jun 2026</time
+                    ><span class="ds-card__type">CodePen</span></span
                   >
-                  <h2 class="fn-card-title">QR Code Generator</h2>
-                  <span class="fn-teaser">Enter text or a URL to make a transparent QR code.</span>
-                  <span class="fn-cta" aria-hidden="true"
+                  <h2 class="ds-card__title">QR Code Generator</h2>
+                  <span class="ds-card__teaser">Enter text or a URL to make a transparent QR code.</span>
+                  <span class="ds-card__cta" aria-hidden="true"
                     ><span class="fn-more">Play</span><span class="fn-less">Close</span></span
                   >
                 </summary>
@@ -255,21 +255,21 @@
                 </div>
               </details>
             </li>
-            <li class="fn-card" data-type="agents" data-date="2026-05-23">
+            <li class="ds-card" data-type="agents" data-date="2026-05-23">
               <details>
-                <summary class="fn-face">
-                  <span class="fn-thumb"
+                <summary class="ds-card__face">
+                  <span class="ds-card__thumb"
                     ><img
                       src="/assets/ecosystem/neo-ecosystem-dashboard.png"
                       alt="NEO Ecosystem dashboard showing agent avatars"
                   /></span>
-                  <span class="fn-meta"
-                    ><time class="fn-date" datetime="2026-05-23">May 2026</time
-                    ><span class="fn-type">Agents</span></span
+                  <span class="ds-card__meta"
+                    ><time class="ds-card__date" datetime="2026-05-23">May 2026</time
+                    ><span class="ds-card__type">Agents</span></span
                   >
-                  <h2 class="fn-card-title">NEO Ecosystem</h2>
-                  <span class="fn-teaser">The system behind the agents below.</span>
-                  <span class="fn-cta" aria-hidden="true"
+                  <h2 class="ds-card__title">NEO Ecosystem</h2>
+                  <span class="ds-card__teaser">The system behind the agents below.</span>
+                  <span class="ds-card__cta" aria-hidden="true"
                     ><span class="fn-more">More</span><span class="fn-less">Less</span></span
                   >
                 </summary>
@@ -286,20 +286,20 @@
                 </div>
               </details>
             </li>
-            <li class="fn-card" data-type="agents" data-date="2026-05-23">
+            <li class="ds-card" data-type="agents" data-date="2026-05-23">
               <details>
-                <summary class="fn-face">
-                  <span class="fn-thumb"
+                <summary class="ds-card__face">
+                  <span class="ds-card__thumb"
                     ><img src="/assets/ecosystem/trudy-log.png" alt="Trudy agent log"
                   /></span>
-                  <span class="fn-meta"
-                    ><time class="fn-date" datetime="2026-05-23">May 2026</time
-                    ><span class="fn-type">Agent</span
-                    ><span class="status-tag status-live">Live</span></span
+                  <span class="ds-card__meta"
+                    ><time class="ds-card__date" datetime="2026-05-23">May 2026</time
+                    ><span class="ds-card__type">Agent</span
+                    ><span class="ds-tag ds-tag--live">Live</span></span
                   >
-                  <h2 class="fn-card-title">Trudy, household orchestrator</h2>
-                  <span class="fn-teaser">The hub of the household AI system.</span>
-                  <span class="fn-cta" aria-hidden="true"
+                  <h2 class="ds-card__title">Trudy, household orchestrator</h2>
+                  <span class="ds-card__teaser">The hub of the household AI system.</span>
+                  <span class="ds-card__cta" aria-hidden="true"
                     ><span class="fn-more">More</span><span class="fn-less">Less</span></span
                   >
                 </summary>
@@ -315,24 +315,24 @@
                 </div>
               </details>
             </li>
-            <li class="fn-card" data-type="agents" data-date="2026-05-23">
+            <li class="ds-card" data-type="agents" data-date="2026-05-23">
               <details>
-                <summary class="fn-face">
-                  <span class="fn-thumb"
-                    ><span class="fn-thumb-mark" style="background: var(--teal)" aria-hidden="true"
+                <summary class="ds-card__face">
+                  <span class="ds-card__thumb"
+                    ><span class="ds-card__mark" style="background: var(--teal)" aria-hidden="true"
                       >R</span
                     ></span
                   >
-                  <span class="fn-meta"
-                    ><time class="fn-date" datetime="2026-05-23">May 2026</time
-                    ><span class="fn-type">Agent</span
-                    ><span class="status-tag status-live">Live</span></span
+                  <span class="ds-card__meta"
+                    ><time class="ds-card__date" datetime="2026-05-23">May 2026</time
+                    ><span class="ds-card__type">Agent</span
+                    ><span class="ds-tag ds-tag--live">Live</span></span
                   >
-                  <h2 class="fn-card-title">Radia, web agent</h2>
-                  <span class="fn-teaser"
+                  <h2 class="ds-card__title">Radia, web agent</h2>
+                  <span class="ds-card__teaser"
                     >Builds and deploys heathernew.com and inspectorjo.com.</span
                   >
-                  <span class="fn-cta" aria-hidden="true"
+                  <span class="ds-card__cta" aria-hidden="true"
                     ><span class="fn-more">More</span><span class="fn-less">Less</span></span
                   >
                 </summary>
@@ -344,25 +344,25 @@
                 </div>
               </details>
             </li>
-            <li class="fn-card" data-type="agents" data-date="2026-05-23">
+            <li class="ds-card" data-type="agents" data-date="2026-05-23">
               <details>
-                <summary class="fn-face">
-                  <span class="fn-thumb"
+                <summary class="ds-card__face">
+                  <span class="ds-card__thumb"
                     ><span
-                      class="fn-thumb-mark"
+                      class="ds-card__mark"
                       style="background: var(--dark-teal)"
                       aria-hidden="true"
                       >P</span
                     ></span
                   >
-                  <span class="fn-meta"
-                    ><time class="fn-date" datetime="2026-05-23">May 2026</time
-                    ><span class="fn-type">Agent</span
-                    ><span class="status-tag status-live">Live</span></span
+                  <span class="ds-card__meta"
+                    ><time class="ds-card__date" datetime="2026-05-23">May 2026</time
+                    ><span class="ds-card__type">Agent</span
+                    ><span class="ds-tag ds-tag--live">Live</span></span
                   >
-                  <h2 class="fn-card-title">Paula, creative director and brand mentor</h2>
-                  <span class="fn-teaser">A truth-telling creative director on call.</span>
-                  <span class="fn-cta" aria-hidden="true"
+                  <h2 class="ds-card__title">Paula, creative director and brand mentor</h2>
+                  <span class="ds-card__teaser">A truth-telling creative director on call.</span>
+                  <span class="ds-card__cta" aria-hidden="true"
                     ><span class="fn-more">More</span><span class="fn-less">Less</span></span
                   >
                 </summary>
@@ -376,20 +376,20 @@
                 </div>
               </details>
             </li>
-            <li class="fn-card" data-type="agents" data-date="2026-05-23">
+            <li class="ds-card" data-type="agents" data-date="2026-05-23">
               <details>
-                <summary class="fn-face">
-                  <span class="fn-thumb"
+                <summary class="ds-card__face">
+                  <span class="ds-card__thumb"
                     ><img src="/assets/mel/mel-dashboard.png" alt="Mel meal planning dashboard"
                   /></span>
-                  <span class="fn-meta"
-                    ><time class="fn-date" datetime="2026-05-23">May 2026</time
-                    ><span class="fn-type">Agent</span
-                    ><span class="status-tag status-live">Live</span></span
+                  <span class="ds-card__meta"
+                    ><time class="ds-card__date" datetime="2026-05-23">May 2026</time
+                    ><span class="ds-card__type">Agent</span
+                    ><span class="ds-tag ds-tag--live">Live</span></span
                   >
-                  <h2 class="fn-card-title">Mel, meal planning</h2>
-                  <span class="fn-teaser">111 recipes deep, with a self-writing grocery list.</span>
-                  <span class="fn-cta" aria-hidden="true"
+                  <h2 class="ds-card__title">Mel, meal planning</h2>
+                  <span class="ds-card__teaser">111 recipes deep, with a self-writing grocery list.</span>
+                  <span class="ds-card__cta" aria-hidden="true"
                     ><span class="fn-more">More</span><span class="fn-less">Less</span></span
                   >
                 </summary>
@@ -417,20 +417,20 @@
                 </div>
               </details>
             </li>
-            <li class="fn-card" data-type="agents" data-date="2026-05-23">
+            <li class="ds-card" data-type="agents" data-date="2026-05-23">
               <details>
-                <summary class="fn-face">
-                  <span class="fn-thumb"
+                <summary class="ds-card__face">
+                  <span class="ds-card__thumb"
                     ><img src="/assets/ecosystem/mercury-log.png" alt="Mercury scouting log"
                   /></span>
-                  <span class="fn-meta"
-                    ><time class="fn-date" datetime="2026-05-23">May 2026</time
-                    ><span class="fn-type">Agent</span
-                    ><span class="status-tag status-live">Live</span></span
+                  <span class="ds-card__meta"
+                    ><time class="ds-card__date" datetime="2026-05-23">May 2026</time
+                    ><span class="ds-card__type">Agent</span
+                    ><span class="ds-tag ds-tag--live">Live</span></span
                   >
-                  <h2 class="fn-card-title">Mercury, digital scout</h2>
-                  <span class="fn-teaser">Scouts the web at 3am, reports to Trudy.</span>
-                  <span class="fn-cta" aria-hidden="true"
+                  <h2 class="ds-card__title">Mercury, digital scout</h2>
+                  <span class="ds-card__teaser">Scouts the web at 3am, reports to Trudy.</span>
+                  <span class="ds-card__cta" aria-hidden="true"
                     ><span class="fn-more">More</span><span class="fn-less">Less</span></span
                   >
                 </summary>
@@ -448,22 +448,22 @@
                 </div>
               </details>
             </li>
-            <li class="fn-card" data-type="hardware" data-date="2026-05-23">
+            <li class="ds-card" data-type="hardware" data-date="2026-05-23">
               <details>
-                <summary class="fn-face">
-                  <span class="fn-thumb"
+                <summary class="ds-card__face">
+                  <span class="ds-card__thumb"
                     ><img
                       src="/assets/thermal/therma-lego-front.jpg"
                       alt="Pi 5 thermal camera in a LEGO housing"
                   /></span>
-                  <span class="fn-meta"
-                    ><time class="fn-date" datetime="2026-05-23">May 2026</time
-                    ><span class="fn-type">Hardware</span
-                    ><span class="status-tag status-progress">In Progress</span></span
+                  <span class="ds-card__meta"
+                    ><time class="ds-card__date" datetime="2026-05-23">May 2026</time
+                    ><span class="ds-card__type">Hardware</span
+                    ><span class="ds-tag ds-tag--progress">In Progress</span></span
                   >
-                  <h2 class="fn-card-title">Thermal Timelapse</h2>
-                  <span class="fn-teaser">Overnight heat-loss timelapse for roof inspections.</span>
-                  <span class="fn-cta" aria-hidden="true"
+                  <h2 class="ds-card__title">Thermal Timelapse</h2>
+                  <span class="ds-card__teaser">Overnight heat-loss timelapse for roof inspections.</span>
+                  <span class="ds-card__cta" aria-hidden="true"
                     ><span class="fn-more">More</span><span class="fn-less">Less</span></span
                   >
                 </summary>
@@ -486,24 +486,24 @@
                 </div>
               </details>
             </li>
-            <li class="fn-card" data-type="hardware" data-date="2026-05-23">
+            <li class="ds-card" data-type="hardware" data-date="2026-05-23">
               <details>
-                <summary class="fn-face">
-                  <span class="fn-thumb"
+                <summary class="ds-card__face">
+                  <span class="ds-card__thumb"
                     ><img
                       src="/assets/nutone/nutone-pi-testing.jpg"
                       alt="NuTone Pi build with touchscreen running"
                   /></span>
-                  <span class="fn-meta"
-                    ><time class="fn-date" datetime="2026-05-23">May 2026</time
-                    ><span class="fn-type">Hardware</span
-                    ><span class="status-tag status-progress">In Progress</span></span
+                  <span class="ds-card__meta"
+                    ><time class="ds-card__date" datetime="2026-05-23">May 2026</time
+                    ><span class="ds-card__type">Hardware</span
+                    ><span class="ds-tag ds-tag--progress">In Progress</span></span
                   >
-                  <h2 class="fn-card-title">NuTone touchscreen kiosk</h2>
-                  <span class="fn-teaser"
+                  <h2 class="ds-card__title">NuTone touchscreen kiosk</h2>
+                  <span class="ds-card__teaser"
                     >A vintage home intercom, rebuilt as a touchscreen music kiosk.</span
                   >
-                  <span class="fn-cta" aria-hidden="true"
+                  <span class="ds-card__cta" aria-hidden="true"
                     ><span class="fn-more">More</span><span class="fn-less">Less</span></span
                   >
                 </summary>
@@ -562,22 +562,22 @@
                 </div>
               </details>
             </li>
-            <li class="fn-card" data-type="hardware" data-date="2026-05-23">
+            <li class="ds-card" data-type="hardware" data-date="2026-05-23">
               <details>
-                <summary class="fn-face">
-                  <span class="fn-thumb"
+                <summary class="ds-card__face">
+                  <span class="ds-card__thumb"
                     ><img
                       src="/assets/mochan/mochan-v1.png"
                       alt="Mochan robot with glowing OLED eyes"
                   /></span>
-                  <span class="fn-meta"
-                    ><time class="fn-date" datetime="2026-05-23">May 2026</time
-                    ><span class="fn-type">Robot</span
-                    ><span class="status-tag status-progress">In Progress</span></span
+                  <span class="ds-card__meta"
+                    ><time class="ds-card__date" datetime="2026-05-23">May 2026</time
+                    ><span class="ds-card__type">Robot</span
+                    ><span class="ds-tag ds-tag--progress">In Progress</span></span
                   >
-                  <h2 class="fn-card-title">Mochan, a microchip robot</h2>
-                  <span class="fn-teaser">A tiny robot by an artist maker. Hugely difficult.</span>
-                  <span class="fn-cta" aria-hidden="true"
+                  <h2 class="ds-card__title">Mochan, a microchip robot</h2>
+                  <span class="ds-card__teaser">A tiny robot by an artist maker. Hugely difficult.</span>
+                  <span class="ds-card__cta" aria-hidden="true"
                     ><span class="fn-more">More</span><span class="fn-less">Less</span></span
                   >
                 </summary>
@@ -605,24 +605,24 @@
                 </div>
               </details>
             </li>
-            <li class="fn-card" data-type="hardware" data-date="2026-05-23">
+            <li class="ds-card" data-type="hardware" data-date="2026-05-23">
               <details>
-                <summary class="fn-face">
-                  <span class="fn-thumb"
+                <summary class="ds-card__face">
+                  <span class="ds-card__thumb"
                     ><img
                       src="/assets/mochan/mochan-build.png"
                       alt="Hands assembling the Mochan robot"
                   /></span>
-                  <span class="fn-meta"
-                    ><time class="fn-date" datetime="2026-05-23">May 2026</time
-                    ><span class="fn-type">Robot</span
-                    ><span class="status-tag status-progress">In Progress</span></span
+                  <span class="ds-card__meta"
+                    ><time class="ds-card__date" datetime="2026-05-23">May 2026</time
+                    ><span class="ds-card__type">Robot</span
+                    ><span class="ds-tag ds-tag--progress">In Progress</span></span
                   >
-                  <h2 class="fn-card-title">Mochan 2</h2>
-                  <span class="fn-teaser"
+                  <h2 class="ds-card__title">Mochan 2</h2>
+                  <span class="ds-card__teaser"
                     >Wheels again, plus a sensor so it stays on the desk.</span
                   >
-                  <span class="fn-cta" aria-hidden="true"
+                  <span class="ds-card__cta" aria-hidden="true"
                     ><span class="fn-more">More</span><span class="fn-less">Less</span></span
                   >
                 </summary>
@@ -639,27 +639,27 @@
                 </div>
               </details>
             </li>
-            <li class="fn-card" data-type="experiments" data-date="2026-04-23">
+            <li class="ds-card" data-type="experiments" data-date="2026-04-23">
               <details
                 class="fn-pen"
                 data-pen-embed="https://codepen.io/ladywebhawk/embed/019dba53-ff34-7c37-92f9-9c2a82bf70d4?default-tab=result"
                 data-pen-title="Dodie Dogg"
               >
-                <summary class="fn-face">
-                  <span class="fn-thumb"
+                <summary class="ds-card__face">
+                  <span class="ds-card__thumb"
                     ><img
                       src="/assets/field-notes/pens/dodie-dogg.jpg"
                       alt="Screenshot of the Dodie Dogg pen"
                   /></span>
-                  <span class="fn-meta"
-                    ><time class="fn-date" datetime="2026-04-23">Apr 2026</time
-                    ><span class="fn-type">CodePen</span></span
+                  <span class="ds-card__meta"
+                    ><time class="ds-card__date" datetime="2026-04-23">Apr 2026</time
+                    ><span class="ds-card__type">CodePen</span></span
                   >
-                  <h2 class="fn-card-title">Dodie Dogg</h2>
-                  <span class="fn-teaser"
+                  <h2 class="ds-card__title">Dodie Dogg</h2>
+                  <span class="ds-card__teaser"
                     >Dodie the Dalmatian, always by her human&#x27;s side.</span
                   >
-                  <span class="fn-cta" aria-hidden="true"
+                  <span class="ds-card__cta" aria-hidden="true"
                     ><span class="fn-more">Play</span><span class="fn-less">Close</span></span
                   >
                 </summary>
@@ -676,25 +676,25 @@
                 </div>
               </details>
             </li>
-            <li class="fn-card" data-type="experiments" data-date="2026-04-20">
+            <li class="ds-card" data-type="experiments" data-date="2026-04-20">
               <details
                 class="fn-pen"
                 data-pen-embed="https://codepen.io/ladywebhawk/embed/019dade8-a1bf-7a01-8983-213f118b9d1c?default-tab=result"
                 data-pen-title="Color Grid"
               >
-                <summary class="fn-face">
-                  <span class="fn-thumb"
+                <summary class="ds-card__face">
+                  <span class="ds-card__thumb"
                     ><img
                       src="/assets/field-notes/pens/color-grid.jpg"
                       alt="Screenshot of the Color Grid pen"
                   /></span>
-                  <span class="fn-meta"
-                    ><time class="fn-date" datetime="2026-04-20">Apr 2026</time
-                    ><span class="fn-type">CodePen</span></span
+                  <span class="ds-card__meta"
+                    ><time class="ds-card__date" datetime="2026-04-20">Apr 2026</time
+                    ><span class="ds-card__type">CodePen</span></span
                   >
-                  <h2 class="fn-card-title">Color Grid</h2>
-                  <span class="fn-teaser">Pairs of overlapping circles, mixing color.</span>
-                  <span class="fn-cta" aria-hidden="true"
+                  <h2 class="ds-card__title">Color Grid</h2>
+                  <span class="ds-card__teaser">Pairs of overlapping circles, mixing color.</span>
+                  <span class="ds-card__cta" aria-hidden="true"
                     ><span class="fn-more">Play</span><span class="fn-less">Close</span></span
                   >
                 </summary>
@@ -711,25 +711,25 @@
                 </div>
               </details>
             </li>
-            <li class="fn-card" data-type="experiments" data-date="2026-04-17">
+            <li class="ds-card" data-type="experiments" data-date="2026-04-17">
               <details
                 class="fn-pen"
                 data-pen-embed="https://codepen.io/ladywebhawk/embed/019d9df2-cb84-73b4-b90a-7d564cc87aed?default-tab=result"
                 data-pen-title="Color Theory"
               >
-                <summary class="fn-face">
-                  <span class="fn-thumb"
+                <summary class="ds-card__face">
+                  <span class="ds-card__thumb"
                     ><img
                       src="/assets/field-notes/pens/color-theory.jpg"
                       alt="Screenshot of the Color Theory pen"
                   /></span>
-                  <span class="fn-meta"
-                    ><time class="fn-date" datetime="2026-04-17">Apr 2026</time
-                    ><span class="fn-type">CodePen</span></span
+                  <span class="ds-card__meta"
+                    ><time class="ds-card__date" datetime="2026-04-17">Apr 2026</time
+                    ><span class="ds-card__type">CodePen</span></span
                   >
-                  <h2 class="fn-card-title">Color Theory</h2>
-                  <span class="fn-teaser">Colored lenses that mix where they overlap.</span>
-                  <span class="fn-cta" aria-hidden="true"
+                  <h2 class="ds-card__title">Color Theory</h2>
+                  <span class="ds-card__teaser">Colored lenses that mix where they overlap.</span>
+                  <span class="ds-card__cta" aria-hidden="true"
                     ><span class="fn-more">Play</span><span class="fn-less">Close</span></span
                   >
                 </summary>
@@ -746,25 +746,25 @@
                 </div>
               </details>
             </li>
-            <li class="fn-card" data-type="experiments" data-date="2026-04-17">
+            <li class="ds-card" data-type="experiments" data-date="2026-04-17">
               <details
                 class="fn-pen"
                 data-pen-embed="https://codepen.io/ladywebhawk/embed/019d9de8-6173-7a1c-b6c7-7528f2109db2?default-tab=result"
                 data-pen-title="Circle Explorations"
               >
-                <summary class="fn-face">
-                  <span class="fn-thumb"
+                <summary class="ds-card__face">
+                  <span class="ds-card__thumb"
                     ><img
                       src="/assets/field-notes/pens/circle-explorations.jpg"
                       alt="Screenshot of the Circle Explorations pen"
                   /></span>
-                  <span class="fn-meta"
-                    ><time class="fn-date" datetime="2026-04-17">Apr 2026</time
-                    ><span class="fn-type">CodePen</span></span
+                  <span class="ds-card__meta"
+                    ><time class="ds-card__date" datetime="2026-04-17">Apr 2026</time
+                    ><span class="ds-card__type">CodePen</span></span
                   >
-                  <h2 class="fn-card-title">Circle Explorations</h2>
-                  <span class="fn-teaser">A field of circles. Click them.</span>
-                  <span class="fn-cta" aria-hidden="true"
+                  <h2 class="ds-card__title">Circle Explorations</h2>
+                  <span class="ds-card__teaser">A field of circles. Click them.</span>
+                  <span class="ds-card__cta" aria-hidden="true"
                     ><span class="fn-more">Play</span><span class="fn-less">Close</span></span
                   >
                 </summary>
@@ -781,27 +781,27 @@
                 </div>
               </details>
             </li>
-            <li class="fn-card" data-type="experiments" data-date="2026-04-17">
+            <li class="ds-card" data-type="experiments" data-date="2026-04-17">
               <details
                 class="fn-pen"
                 data-pen-embed="https://codepen.io/ladywebhawk/embed/019d9dd5-2d1e-766c-9014-bb5768cf648c?default-tab=result"
                 data-pen-title="Lines and Colors"
               >
-                <summary class="fn-face">
-                  <span class="fn-thumb"
+                <summary class="ds-card__face">
+                  <span class="ds-card__thumb"
                     ><img
                       src="/assets/field-notes/pens/lines-and-colors.jpg"
                       alt="Screenshot of Lines and Colors: ruled lines bowing apart to show a sliver of orange-red underneath"
                   /></span>
-                  <span class="fn-meta"
-                    ><time class="fn-date" datetime="2026-04-17">Apr 2026</time
-                    ><span class="fn-type">CodePen</span></span
+                  <span class="ds-card__meta"
+                    ><time class="ds-card__date" datetime="2026-04-17">Apr 2026</time
+                    ><span class="ds-card__type">CodePen</span></span
                   >
-                  <h2 class="fn-card-title">Lines and Colors</h2>
-                  <span class="fn-teaser"
+                  <h2 class="ds-card__title">Lines and Colors</h2>
+                  <span class="ds-card__teaser"
                     >Click and drag across the lines to expose the color underneath.</span
                   >
-                  <span class="fn-cta" aria-hidden="true"
+                  <span class="ds-card__cta" aria-hidden="true"
                     ><span class="fn-more">Play</span><span class="fn-less">Close</span></span
                   >
                 </summary>
@@ -818,29 +818,29 @@
                 </div>
               </details>
             </li>
-            <li class="fn-card" data-type="experiments" data-date="2026-04-14">
+            <li class="ds-card" data-type="experiments" data-date="2026-04-14">
               <details
                 class="fn-pen"
                 data-pen-embed="https://codepen.io/ladywebhawk/embed/019d8d08-28e3-79a0-8b28-d6282fba2bd6?default-tab=result"
                 data-pen-title="Paddle Poll teaser"
               >
-                <summary class="fn-face">
-                  <span class="fn-thumb"
+                <summary class="ds-card__face">
+                  <span class="ds-card__thumb"
                     ><img
                       src="/assets/field-notes/pens/paddle-poll.jpg"
                       alt="Screenshot of the Paddle Poll teaser: a presenter screen with a QR code beside a phone that says You're in"
                   /></span>
-                  <span class="fn-meta"
-                    ><time class="fn-date" datetime="2026-04-14">Apr 2026</time
-                    ><span class="fn-type">CodePen</span
-                    ><span class="status-tag status-progress">Coming 2027</span></span
+                  <span class="ds-card__meta"
+                    ><time class="ds-card__date" datetime="2026-04-14">Apr 2026</time
+                    ><span class="ds-card__type">CodePen</span
+                    ><span class="ds-tag ds-tag--progress">Coming 2027</span></span
                   >
-                  <h2 class="fn-card-title">Paddle Poll, a teaser</h2>
-                  <span class="fn-teaser"
+                  <h2 class="ds-card__title">Paddle Poll, a teaser</h2>
+                  <span class="ds-card__teaser"
                     >Live audience polls: the presenter's screen and an attendee's phone, side by
                     side.</span
                   >
-                  <span class="fn-cta" aria-hidden="true"
+                  <span class="ds-card__cta" aria-hidden="true"
                     ><span class="fn-more">Play</span><span class="fn-less">Close</span></span
                   >
                 </summary>
@@ -876,27 +876,27 @@
                 </div>
               </details>
             </li>
-            <li class="fn-card" data-type="experiments" data-date="2026-04-09">
+            <li class="ds-card" data-type="experiments" data-date="2026-04-09">
               <details
                 class="fn-pen"
                 data-pen-embed="https://codepen.io/ladywebhawk/embed/019d729d-ff01-7c61-97b2-07d8a04858cb?default-tab=result"
                 data-pen-title="Synth-Board"
               >
-                <summary class="fn-face">
-                  <span class="fn-thumb"
+                <summary class="ds-card__face">
+                  <span class="ds-card__thumb"
                     ><img
                       src="/assets/field-notes/pens/synth-board.jpg"
                       alt="Screenshot of Synth-Board: a grid of colorful sound pads labeled Laser, Coin, Jump, Boom and more"
                   /></span>
-                  <span class="fn-meta"
-                    ><time class="fn-date" datetime="2026-04-09">Apr 2026</time
-                    ><span class="fn-type">CodePen</span></span
+                  <span class="ds-card__meta"
+                    ><time class="ds-card__date" datetime="2026-04-09">Apr 2026</time
+                    ><span class="ds-card__type">CodePen</span></span
                   >
-                  <h2 class="fn-card-title">Synth-Board</h2>
-                  <span class="fn-teaser"
+                  <h2 class="ds-card__title">Synth-Board</h2>
+                  <span class="ds-card__teaser"
                     >20 sound pads, one for each key. Made one day for fun.</span
                   >
-                  <span class="fn-cta" aria-hidden="true"
+                  <span class="ds-card__cta" aria-hidden="true"
                     ><span class="fn-more">Play</span><span class="fn-less">Close</span></span
                   >
                 </summary>
@@ -913,65 +913,65 @@
                 </div>
               </details>
             </li>
-            <li class="fn-card" data-type="agents" data-date="2026-04-01">
-              <a class="fn-face" href="/field-notes/grace-morning-practice">
-                <span class="fn-thumb"
+            <li class="ds-card" data-type="agents" data-date="2026-04-01">
+              <a class="ds-card__face" href="/field-notes/grace-morning-practice">
+                <span class="ds-card__thumb"
                   ><img
                     src="/assets/og/grace-morning-practice.jpg"
                     alt="A grid of Grace's morning drawings"
                 /></span>
-                <span class="fn-meta"
-                  ><time class="fn-date" datetime="2026-04-01">Apr 2026</time
-                  ><span class="fn-type">Agent</span
-                  ><span class="status-tag status-live">Live</span></span
+                <span class="ds-card__meta"
+                  ><time class="ds-card__date" datetime="2026-04-01">Apr 2026</time
+                  ><span class="ds-card__type">Agent</span
+                  ><span class="ds-tag ds-tag--live">Live</span></span
                 >
-                <h2 class="fn-card-title">Grace, daily creative</h2>
-                <span class="fn-teaser"
+                <h2 class="ds-card__title">Grace, daily creative</h2>
+                <span class="ds-card__teaser"
                   >Draws something every morning.
                   <span id="fn-grace-count">Loading day count…</span>.</span
                 >
-                <span class="fn-cta">See every day <span aria-hidden="true">→</span></span>
+                <span class="ds-card__cta">See every day <span aria-hidden="true">→</span></span>
               </a>
             </li>
-            <li class="fn-card" data-type="experiments" data-date="2026-03-28">
-              <a class="fn-face" href="/field-notes/card-cascade">
-                <span class="fn-thumb"
+            <li class="ds-card" data-type="experiments" data-date="2026-03-28">
+              <a class="ds-card__face" href="/field-notes/card-cascade">
+                <span class="ds-card__thumb"
                   ><img
                     src="/assets/og/card-cascade.jpg"
                     alt="Menu cards cascading in solitaire-style stacks"
                 /></span>
-                <span class="fn-meta"
-                  ><time class="fn-date" datetime="2026-03-28">Mar 2026</time
-                  ><span class="fn-type">Experiment</span></span
+                <span class="ds-card__meta"
+                  ><time class="ds-card__date" datetime="2026-03-28">Mar 2026</time
+                  ><span class="ds-card__type">Experiment</span></span
                 >
-                <h2 class="fn-card-title">Card Cascade</h2>
-                <span class="fn-teaser">The solitaire win waterfall, for a menu board.</span>
-                <span class="fn-cta">Watch it run <span aria-hidden="true">→</span></span>
+                <h2 class="ds-card__title">Card Cascade</h2>
+                <span class="ds-card__teaser">The solitaire win waterfall, for a menu board.</span>
+                <span class="ds-card__cta">Watch it run <span aria-hidden="true">→</span></span>
               </a>
             </li>
-            <li class="fn-card" data-type="experiments" data-date="2026-03-21">
+            <li class="ds-card" data-type="experiments" data-date="2026-03-21">
               <details
                 class="fn-pen"
                 data-pen-embed="https://codepen.io/ladywebhawk/embed/019d11af-f1e4-7544-9b4d-27ff7233a12b?default-tab=result"
                 data-pen-title="Inspector Jo thermal hero"
               >
-                <summary class="fn-face">
-                  <span class="fn-thumb"
+                <summary class="ds-card__face">
+                  <span class="ds-card__thumb"
                     ><img
                       src="/assets/field-notes/pens/inspector-jo-hero.jpg"
                       alt="Screenshot of the Inspector Jo hero: a living room photo beside the headline Inspector Jo sees what others miss"
                   /></span>
-                  <span class="fn-meta"
-                    ><time class="fn-date" datetime="2026-03-21">Mar 2026</time
-                    ><span class="fn-type">CodePen</span
-                    ><span class="status-tag status-progress">In Progress</span></span
+                  <span class="ds-card__meta"
+                    ><time class="ds-card__date" datetime="2026-03-21">Mar 2026</time
+                    ><span class="ds-card__type">CodePen</span
+                    ><span class="ds-tag ds-tag--progress">In Progress</span></span
                   >
-                  <h2 class="fn-card-title">Inspector Jo thermal hero</h2>
-                  <span class="fn-teaser"
+                  <h2 class="ds-card__title">Inspector Jo thermal hero</h2>
+                  <span class="ds-card__teaser"
                     >A homepage hero for Inspector Jo. Move your cursor over the room to see it in
                     thermal.</span
                   >
-                  <span class="fn-cta" aria-hidden="true"
+                  <span class="ds-card__cta" aria-hidden="true"
                     ><span class="fn-more">Play</span><span class="fn-less">Close</span></span
                   >
                 </summary>
@@ -988,28 +988,28 @@
                 </div>
               </details>
             </li>
-            <li class="fn-card" data-type="experiments" data-date="2026-02-02">
+            <li class="ds-card" data-type="experiments" data-date="2026-02-02">
               <details
                 class="fn-pen"
                 data-pen-embed="https://codepen.io/ladywebhawk/embed/jErxpKW/91a9671d9495f5efd401c46b606e6180?default-tab=result"
                 data-pen-title="Home hero exploration"
               >
-                <summary class="fn-face">
-                  <span class="fn-thumb"
+                <summary class="ds-card__face">
+                  <span class="ds-card__thumb"
                     ><img
                       src="/assets/field-notes/pens/home-hero-blobs.jpg"
                       alt="Screenshot of a homepage hero: overlapping lime, teal, orange and green shapes around the heathernew h mark, with icons scattered across them"
                   /></span>
-                  <span class="fn-meta"
-                    ><time class="fn-date" datetime="2026-02-02">Feb 2026</time
-                    ><span class="fn-type">CodePen</span></span
+                  <span class="ds-card__meta"
+                    ><time class="ds-card__date" datetime="2026-02-02">Feb 2026</time
+                    ><span class="ds-card__type">CodePen</span></span
                   >
-                  <h2 class="fn-card-title">Home hero exploration</h2>
-                  <span class="fn-teaser"
+                  <h2 class="ds-card__title">Home hero exploration</h2>
+                  <span class="ds-card__teaser"
                     >A homepage hero I played with, in two color versions: overlapping shapes around
                     the h mark.</span
                   >
-                  <span class="fn-cta" aria-hidden="true"
+                  <span class="ds-card__cta" aria-hidden="true"
                     ><span class="fn-more">Play</span><span class="fn-less">Close</span></span
                   >
                 </summary>
@@ -1045,28 +1045,28 @@
                 </div>
               </details>
             </li>
-            <li class="fn-card" data-type="experiments" data-date="2026-01-30">
+            <li class="ds-card" data-type="experiments" data-date="2026-01-30">
               <details
                 class="fn-pen"
                 data-pen-embed="https://codepen.io/ladywebhawk/embed/zxBRygx?default-tab=result"
                 data-pen-title="Console Dog"
               >
-                <summary class="fn-face">
-                  <span class="fn-thumb"
+                <summary class="ds-card__face">
+                  <span class="ds-card__thumb"
                     ><img
                       src="/assets/field-notes/pens/run-dog-run.jpg"
                       alt="Screenshot of Console Dog: dark page with instructions to open the browser console and scroll"
                   /></span>
-                  <span class="fn-meta"
-                    ><time class="fn-date" datetime="2026-01-30">Jan 2026</time
-                    ><span class="fn-type">CodePen</span></span
+                  <span class="ds-card__meta"
+                    ><time class="ds-card__date" datetime="2026-01-30">Jan 2026</time
+                    ><span class="ds-card__type">CodePen</span></span
                   >
-                  <h2 class="fn-card-title">Console Dog</h2>
-                  <span class="fn-teaser"
+                  <h2 class="ds-card__title">Console Dog</h2>
+                  <span class="ds-card__teaser"
                     >Run, Dog, Run. What would a dog running in the browser console look like? Open
                     the console, then scroll.</span
                   >
-                  <span class="fn-cta" aria-hidden="true"
+                  <span class="ds-card__cta" aria-hidden="true"
                     ><span class="fn-more">Play</span><span class="fn-less">Close</span></span
                   >
                 </summary>
@@ -1086,28 +1086,28 @@
                 </div>
               </details>
             </li>
-            <li class="fn-card" data-type="experiments" data-date="2026-01-16">
+            <li class="ds-card" data-type="experiments" data-date="2026-01-16">
               <details
                 class="fn-pen"
                 data-pen-embed="https://codepen.io/ladywebhawk/embed/wBWJGeX?default-tab=result"
                 data-pen-title="Red Square"
               >
-                <summary class="fn-face">
-                  <span class="fn-thumb"
+                <summary class="ds-card__face">
+                  <span class="ds-card__thumb"
                     ><img
                       src="/assets/field-notes/pens/red-square.jpg"
                       alt="Screenshot of Red Square: the start screen with score, high score and how to play"
                   /></span>
-                  <span class="fn-meta"
-                    ><time class="fn-date" datetime="2026-01-16">Jan 2026</time
-                    ><span class="fn-type">CodePen</span></span
+                  <span class="ds-card__meta"
+                    ><time class="ds-card__date" datetime="2026-01-16">Jan 2026</time
+                    ><span class="ds-card__type">CodePen</span></span
                   >
-                  <h2 class="fn-card-title">Red Square</h2>
-                  <span class="fn-teaser"
+                  <h2 class="ds-card__title">Red Square</h2>
+                  <span class="ds-card__teaser"
                     >Anyone remember it? Steer the blue square, collect black squares, avoid the red
                     circles.</span
                   >
-                  <span class="fn-cta" aria-hidden="true"
+                  <span class="ds-card__cta" aria-hidden="true"
                     ><span class="fn-more">Play</span><span class="fn-less">Close</span></span
                   >
                 </summary>
@@ -1124,28 +1124,28 @@
                 </div>
               </details>
             </li>
-            <li class="fn-card" data-type="experiments" data-date="2025-10-13">
+            <li class="ds-card" data-type="experiments" data-date="2025-10-13">
               <details
                 class="fn-pen"
                 data-pen-embed="https://codepen.io/ladywebhawk/embed/bNErmdr?default-tab=result"
                 data-pen-title="Contour Car"
               >
-                <summary class="fn-face">
-                  <span class="fn-thumb"
+                <summary class="ds-card__face">
+                  <span class="ds-card__thumb"
                     ><img
                       src="/assets/field-notes/pens/contour-car.jpg"
                       alt="Screenshot of Contour Car: a small vehicle on a field of topographic contour lines that bend around it"
                   /></span>
-                  <span class="fn-meta"
-                    ><time class="fn-date" datetime="2025-10-13">Oct 2025</time
-                    ><span class="fn-type">CodePen</span></span
+                  <span class="ds-card__meta"
+                    ><time class="ds-card__date" datetime="2025-10-13">Oct 2025</time
+                    ><span class="ds-card__type">CodePen</span></span
                   >
-                  <h2 class="fn-card-title">Contour Car</h2>
-                  <span class="fn-teaser"
+                  <h2 class="ds-card__title">Contour Car</h2>
+                  <span class="ds-card__teaser"
                     >Drive across a topographic map. Click the car, then steer with the arrow
                     keys.</span
                   >
-                  <span class="fn-cta" aria-hidden="true"
+                  <span class="ds-card__cta" aria-hidden="true"
                     ><span class="fn-more">Play</span><span class="fn-less">Close</span></span
                   >
                 </summary>
@@ -1162,25 +1162,25 @@
                 </div>
               </details>
             </li>
-            <li class="fn-card" data-type="experiments" data-date="2025-10-12">
+            <li class="ds-card" data-type="experiments" data-date="2025-10-12">
               <details
                 class="fn-pen"
                 data-pen-embed="https://codepen.io/ladywebhawk/embed/LEGjjJo?default-tab=result"
                 data-pen-title="Perspective Beans"
               >
-                <summary class="fn-face">
-                  <span class="fn-thumb"
+                <summary class="ds-card__face">
+                  <span class="ds-card__thumb"
                     ><img
                       src="/assets/field-notes/pens/perspective-beans.jpg"
                       alt="Screenshot of Perspective Beans: dozens of colorful rounded bean shapes scattered across a cream page"
                   /></span>
-                  <span class="fn-meta"
-                    ><time class="fn-date" datetime="2025-10-12">Oct 2025</time
-                    ><span class="fn-type">CodePen</span></span
+                  <span class="ds-card__meta"
+                    ><time class="ds-card__date" datetime="2025-10-12">Oct 2025</time
+                    ><span class="ds-card__type">CodePen</span></span
                   >
-                  <h2 class="fn-card-title">Perspective Beans</h2>
-                  <span class="fn-teaser">Dozens of colorful beans, playing with perspective.</span>
-                  <span class="fn-cta" aria-hidden="true"
+                  <h2 class="ds-card__title">Perspective Beans</h2>
+                  <span class="ds-card__teaser">Dozens of colorful beans, playing with perspective.</span>
+                  <span class="ds-card__cta" aria-hidden="true"
                     ><span class="fn-more">Play</span><span class="fn-less">Close</span></span
                   >
                 </summary>
@@ -1197,28 +1197,28 @@
                 </div>
               </details>
             </li>
-            <li class="fn-card" data-type="experiments" data-date="2025-06-02">
+            <li class="ds-card" data-type="experiments" data-date="2025-06-02">
               <details
                 class="fn-pen"
                 data-pen-embed="https://codepen.io/ladywebhawk/embed/MYweEEx?default-tab=result"
                 data-pen-title="My Favorite AI Generation"
               >
-                <summary class="fn-face">
-                  <span class="fn-thumb"
+                <summary class="ds-card__face">
+                  <span class="ds-card__thumb"
                     ><img
                       src="/assets/field-notes/pens/particle-cosmos.jpg"
                       alt="Screenshot of My Favorite AI Generation, Particle Cosmos: glowing colored particles streaking across a dark blue field around a soft white light"
                   /></span>
-                  <span class="fn-meta"
-                    ><time class="fn-date" datetime="2025-06-02">Jun 2025</time
-                    ><span class="fn-type">CodePen</span></span
+                  <span class="ds-card__meta"
+                    ><time class="ds-card__date" datetime="2025-06-02">Jun 2025</time
+                    ><span class="ds-card__type">CodePen</span></span
                   >
-                  <h2 class="fn-card-title">My Favorite AI Generation</h2>
-                  <span class="fn-teaser"
+                  <h2 class="ds-card__title">My Favorite AI Generation</h2>
+                  <span class="ds-card__teaser"
                     >Particle Cosmos: particles that follow your mouse. Claude made it from one open
                     prompt, create an image or anything you want.</span
                   >
-                  <span class="fn-cta" aria-hidden="true"
+                  <span class="ds-card__cta" aria-hidden="true"
                     ><span class="fn-more">Play</span><span class="fn-less">Close</span></span
                   >
                 </summary>
@@ -1235,29 +1235,29 @@
                 </div>
               </details>
             </li>
-            <li class="fn-card" data-type="experiments" data-date="2025-05-22">
+            <li class="ds-card" data-type="experiments" data-date="2025-05-22">
               <details
                 class="fn-pen"
                 data-pen-embed="https://codepen.io/ladywebhawk/embed/jEPNbaR?default-tab=result"
                 data-pen-title="Augment your Reality with Audio"
                 data-allow="microphone"
               >
-                <summary class="fn-face">
-                  <span class="fn-thumb"
+                <summary class="ds-card__face">
+                  <span class="ds-card__thumb"
                     ><img
                       src="/assets/field-notes/pens/dream-state-audio.jpg"
                       alt="Screenshot of Augment your Reality with Audio: Enter Dream State and Exit Dream buttons above reverb, distortion, delay and filter sliders"
                   /></span>
-                  <span class="fn-meta"
-                    ><time class="fn-date" datetime="2025-05-22">May 2025</time
-                    ><span class="fn-type">CodePen</span></span
+                  <span class="ds-card__meta"
+                    ><time class="ds-card__date" datetime="2025-05-22">May 2025</time
+                    ><span class="ds-card__type">CodePen</span></span
                   >
-                  <h2 class="fn-card-title">Augment your Reality with Audio</h2>
-                  <span class="fn-teaser"
+                  <h2 class="ds-card__title">Augment your Reality with Audio</h2>
+                  <span class="ds-card__teaser"
                     >Enter Dream State, then shape the sound with reverb, distortion, delay and a
                     filter.</span
                   >
-                  <span class="fn-cta" aria-hidden="true"
+                  <span class="ds-card__cta" aria-hidden="true"
                     ><span class="fn-more">Play</span><span class="fn-less">Close</span></span
                   >
                 </summary>
@@ -1274,25 +1274,25 @@
                 </div>
               </details>
             </li>
-            <li class="fn-card" data-type="experiments" data-date="2025-04-30">
+            <li class="ds-card" data-type="experiments" data-date="2025-04-30">
               <details
                 class="fn-pen"
                 data-pen-embed="https://codepen.io/ladywebhawk/embed/RNNxZLM?default-tab=result"
                 data-pen-title="MERGE Studio logo"
               >
-                <summary class="fn-face">
-                  <span class="fn-thumb"
+                <summary class="ds-card__face">
+                  <span class="ds-card__thumb"
                     ><img
                       src="/assets/field-notes/pens/merge-studio-logo.jpg"
                       alt="Screenshot of the MERGE Studio logo in white on charcoal"
                   /></span>
-                  <span class="fn-meta"
-                    ><time class="fn-date" datetime="2025-04-30">Apr 2025</time
-                    ><span class="fn-type">CodePen</span></span
+                  <span class="ds-card__meta"
+                    ><time class="ds-card__date" datetime="2025-04-30">Apr 2025</time
+                    ><span class="ds-card__type">CodePen</span></span
                   >
-                  <h2 class="fn-card-title">MERGE Studio logo</h2>
-                  <span class="fn-teaser">A fun SVG animation of the MERGE Studio logo.</span>
-                  <span class="fn-cta" aria-hidden="true"
+                  <h2 class="ds-card__title">MERGE Studio logo</h2>
+                  <span class="ds-card__teaser">A fun SVG animation of the MERGE Studio logo.</span>
+                  <span class="ds-card__cta" aria-hidden="true"
                     ><span class="fn-more">Play</span><span class="fn-less">Close</span></span
                   >
                 </summary>
@@ -1309,38 +1309,38 @@
                 </div>
               </details>
             </li>
-            <li class="fn-card" data-type="experiments" data-date="2025-04-22">
-              <a class="fn-face" href="/field-notes/which-swatch">
-                <span class="fn-thumb"
+            <li class="ds-card" data-type="experiments" data-date="2025-04-22">
+              <a class="ds-card__face" href="/field-notes/which-swatch">
+                <span class="ds-card__thumb"
                   ><img
                     src="/assets/og/studio-roadshow.jpg"
                     alt="A vintage teal van on a winding road with the line Thank you for being a Van of MERGE Studio"
                 /></span>
-                <span class="fn-meta"
-                  ><time class="fn-date" datetime="2025-04-22">Apr 2025</time
-                  ><span class="fn-type">Experiment</span></span
+                <span class="ds-card__meta"
+                  ><time class="ds-card__date" datetime="2025-04-22">Apr 2025</time
+                  ><span class="ds-card__type">Experiment</span></span
                 >
-                <h2 class="fn-card-title">Which Swatch</h2>
-                <span class="fn-teaser"
+                <h2 class="ds-card__title">Which Swatch</h2>
+                <span class="ds-card__teaser"
                   >A hexcode trivia game built in a week for the MERGE Studio vendor roadshow.</span
                 >
-                <span class="fn-cta">See the game <span aria-hidden="true">→</span></span>
+                <span class="ds-card__cta">See the game <span aria-hidden="true">→</span></span>
               </a>
             </li>
-            <li class="fn-card" data-type="experiments" data-date="2025-03-26">
-              <a class="fn-face" href="/field-notes/red-lens-reveal">
-                <span class="fn-thumb"
+            <li class="ds-card" data-type="experiments" data-date="2025-03-26">
+              <a class="ds-card__face" href="/field-notes/red-lens-reveal">
+                <span class="ds-card__thumb"
                   ><img
                     src="/assets/og/elanco.jpg"
                     alt="Red paw prints with a red lens revealing a message"
                 /></span>
-                <span class="fn-meta"
-                  ><time class="fn-date" datetime="2025-03-26">Mar 2025</time
-                  ><span class="fn-type">Experiment</span></span
+                <span class="ds-card__meta"
+                  ><time class="ds-card__date" datetime="2025-03-26">Mar 2025</time
+                  ><span class="ds-card__type">Experiment</span></span
                 >
-                <h2 class="fn-card-title">Red Lens Reveal</h2>
-                <span class="fn-teaser">Hidden messages you decode with a red lens.</span>
-                <span class="fn-cta">Try the lens <span aria-hidden="true">→</span></span>
+                <h2 class="ds-card__title">Red Lens Reveal</h2>
+                <span class="ds-card__teaser">Hidden messages you decode with a red lens.</span>
+                <span class="ds-card__cta">Try the lens <span aria-hidden="true">→</span></span>
               </a>
             </li>
           </ul>
@@ -1401,8 +1401,8 @@
       // Show more button. Without JavaScript every card simply shows.
       {
         const PAGE = 12;
-        const buttons = document.querySelectorAll('.fn-filters button');
-        const cards = [...document.querySelectorAll('.fn-card')];
+        const buttons = document.querySelectorAll('.ds-chips button');
+        const cards = [...document.querySelectorAll('.ds-card')];
         const more = document.querySelector('.fn-more-btn');
         let filter = 'all';
         let shown = PAGE;
@@ -1421,7 +1421,7 @@
         buttons.forEach((btn) => {
           const f = btn.dataset.filter;
           const count = cards.filter((c) => f === 'all' || c.dataset.type === f).length;
-          btn.insertAdjacentHTML('beforeend', ` <span class="fn-count">(${count})</span>`);
+          btn.insertAdjacentHTML('beforeend', ` <span class="ds-chip__count">(${count})</span>`);
           btn.addEventListener('click', () => {
             filter = f;
             shown = PAGE;
@@ -1434,7 +1434,7 @@
           shown += PAGE;
           render();
           // Move focus to the first new card so keyboard users land on it.
-          if (first) first.querySelector('.fn-face')?.focus();
+          if (first) first.querySelector('.ds-card__face')?.focus();
         });
         render();
       }
@@ -1468,10 +1468,10 @@
         const dlg = document.querySelector('.fn-takeover');
         if (!dlg || typeof dlg.showModal !== 'function') return;
         const $ = (sel) => dlg.querySelector(sel);
-        const notes = [...document.querySelectorAll('.fn-card > details')];
+        const notes = [...document.querySelectorAll('.ds-card > details')];
         const slug = (d) =>
           d
-            .querySelector('.fn-card-title')
+            .querySelector('.ds-card__title')
             .textContent.toLowerCase()
             .replace(/[^a-z0-9]+/g, '-')
             .replace(/^-|-$/g, '');
@@ -1481,19 +1481,19 @@
         const visibleNotes = () =>
           notes.filter((d) => {
             const f =
-              document.querySelector('.fn-filters [aria-pressed="true"]')?.dataset.filter || 'all';
+              document.querySelector('.ds-chips [aria-pressed="true"]')?.dataset.filter || 'all';
             return f === 'all' || d.parentElement.dataset.type === f;
           });
 
         const fill = (d) => {
           current = d;
-          $('.fn-tk-meta').innerHTML = d.querySelector('.fn-meta').innerHTML;
-          $('.fn-tk-title').textContent = d.querySelector('.fn-card-title').textContent;
-          $('.fn-tk-teaser').innerHTML = d.querySelector('.fn-teaser').innerHTML;
+          $('.fn-tk-meta').innerHTML = d.querySelector('.ds-card__meta').innerHTML;
+          $('.fn-tk-title').textContent = d.querySelector('.ds-card__title').textContent;
+          $('.fn-tk-teaser').innerHTML = d.querySelector('.ds-card__teaser').innerHTML;
           const body = $('.fn-tk-body');
           body.innerHTML = d.querySelector('.fn-body').innerHTML;
           // Notes whose text has no picture lead with the card's image.
-          const thumb = d.querySelector('.fn-thumb img');
+          const thumb = d.querySelector('.ds-card__thumb img');
           if (thumb && !body.querySelector('img, .fn-pen-frame')) {
             const hero = thumb.cloneNode();
             hero.className = 'fn-tk-hero';
@@ -1516,9 +1516,9 @@
           $('.fn-tk-prev').hidden = !prev;
           $('.fn-tk-next').hidden = !next;
           if (prev)
-            $('.fn-tk-prev span').textContent = prev.querySelector('.fn-card-title').textContent;
+            $('.fn-tk-prev span').textContent = prev.querySelector('.ds-card__title').textContent;
           if (next)
-            $('.fn-tk-next span').textContent = next.querySelector('.fn-card-title').textContent;
+            $('.fn-tk-next span').textContent = next.querySelector('.ds-card__title').textContent;
           dlg.scrollTop = 0;
         };
 

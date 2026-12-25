@@ -27,13 +27,9 @@ body#roadshow-page {
   line-height: 1.1;
   letter-spacing: -0.02em;
 }
-#tile-roadshow-headline .ds-statement {
+#tile-roadshow-headline .ds-display {
   color: var(--dark-teal);
-  font-size: clamp(2rem, 4.5vw, 4.5rem);
-  line-height: 0.9;
-  letter-spacing: -0.04em;
   text-align: center;
-  text-transform: uppercase;
 }
 
 /* Birdhouse: the bird follows the pointer, a click changes its colour */
