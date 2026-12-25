@@ -1,4 +1,4 @@
-/* Field Notes index. Hero, breadcrumb and the call to action are design
+/* Field Notes index. Hero and the call to action are design
    system components (src/css/components); this file holds the index itself:
    filter chips, note cards, CodePen frames and the note takeover, all driven
    by the page's scripts. */
@@ -27,6 +27,7 @@ body#field-notes-page {
 .fn-index-wrap {
   width: 100%;
   max-width: 1400px;
+  margin-inline: auto; /* center on wide screens, like the grid and call to action */
 }
 .ds-card:has(details[open]) {
   grid-column: 1 / -1;
