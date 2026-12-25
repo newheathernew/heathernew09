@@ -187,7 +187,140 @@
 &gt; POST: http://127.0.0.1:8188/prompt
 &gt; STATUS: Queued for rendering.</code></pre>
 
+      <p class="ds-doc__name">Filter chips</p>
+      <div class="ds-chips" role="group" aria-label="Example filters">
+        <button type="button" class="ds-chip" aria-pressed="true">
+          All <span class="ds-chip__count">(36)</span>
+        </button>
+        <button type="button" class="ds-chip" aria-pressed="false">
+          Agents <span class="ds-chip__count">(7)</span>
+        </button>
+        <button type="button" class="ds-chip" aria-pressed="false">
+          Hardware <span class="ds-chip__count">(5)</span>
+        </button>
+      </div>
+
+      <p class="ds-doc__name">Tag · Live, In progress, Planned</p>
+      <p>
+        <span class="ds-tag ds-tag--live">Live</span>
+        <span class="ds-tag ds-tag--progress">In progress</span>
+        <span class="ds-tag ds-tag--planned">Planned</span>
+      </p>
+
+      <p class="ds-doc__name">Form</p>
+      <form class="ds-form" onsubmit="return false">
+        <div class="ds-field">
+          <label for="doc-name">Name</label>
+          <input type="text" id="doc-name" />
+        </div>
+        <div class="ds-field">
+          <label for="doc-message">Message</label>
+          <textarea id="doc-message" rows="2"></textarea>
+        </div>
+        <button type="submit" class="ds-button ds-button--primary">Send message</button>
+        <p class="ds-form__status" role="status"></p>
+      </form>
+
       <h2 class="ds-doc__level">Organisms</h2>
+      <p class="ds-doc__name">Display headline · default, --xl, --as-written</p>
+      <div class="ds-grid">
+        <div class="ds-tile ds-tone--dark-teal ds-span--half ds-tile--middle">
+          <p class="ds-display">Keep Rolling.</p>
+        </div>
+        <div class="ds-tile ds-tone--lime ds-span--half ds-tile--middle">
+          <p class="ds-display ds-display--as-written">console.log("Hi");</p>
+        </div>
+        <div class="ds-tile ds-tone--orange ds-span--full">
+          <p class="ds-display ds-display--xl">Field Notes</p>
+        </div>
+      </div>
+
+      <p class="ds-doc__name">Index card grid</p>
+      <ul class="ds-card-grid">
+        <li class="ds-card">
+          <a class="ds-card__face" href="/field-notes/skate-mouse">
+            <span class="ds-card__thumb"
+              ><img src="/assets/ictrg/rollermouse.jpg" alt="A Magic Mouse on quad skate wheels"
+            /></span>
+            <span class="ds-card__meta"
+              ><time class="ds-card__date" datetime="2026-09">Sep 2026</time
+              ><span class="ds-card__type">Hardware</span></span
+            >
+            <h3 class="ds-card__title">Magic Mouse Quad Skate</h3>
+            <span class="ds-card__teaser">A Magic Mouse turned into a working mini quad skate.</span>
+            <span class="ds-card__cta">Read the case study <span aria-hidden="true">→</span></span>
+          </a>
+        </li>
+        <li class="ds-card">
+          <a class="ds-card__face" href="/field-notes/comfyui-sd">
+            <span class="ds-card__thumb"
+              ><img src="/assets/comfyui/final.png" alt="A glowing orange keyboard render"
+            /></span>
+            <span class="ds-card__meta"
+              ><time class="ds-card__date" datetime="2026-06">Jun 2026</time
+              ><span class="ds-card__type">Agent</span
+              ><span class="ds-tag ds-tag--live">Live</span></span
+            >
+            <h3 class="ds-card__title">Deconstructing Diffusion</h3>
+            <span class="ds-card__teaser">How Stable Diffusion draws, step by step.</span>
+            <span class="ds-card__cta">Read the case study <span aria-hidden="true">→</span></span>
+          </a>
+        </li>
+        <li class="ds-card">
+          <a class="ds-card__face" href="/tools/screen-reader-demo">
+            <span class="ds-card__thumb"
+              ><span class="ds-card__mark" style="background: var(--teal)" aria-hidden="true"
+                >((·))</span
+              ></span
+            >
+            <span class="ds-card__meta"
+              ><time class="ds-card__date" datetime="2026-06">Jun 2026</time
+              ><span class="ds-card__type">Tool</span></span
+            >
+            <h3 class="ds-card__title">Screen Reader Simulator</h3>
+            <span class="ds-card__teaser">How a page actually sounds.</span>
+            <span class="ds-card__cta">Try it <span aria-hidden="true">→</span></span>
+          </a>
+        </li>
+      </ul>
+
+      <p class="ds-doc__name">Thumbnail gallery</p>
+      <div class="ds-thumbs">
+        <div class="ds-thumb" tabindex="0">
+          <img src="/assets/grace/2026-04-01.webp" alt="" /><span class="ds-thumb__label">Apr 1</span>
+        </div>
+        <div class="ds-thumb" tabindex="0">
+          <img src="/assets/grace/2026-04-02.webp" alt="" /><span class="ds-thumb__label">Apr 2</span>
+        </div>
+        <div class="ds-thumb is-failed" tabindex="0">
+          <span class="ds-thumb__failed">NO<br />SIGNAL</span
+          ><span class="ds-thumb__label">Apr 3</span>
+        </div>
+        <div class="ds-thumb" tabindex="0">
+          <img src="/assets/grace/2026-04-04.webp" alt="" /><span class="ds-thumb__label">Apr 4</span>
+        </div>
+        <div class="ds-thumb" tabindex="0">
+          <img src="/assets/grace/2026-04-05.webp" alt="" /><span class="ds-thumb__label">Apr 5</span>
+        </div>
+        <div class="ds-thumb" tabindex="0">
+          <img src="/assets/grace/2026-04-06.webp" alt="" /><span class="ds-thumb__label">Apr 6</span>
+        </div>
+      </div>
+
+      <p class="ds-doc__name">Prose</p>
+      <div class="ds-tile ds-tone--white">
+        <div class="ds-prose">
+          <h2>What Information I Collect</h2>
+          <p>
+            Nothing, unless you use the contact form. Google Analytics counts visits, with
+            advertising features turned off.
+          </p>
+          <ul>
+            <li>Pages you visit</li>
+            <li>Device type</li>
+          </ul>
+        </div>
+      </div>
       <p class="ds-doc__name">Page hero</p>
       <load
         src="../src/partials/components/page-hero.html"
