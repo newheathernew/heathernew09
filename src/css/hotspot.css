@@ -93,8 +93,32 @@
 .hs-gallery .gallery-item img {
   border-radius: 0;
 }
-.hs-gallery .gallery-item.horizontal.threehoriz {
-  grid-column: span 3;
+/* Justified rows instead of a grid: each row's photos grow (by their shape)
+   to fill the full width, so no width leaves holes. Wide photos are 1.5x a
+   tall one, the panorama 2.25x. */
+.hs-gallery .gallery {
+  display: flex;
+  flex-wrap: wrap;
+}
+.hs-gallery .gallery-item {
+  --r: 1;
+  flex: var(--r) 1 calc(var(--r) * 220px);
+  height: 260px;
+}
+.hs-gallery .gallery-item.horizontal {
+  --r: 1.5;
+}
+.hs-gallery .gallery-item.vertical {
+  --r: 0.75;
+  height: 260px;
+}
+.hs-gallery .gallery-item.threehoriz {
+  --r: 2.25;
+}
+@media (max-width: 767px) {
+  .hs-gallery .gallery-item {
+    height: 200px;
+  }
 }
 
 /* Quiz */
