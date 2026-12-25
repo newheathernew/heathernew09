@@ -8,4 +8,4 @@ Known edge cases:
 - `apple-touch-icon.png` matches the `-[A-Za-z0-9_-]{8,}\.png$` fingerprinted-asset regex in `public/.htaccess`, so Apache serves it with `Cache-Control: public, max-age=31536000, immutable`. If the icon artwork is ever replaced, add a `?v=2` query string to the `<link rel="apple-touch-icon">` tag in `public/music-tracker/index.html`.
 - iOS caches Home Screen icons at bookmark creation time; existing gray-"M" shortcuts on Heather's and Jo's iPhones must be deleted and re-added from Safari at `https://heathernew.com/music-tracker/`.
 Credentials: SiteGround SSH key (`~/.ssh/id_ed25519_siteground`) and GitHub agent deploy key (`~/.ssh/agent_id_ed25519`); no application secrets in this deploy.
-GitHub commit: 06cd1422f011f206f8e146d99326fcf6d30e6f5c (`newheathernew/heathernew09` `main`)
+GitHub commit: 06cd1422f011f206f8e146d99326fcf6d30e6f5c + updated `/exec` URL (`AKfycbzlQwy8D...`, `Who has access: Anyone`) (`newheathernew/heathernew09` `main`)
