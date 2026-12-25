@@ -78,12 +78,6 @@
         </div>
       </header>
       <div class="ds-page-body">
-        <nav aria-label="Breadcrumb">
-          <ol class="ds-breadcrumb">
-            <li><a href="/">Home</a></li>
-            <li aria-current="page">Field Notes</li>
-          </ol>
-        </nav>
         <div class="fn-index-wrap">
           <div class="ds-chips" role="group" aria-label="Filter Field Notes">
             <button type="button" class="ds-chip" aria-pressed="true" data-filter="all">All</button>
@@ -528,8 +522,8 @@
                 <div class="fn-body">
                   <p>
                     A custom touchscreen music kiosk for the home, built around Plex, local music,
-                    and the Billie agent. Every feature is now programmed. What's left is physical:
-                    model the case, print it, install it.
+                    and the Billie agent. The music side is up and running, and the case is modeled.
+                    Now it's down to test prints, the final print, and the wall.
                   </p>
                   <h3>How it started</h3>
                   <p>
@@ -551,13 +545,36 @@
                     <li>Billie Agent</li>
                     <li>Custom Touchscreen UI</li>
                     <li>Local Music Library</li>
+                    <li>OpenSCAD</li>
+                    <li>3D Printing</li>
                   </ul>
-                  <h3>Case, print, install</h3>
+                  <h3>Designing the case</h3>
                   <p>
-                    All the desired features are programmed and working. The remaining work is
-                    entirely physical: design a custom enclosure in CAD, model it, 3D print it on
-                    the Bambu, and do the final wall installation. The software is done, now it
-                    needs a body.
+                    My house still has its original blue NuTone stations, so the new case takes
+                    after them: the slanted sides, the ribbed grille, the raised name across the
+                    top, and a black and brass knob. I measured an original station, the screen, and
+                    every board, then directed the model in OpenSCAD with Claude, one round of notes
+                    at a time.
+                  </p>
+                  <p>
+                    It comes in two halves, both sized to fit the bed of my Bambu printer. The back
+                    box screws to the wall and holds the Raspberry Pi and audio board. The front
+                    holds the screen, hooks on at the top, and is held by two screws from
+                    underneath. The knob will control the volume, and a motion sensor below it will
+                    wake the screen.
+                  </p>
+                  <h3>Small prints first</h3>
+                  <p>
+                    The front is a long print, so I only want to make it once. I'm testing the fit
+                    with small pieces instead. A frame for the screen lined up with the glass and
+                    all four screw holes. The knob and sensor corner is taking more rounds: the
+                    first one showed the sensor's pins needed more room, and the mounting holes have
+                    moved by fractions of a millimeter since.
+                  </p>
+                  <h3>What's next</h3>
+                  <p>
+                    Get the controls corner to fit, print both halves in blue, wire up the knob and
+                    motion sensor, and hang it on the wall.
                   </p>
                   <div class="fn-pics">
                     <img
@@ -575,6 +592,22 @@
                     <img
                       src="/assets/nutone/nutone-concept.jpg"
                       alt="NuTone concept render, touchscreen in original enclosure on wall"
+                    />
+                    <img
+                      src="/assets/nutone/nutone-blue-station.jpg"
+                      alt="Original blue NuTone wall station with a tape measure across its grille and knobs"
+                    />
+                    <img
+                      src="/assets/nutone/nutone-case-exploded.png"
+                      alt="3D model of the new case opened up, blue front with knob above the back box holding the Pi"
+                    />
+                    <img
+                      src="/assets/nutone/nutone-screen-test-frame.jpg"
+                      alt="Back of the touchscreen resting on a red 3D printed test frame, screw holes lined up"
+                    />
+                    <img
+                      src="/assets/nutone/nutone-controls-test.jpg"
+                      alt="Red 3D printed test piece with a volume knob and a white motion sensor dome"
                     />
                   </div>
                 </div>
