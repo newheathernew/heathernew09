@@ -61,6 +61,79 @@
         line-height: 1.4;
         margin-top: var(--space-1);
       }
+      /* Type hierarchy: role, class and live spec on the left, the sample on the right */
+      .ds-doc__typescale {
+        border-top: 1px solid var(--border-strong);
+      }
+      .ds-doc__typegroup-name {
+        margin: var(--space-6) 0 var(--space-2);
+        font-size: 0.75rem;
+        font-weight: var(--font-weight-extrabold);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--text-orange);
+      }
+      .ds-doc__type {
+        display: grid;
+        gap: var(--space-3);
+        padding: var(--space-4) 0;
+        border-bottom: 1px solid var(--light-gray);
+      }
+      @media (min-width: 900px) {
+        .ds-doc__type {
+          grid-template-columns: 260px minmax(0, 1fr);
+          gap: var(--space-6);
+          align-items: baseline;
+        }
+      }
+      .ds-doc__type-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        font-size: 0.8125rem;
+        line-height: 1.4;
+      }
+      .ds-doc__type-meta code {
+        color: var(--text-orange);
+        font-size: 0.75rem;
+      }
+      .ds-doc__type-meta span {
+        color: var(--mid-gray);
+      }
+      .ds-doc__spec {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.75rem;
+        color: var(--dark-teal) !important;
+      }
+      .ds-doc__type-sample {
+        min-width: 0;
+      }
+      .ds-doc__type-sample > * {
+        margin: 0;
+      }
+      .ds-tile.ds-doc__bare {
+        padding: 0;
+        min-height: 0;
+        background: none;
+      }
+      .ds-doc__btnrow {
+        min-height: 0;
+        gap: var(--space-4);
+      }
+      .ds-doc__btn {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .ds-doc__ratio {
+        display: block;
+        margin-top: 4px;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.6875rem;
+        font-weight: 700;
+        letter-spacing: 0;
+        text-transform: none;
+      }
     </style>
   </head>
   <body>
@@ -108,17 +181,337 @@
         </div>
       </div>
 
+      <p class="ds-doc__name">Type hierarchy · Manrope · live sizes, they change as you resize</p>
+      <div class="ds-doc__typescale">
+        <section class="ds-doc__typegroup">
+          <h3 class="ds-doc__typegroup-name">Display</h3>
+          <div class="ds-doc__type">
+            <div class="ds-doc__type-meta">
+              <strong>Display headline, extra large</strong>
+              <code>ds-display ds-display--xl</code>
+              <span>One per page at most: About, Field Notes call to action.</span>
+              <span class="ds-doc__spec" aria-live="off"></span>
+            </div>
+            <div class="ds-doc__type-sample" data-spec>
+              <p class="ds-display ds-display--xl">Design is a lifestyle.</p>
+            </div>
+          </div>
+          <div class="ds-doc__type">
+            <div class="ds-doc__type-meta">
+              <strong>Page title</strong>
+              <code>ds-page-hero__title</code>
+              <span>The hero title on every page.</span>
+              <span class="ds-doc__spec" aria-live="off"></span>
+            </div>
+            <div class="ds-doc__type-sample" data-spec>
+              <p class="ds-page-hero__title">Project title</p>
+            </div>
+          </div>
+          <div class="ds-doc__type">
+            <div class="ds-doc__type-meta">
+              <strong>Display headline</strong>
+              <code>ds-display</code>
+              <span>Oversized one-line tiles.</span>
+              <span class="ds-doc__spec" aria-live="off"></span>
+            </div>
+            <div class="ds-doc__type-sample" data-spec>
+              <p class="ds-display">Keep rolling.</p>
+            </div>
+          </div>
+        </section>
+        <section class="ds-doc__typegroup">
+          <h3 class="ds-doc__typegroup-name">Headings</h3>
+          <div class="ds-doc__type">
+            <div class="ds-doc__type-meta">
+              <strong>H1</strong>
+              <code>h1</code>
+              <span>Rare inside pages; the page title carries the h1.</span>
+              <span class="ds-doc__spec" aria-live="off"></span>
+            </div>
+            <div class="ds-doc__type-sample" data-spec>
+              <h1 class="ds-doc__h">Heading one</h1>
+            </div>
+          </div>
+          <div class="ds-doc__type">
+            <div class="ds-doc__type-meta">
+              <strong>H2</strong>
+              <code>h2</code>
+              <span>Section headlines in long text.</span>
+              <span class="ds-doc__spec" aria-live="off"></span>
+            </div>
+            <div class="ds-doc__type-sample" data-spec>
+              <h2 class="ds-doc__h">Heading two</h2>
+            </div>
+          </div>
+          <div class="ds-doc__type">
+            <div class="ds-doc__type-meta">
+              <strong>H3</strong>
+              <code>h3</code>
+              <span></span>
+              <span class="ds-doc__spec" aria-live="off"></span>
+            </div>
+            <div class="ds-doc__type-sample" data-spec>
+              <h3 class="ds-doc__h">Heading three</h3>
+            </div>
+          </div>
+          <div class="ds-doc__type">
+            <div class="ds-doc__type-meta">
+              <strong>H4</strong>
+              <code>h4</code>
+              <span></span>
+              <span class="ds-doc__spec" aria-live="off"></span>
+            </div>
+            <div class="ds-doc__type-sample" data-spec>
+              <h4 class="ds-doc__h">Heading four</h4>
+            </div>
+          </div>
+          <div class="ds-doc__type">
+            <div class="ds-doc__type-meta">
+              <strong>H5</strong>
+              <code>h5</code>
+              <span></span>
+              <span class="ds-doc__spec" aria-live="off"></span>
+            </div>
+            <div class="ds-doc__type-sample" data-spec>
+              <h5 class="ds-doc__h">Heading five</h5>
+            </div>
+          </div>
+          <div class="ds-doc__type">
+            <div class="ds-doc__type-meta">
+              <strong>H6</strong>
+              <code>h6</code>
+              <span></span>
+              <span class="ds-doc__spec" aria-live="off"></span>
+            </div>
+            <div class="ds-doc__type-sample" data-spec>
+              <h6 class="ds-doc__h">Heading six</h6>
+            </div>
+          </div>
+        </section>
+        <section class="ds-doc__typegroup">
+          <h3 class="ds-doc__typegroup-name">Tile</h3>
+          <div class="ds-doc__type">
+            <div class="ds-doc__type-meta">
+              <strong>Tile title</strong>
+              <code>ds-tile__title</code>
+              <span>The headline in a tile.</span>
+              <span class="ds-doc__spec" aria-live="off"></span>
+            </div>
+            <div class="ds-doc__type-sample" data-spec>
+              <p class="ds-tile__title">The window of opportunity</p>
+            </div>
+          </div>
+          <div class="ds-doc__type">
+            <div class="ds-doc__type-meta">
+              <strong>Statement</strong>
+              <code>ds-statement</code>
+              <span>A pulled-out line, no author.</span>
+              <span class="ds-doc__spec" aria-live="off"></span>
+            </div>
+            <div class="ds-doc__type-sample" data-spec>
+              <p class="ds-statement">Each active ingredient is a character, with a reason to keep hunting.</p>
+            </div>
+          </div>
+          <div class="ds-doc__type">
+            <div class="ds-doc__type-meta">
+              <strong>Subheading</strong>
+              <code>.ds-tile h3</code>
+              <span>A small heading inside a tile.</span>
+              <span class="ds-doc__spec" aria-live="off"></span>
+            </div>
+            <div class="ds-doc__type-sample" data-spec>
+              <div class="ds-tile ds-doc__bare"><h3>Built with grit</h3></div>
+            </div>
+          </div>
+          <div class="ds-doc__type">
+            <div class="ds-doc__type-meta">
+              <strong>Meta / eyebrow</strong>
+              <code>ds-tile__meta</code>
+              <span>Labels above titles; takes the tone accent in facts.</span>
+              <span class="ds-doc__spec" aria-live="off"></span>
+            </div>
+            <div class="ds-doc__type-sample" data-spec>
+              <span class="ds-tile__meta">Field note · Elanco</span>
+            </div>
+          </div>
+          <div class="ds-doc__type">
+            <div class="ds-doc__type-meta">
+              <strong>Arrow link</strong>
+              <code>ds-tile__link</code>
+              <span>The call to action at the foot of a tile.</span>
+              <span class="ds-doc__spec" aria-live="off"></span>
+            </div>
+            <div class="ds-doc__type-sample" data-spec>
+              <span class="ds-tile__link">View project <span aria-hidden="true">→</span></span>
+            </div>
+          </div>
+        </section>
+        <section class="ds-doc__typegroup">
+          <h3 class="ds-doc__typegroup-name">Body</h3>
+          <div class="ds-doc__type">
+            <div class="ds-doc__type-meta">
+              <strong>Lead</strong>
+              <code>ds-page-hero__subtitle</code>
+              <span>Hero subtitles and intros.</span>
+              <span class="ds-doc__spec" aria-live="off"></span>
+            </div>
+            <div class="ds-doc__type-sample" data-spec>
+              <p class="ds-page-hero__subtitle">One or two sentences on what it was, who it was for and what I did.</p>
+            </div>
+          </div>
+          <div class="ds-doc__type">
+            <div class="ds-doc__type-meta">
+              <strong>Body</strong>
+              <code>p</code>
+              <span>Everything else.</span>
+              <span class="ds-doc__spec" aria-live="off"></span>
+            </div>
+            <div class="ds-doc__type-sample" data-spec>
+              <p class="ds-doc__p">Rooted in logic and structure. Whether building robust digital systems or experimenting with AI models, I focus on performance and accessibility.</p>
+            </div>
+          </div>
+          <div class="ds-doc__type">
+            <div class="ds-doc__type-meta">
+              <strong>Prose</strong>
+              <code>ds-prose p</code>
+              <span>Privacy policy, articles.</span>
+              <span class="ds-doc__spec" aria-live="off"></span>
+            </div>
+            <div class="ds-doc__type-sample" data-spec>
+              <div class="ds-prose"><p>Long-form text at a 70 character measure, for policies and articles.</p></div>
+            </div>
+          </div>
+          <div class="ds-doc__type">
+            <div class="ds-doc__type-meta">
+              <strong>Small</strong>
+              <code>small</code>
+              <span>Credits, disclosures.</span>
+              <span class="ds-doc__spec" aria-live="off"></span>
+            </div>
+            <div class="ds-doc__type-sample" data-spec>
+              <small class="ds-doc__small">Event photography by Name. All rights reserved.</small>
+            </div>
+          </div>
+        </section>
+        <section class="ds-doc__typegroup">
+          <h3 class="ds-doc__typegroup-name">Code</h3>
+          <div class="ds-doc__type">
+            <div class="ds-doc__type-meta">
+              <strong>Code</strong>
+              <code>ds-code</code>
+              <span>Snippets and terminal lines.</span>
+              <span class="ds-doc__spec" aria-live="off"></span>
+            </div>
+            <div class="ds-doc__type-sample" data-spec>
+              <pre class="ds-code"><code>&gt; STATUS: Queued for rendering.</code></pre>
+            </div>
+          </div>
+        </section>
+      </div>
+
       <h2 class="ds-doc__level">Atoms</h2>
-      <p class="ds-doc__name">Button</p>
-      <div class="ds-doc__row">
-        <a class="ds-button ds-button--primary" href="#">View project</a>
-        <a class="ds-button ds-button--outline" href="#">View project</a>
-        <a class="ds-button ds-button--secondary" href="#">Let's chat →</a>
-        <a class="ds-button ds-button--text-link" href="#">View project →</a>
-        <button class="ds-button ds-button--circle" type="button">Play</button>
-        <span class="ds-tone--dark-teal" style="padding: var(--space-4)">
-          <a class="ds-button ds-button--outline-on-dark" href="#">View project</a>
-        </span>
+      <p class="ds-doc__name">Button · every variant on every tone (live contrast: label against its own fill)</p>
+      <div class="ds-grid">
+        <div class="ds-tile ds-tone--page ds-span--full ds-doc__btnrow">
+          <span class="ds-tile__meta">Page · ds-tone--page</span>
+          <div class="ds-doc__row">
+            <a class="ds-button ds-button--primary" href="#" data-contrast>Primary</a>
+            <a class="ds-button ds-button--outline" href="#" data-contrast>Outline</a>
+            <a class="ds-button ds-button--secondary" href="#" data-contrast>Secondary →</a>
+            <a class="ds-button ds-button--text-link" href="#" data-contrast>Text link →</a>
+            <button class="ds-button ds-button--circle" type="button" data-contrast>Play</button>
+          </div>
+        </div>
+        <div class="ds-tile ds-tone--white ds-span--full ds-doc__btnrow">
+          <span class="ds-tile__meta">White · ds-tone--white</span>
+          <div class="ds-doc__row">
+            <a class="ds-button ds-button--primary" href="#" data-contrast>Primary</a>
+            <a class="ds-button ds-button--outline" href="#" data-contrast>Outline</a>
+            <a class="ds-button ds-button--secondary" href="#" data-contrast>Secondary →</a>
+            <a class="ds-button ds-button--text-link" href="#" data-contrast>Text link →</a>
+            <button class="ds-button ds-button--circle" type="button" data-contrast>Play</button>
+          </div>
+        </div>
+        <div class="ds-tile ds-tone--light-gray ds-span--full ds-doc__btnrow">
+          <span class="ds-tile__meta">Light gray · ds-tone--light-gray</span>
+          <div class="ds-doc__row">
+            <a class="ds-button ds-button--primary" href="#" data-contrast>Primary</a>
+            <a class="ds-button ds-button--outline" href="#" data-contrast>Outline</a>
+            <a class="ds-button ds-button--secondary" href="#" data-contrast>Secondary →</a>
+            <a class="ds-button ds-button--text-link" href="#" data-contrast>Text link →</a>
+            <button class="ds-button ds-button--circle" type="button" data-contrast>Play</button>
+          </div>
+        </div>
+        <div class="ds-tile ds-tone--teal ds-span--full ds-doc__btnrow">
+          <span class="ds-tile__meta">Teal · ds-tone--teal</span>
+          <div class="ds-doc__row">
+            <a class="ds-button ds-button--primary" href="#" data-contrast>Primary</a>
+            <a class="ds-button ds-button--outline" href="#" data-contrast>Outline</a>
+            <a class="ds-button ds-button--secondary" href="#" data-contrast>Secondary →</a>
+            <a class="ds-button ds-button--text-link" href="#" data-contrast>Text link →</a>
+            <button class="ds-button ds-button--circle" type="button" data-contrast>Play</button>
+          </div>
+        </div>
+        <div class="ds-tile ds-tone--orange ds-span--full ds-doc__btnrow">
+          <span class="ds-tile__meta">Orange · ds-tone--orange</span>
+          <div class="ds-doc__row">
+            <a class="ds-button ds-button--primary" href="#" data-contrast>Primary</a>
+            <a class="ds-button ds-button--outline" href="#" data-contrast>Outline</a>
+            <a class="ds-button ds-button--secondary" href="#" data-contrast>Secondary →</a>
+            <a class="ds-button ds-button--text-link" href="#" data-contrast>Text link →</a>
+            <button class="ds-button ds-button--circle" type="button" data-contrast>Play</button>
+          </div>
+        </div>
+        <div class="ds-tile ds-tone--yellow ds-span--full ds-doc__btnrow">
+          <span class="ds-tile__meta">Yellow · ds-tone--yellow</span>
+          <div class="ds-doc__row">
+            <a class="ds-button ds-button--primary" href="#" data-contrast>Primary</a>
+            <a class="ds-button ds-button--outline" href="#" data-contrast>Outline</a>
+            <a class="ds-button ds-button--secondary" href="#" data-contrast>Secondary →</a>
+            <a class="ds-button ds-button--text-link" href="#" data-contrast>Text link →</a>
+            <button class="ds-button ds-button--circle" type="button" data-contrast>Play</button>
+          </div>
+        </div>
+        <div class="ds-tile ds-tone--lime ds-span--full ds-doc__btnrow">
+          <span class="ds-tile__meta">Lime · ds-tone--lime</span>
+          <div class="ds-doc__row">
+            <a class="ds-button ds-button--primary" href="#" data-contrast>Primary</a>
+            <a class="ds-button ds-button--outline" href="#" data-contrast>Outline</a>
+            <a class="ds-button ds-button--secondary" href="#" data-contrast>Secondary →</a>
+            <a class="ds-button ds-button--text-link" href="#" data-contrast>Text link →</a>
+            <button class="ds-button ds-button--circle" type="button" data-contrast>Play</button>
+          </div>
+        </div>
+        <div class="ds-tile ds-tone--dark-teal ds-span--full ds-doc__btnrow">
+          <span class="ds-tile__meta">Dark teal · ds-tone--dark-teal</span>
+          <div class="ds-doc__row">
+            <a class="ds-button ds-button--primary" href="#" data-contrast>Primary</a>
+            <a class="ds-button ds-button--outline" href="#" data-contrast>Outline</a>
+            <a class="ds-button ds-button--secondary" href="#" data-contrast>Secondary →</a>
+            <a class="ds-button ds-button--text-link" href="#" data-contrast>Text link →</a>
+            <button class="ds-button ds-button--circle" type="button" data-contrast>Play</button>
+          </div>
+        </div>
+        <div class="ds-tile ds-tone--mid-gray ds-span--full ds-doc__btnrow">
+          <span class="ds-tile__meta">Mid gray · ds-tone--mid-gray</span>
+          <div class="ds-doc__row">
+            <a class="ds-button ds-button--primary" href="#" data-contrast>Primary</a>
+            <a class="ds-button ds-button--outline" href="#" data-contrast>Outline</a>
+            <a class="ds-button ds-button--secondary" href="#" data-contrast>Secondary →</a>
+            <a class="ds-button ds-button--text-link" href="#" data-contrast>Text link →</a>
+            <button class="ds-button ds-button--circle" type="button" data-contrast>Play</button>
+          </div>
+        </div>
+        <div class="ds-tile ds-tone--dark-gray ds-span--full ds-doc__btnrow">
+          <span class="ds-tile__meta">Dark gray · ds-tone--dark-gray</span>
+          <div class="ds-doc__row">
+            <a class="ds-button ds-button--primary" href="#" data-contrast>Primary</a>
+            <a class="ds-button ds-button--outline" href="#" data-contrast>Outline</a>
+            <a class="ds-button ds-button--secondary" href="#" data-contrast>Secondary →</a>
+            <a class="ds-button ds-button--text-link" href="#" data-contrast>Text link →</a>
+            <button class="ds-button ds-button--circle" type="button" data-contrast>Play</button>
+          </div>
+        </div>
       </div>
 
       <h2 class="ds-doc__level">Molecules</h2>
@@ -518,6 +911,100 @@
         />
       </div>
 
+      <p class="ds-doc__name">Testimonial · Tile in every tone (marks and text at least 3:1)</p>
+      <div class="ds-grid">
+        <load
+          src="../src/partials/components/testimonial.html"
+          layout="tile"
+          tone="dark-teal"
+          span="quarter"
+          quote="Heather always steps up to the challenge."
+          author="Dark teal"
+          role="ds-tone--dark-teal"
+        />
+        <load
+          src="../src/partials/components/testimonial.html"
+          layout="tile"
+          tone="mid-gray"
+          span="quarter"
+          quote="Heather always steps up to the challenge."
+          author="Mid gray"
+          role="ds-tone--mid-gray"
+        />
+        <load
+          src="../src/partials/components/testimonial.html"
+          layout="tile"
+          tone="dark-gray"
+          span="quarter"
+          quote="Heather always steps up to the challenge."
+          author="Dark gray"
+          role="ds-tone--dark-gray"
+        />
+        <load
+          src="../src/partials/components/testimonial.html"
+          layout="tile"
+          tone="teal"
+          span="quarter"
+          quote="Heather always steps up to the challenge."
+          author="Teal"
+          role="ds-tone--teal"
+        />
+        <load
+          src="../src/partials/components/testimonial.html"
+          layout="tile"
+          tone="orange"
+          span="quarter"
+          quote="Heather always steps up to the challenge."
+          author="Orange"
+          role="ds-tone--orange"
+        />
+        <load
+          src="../src/partials/components/testimonial.html"
+          layout="tile"
+          tone="yellow"
+          span="quarter"
+          quote="Heather always steps up to the challenge."
+          author="Yellow"
+          role="ds-tone--yellow"
+        />
+        <load
+          src="../src/partials/components/testimonial.html"
+          layout="tile"
+          tone="lime"
+          span="quarter"
+          quote="Heather always steps up to the challenge."
+          author="Lime"
+          role="ds-tone--lime"
+        />
+        <load
+          src="../src/partials/components/testimonial.html"
+          layout="tile"
+          tone="light-gray"
+          span="quarter"
+          quote="Heather always steps up to the challenge."
+          author="Light gray"
+          role="ds-tone--light-gray"
+        />
+        <load
+          src="../src/partials/components/testimonial.html"
+          layout="tile"
+          tone="white"
+          span="half"
+          quote="Heather always steps up to the challenge."
+          author="White"
+          role="ds-tone--white"
+        />
+        <load
+          src="../src/partials/components/testimonial.html"
+          layout="tile"
+          tone="page"
+          span="half"
+          quote="Heather always steps up to the challenge."
+          author="Page"
+          role="ds-tone--page"
+        />
+      </div>
+
       <p class="ds-doc__name">Project metadata</p>
       <load
         src="../src/partials/components/project-metadata.html"
@@ -579,5 +1066,60 @@
     <script type="module" src="../src/js/site-core.js" defer></script>
     <script type="module" src="../src/js/components/audio-sampler.js"></script>
     <script type="module" src="../src/js/shape-field.js"></script>
+    <script>
+      // Live specs: the computed size, line height, weight and tracking of each sample,
+      // and the contrast of every button label against its own fill (or the tile behind it).
+      (() => {
+        const px = (v) => Math.round(parseFloat(v) * 10) / 10;
+        const specs = () => {
+          document.querySelectorAll('[data-spec]').forEach((box) => {
+            const el = box.querySelector('.ds-tile h3, :scope > *:not(.ds-tile), .ds-tile h3') || box.firstElementChild;
+            const t = el.matches('.ds-prose') ? el.querySelector('p') : el.matches('pre') ? el.querySelector('code') || el : el;
+            const c = getComputedStyle(t);
+            const lh = c.lineHeight === 'normal' ? 'normal' : px(c.lineHeight) + 'px';
+            const ls = c.letterSpacing === 'normal' ? '0' : px(c.letterSpacing) + 'px';
+            box.parentElement.querySelector('.ds-doc__spec').textContent =
+              `${px(c.fontSize)}px / ${lh} · ${c.fontWeight} · ${ls}${c.textTransform === 'uppercase' ? ' · caps' : ''}`;
+          });
+        };
+        const rgb = (s) => (s.match(/[\d.]+/g) || []).slice(0, 4).map(Number);
+        const lum = ([r, g, b]) => {
+          const f = (v) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+          return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+        };
+        const fillOf = (el) => {
+          for (let n = el; n; n = n.parentElement) {
+            const c = rgb(getComputedStyle(n).backgroundColor);
+            if (c.length && (c[3] === undefined || c[3] > 0)) return c;
+          }
+          return [255, 255, 255];
+        };
+        const ratios = () => {
+          document.querySelectorAll('[data-contrast]').forEach((b) => {
+            const fg = rgb(getComputedStyle(b).color);
+            const bg = fillOf(b);
+            const [hi, lo] = [lum(fg), lum(bg)].sort((x, y) => y - x);
+            const r = (hi + 0.05) / (lo + 0.05);
+            let tag = b.parentElement.querySelector(':scope > .ds-doc__ratio');
+            if (!b.parentElement.classList.contains('ds-doc__btn')) {
+              const wrap = document.createElement('div');
+              wrap.className = 'ds-doc__btn';
+              b.replaceWith(wrap);
+              wrap.appendChild(b);
+            }
+            if (!tag) {
+              tag = document.createElement('span');
+              tag.className = 'ds-doc__ratio';
+              b.parentElement.appendChild(tag);
+            }
+            tag.textContent = `${r.toFixed(1)}:1 ${r >= 4.5 ? 'AA' : r >= 3 ? 'AA large' : 'fails'}`;
+          });
+        };
+        const run = () => { specs(); ratios(); };
+        (document.fonts ? document.fonts.ready : Promise.resolve()).then(run);
+        let t;
+        window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(specs, 150); });
+      })();
+    </script>
   </body>
 </html>
