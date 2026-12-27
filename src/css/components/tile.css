@@ -22,6 +22,12 @@
   letter-spacing: 1px;
   text-transform: uppercase;
 }
+/* A sentence under a short fact, such as what the role actually involved */
+.ds-tile__note {
+  margin: var(--space-3) 0 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
 
 .ds-tile__title {
   margin: 0 0 var(--space-4);

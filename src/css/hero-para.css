@@ -19,7 +19,7 @@
 
 .phone-mock-container {
   position: relative;
-  width: 340px;
+  width: min(340px, calc(100vw - 2rem));
 }
 
 .phone-mock-container.floating {
