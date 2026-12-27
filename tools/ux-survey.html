@@ -73,6 +73,12 @@
         transform: scale(1.05);
       }
 
+      /* The radio itself is visually hidden, so its label carries the focus ring */
+      .rating-radio:focus-visible + label {
+        outline: 3px solid #111;
+        outline-offset: 3px;
+      }
+
       /* Override global h2 margin for survey card */
       #survey-page h2 {
         font-size: 1.875rem;

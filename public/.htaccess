@@ -2,6 +2,14 @@ ErrorDocument 404 /404.html
 
 # The manifest was being served with no Content-Type at all.
 AddType application/manifest+json .webmanifest
+AddType model/gltf+json .gltf
+
+# 3D models are JSON text and shrink by half or more when compressed.
+# Without a type the server sent them uncompressed (about 3 MB extra on
+# Parasite Hunter).
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE model/gltf+json
+</IfModule>
 
 # Asset protection. Added 2026-10-06. This stops other sites embedding the 3D
 # models and images, and turns away crawlers that say who they are. It does

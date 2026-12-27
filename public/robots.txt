@@ -2,7 +2,10 @@
 # Search engines and link previews are welcome. AI training crawlers are not.
 # The same crawlers are also refused at the server level in .htaccess.
 
+# Everyone else may crawl everything. The Allow line matters: without a rule
+# here, crawlers fold this group into the blocked group below.
 User-agent: *
+Allow: /
 Crawl-delay: 10
 
 User-agent: GPTBot

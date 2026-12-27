@@ -228,4 +228,26 @@ import './motion-control.js';
     e.preventDefault();
     stops[next].focus();
   });
+  // Links that open a new tab say so to screen readers. Field Notes builds
+  // its cards after load, so newly added links are covered too.
+  const NEW_TAB = ' (opens in a new tab)';
+  const markNewTab = (root) => {
+    root.querySelectorAll?.('a[target="_blank"]:not([data-newtab])').forEach((a) => {
+      a.dataset.newtab = '';
+      const label = a.getAttribute('aria-label');
+      if (label) {
+        if (!/new tab/i.test(label)) a.setAttribute('aria-label', label + NEW_TAB);
+        return;
+      }
+      const hint = document.createElement('span');
+      hint.textContent = NEW_TAB;
+      hint.style.cssText =
+        'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap';
+      a.append(hint);
+    });
+  };
+  markNewTab(document);
+  new MutationObserver((records) => {
+    for (const r of records) r.addedNodes.forEach((n) => n.nodeType === 1 && markNewTab(n.parentNode || n));
+  }).observe(document.body, { childList: true, subtree: true });
 })();

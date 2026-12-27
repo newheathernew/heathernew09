@@ -16,6 +16,9 @@ body#generative-portrait-wall-page {
   }
 }
 
+.gpw-role {
+  grid-template-columns: 1fr;
+}
 .gpw-role dd {
   font-size: 1.5rem;
   line-height: 1.2;
