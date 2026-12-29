@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Yo-yo collection</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="img/v13.webp">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Saira:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#080f45;--g:#00e5ff12;--ink:#fff;--soft:#c9f7ff;--line:#00b8d9;--cy:#00f0ff;--dim:#c8ff00;--hot:#ff6ad5;--deep:#080f45}
+/* Neon roles on navy: cyan = structure, lime = measurements and done, pink = headings, notes and in progress */
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:16px/1.5 Saira,system-ui,sans-serif;overflow-x:clip;background:linear-gradient(var(--g) 1px,transparent 1px) 0 0/100% 24px,linear-gradient(90deg,var(--g) 1px,transparent 1px) 0 0/24px 100%,var(--bg)}
+h1,h2{font-family:"Saira Condensed",Saira,"Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+a{color:inherit}button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+
+<style>
+#wall{overflow-x:auto;scrollbar-width:none}
+#hang{display:flex;min-width:1100px;max-width:1360px;height:385px;margin:auto;padding-inline:20px}
+#hang a{position:relative;flex:1}
+#hang i{position:absolute;left:50%;top:0;width:2.5px;background:var(--cy);height:var(--d)}
+#hang img{position:absolute;left:50%;top:var(--d);height:var(--h);transform:translate(-50%,-50%);transition:transform .25s}
+#hang a:hover img{transform:translate(-50%,-42%) rotate(12deg)}
+#head{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:baseline;justify-content:space-between;padding-block:10px 24px}
+h1{font-size:clamp(36px,6vw,52px)}#sum{margin:0;font-size:18px}
+</style>
+<header><nav id="wall" aria-label="Jump to a yo-yo"><div id="hang"></div></nav>
+<div class="in" id="head"><h1>Yo-yo collection</h1><p id="sum"></p></div>
+<nav class="in" id="tabs" aria-label="Views"><a href="#collection">Blueprints</a><a href="#tricks">Trick tracker</a></nav></header>
+
+<style>
+#tools{display:flex;flex-wrap:wrap;gap:10px;padding-bottom:22px}
+#tools input,#tools select{height:46px;border:2px solid var(--cy);border-radius:0;background:var(--bg);padding:0 12px}
+#tools input{flex:1 1 100%}#tools input::placeholder{color:var(--soft)}#tools select{flex:1 1 130px}
+@media(min-width:760px){#tools input{flex:3 1 200px}}
+article{border:3px solid var(--cy);margin-bottom:26px;scroll-margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr)}
+article:target{outline:4px solid var(--hot);outline-offset:4px}
+article>*{border-top:1.5px solid var(--line)}article>:first-child{border-top:0}
+.pic{display:grid;place-items:center;padding:26px 16px}.pic img{height:250px;max-width:100%;object-fit:contain}
+.dim{padding:10px;display:grid;place-items:center}.dim svg{width:100%;max-width:440px;height:auto;display:block}
+.dim text{font:600 4.4px Saira,sans-serif;fill:var(--dim)}
+.spec{padding:18px 18px 16px}h2{font-size:34px}.by{margin:0 0 12px;font-size:17px;color:var(--soft)}
+dl{margin:0;font-size:15px}dl div{display:grid;grid-template-columns:104px minmax(0,1fr);border-top:1.5px solid var(--line);padding:5px 0}
+dt{color:var(--soft)}dd{margin:0;font-weight:500}
+.note{margin:12px 0 0;font-size:15px}.ask{color:var(--hot);font-weight:500}
+@media(min-width:680px){article{grid-template-columns:1fr 1.25fr}article>*{border-top:0}.dim{border-left:1.5px solid var(--line)}.spec{grid-column:1/-1;border-top:1.5px solid var(--line)}dl{columns:2;column-gap:28px}dl div{break-inside:avoid}}
+@media(min-width:1080px){article{grid-template-columns:1fr 1.2fr 1.1fr}.spec{grid-column:auto;border-top:0;border-left:1.5px solid var(--line)}dl{columns:1}}
+article .setup{grid-column:1/-1;border-top:1.5px solid var(--line);border-left:0;padding:16px 18px 18px}
+h3{font:700 21px/1.15 "Saira Condensed",Saira,"Arial Narrow",sans-serif;margin:0 0 10px;color:var(--hot)}.setup div{display:grid;gap:12px 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}.setup p{margin:0;font-size:15px}.setup b{display:block}
+#none{padding-bottom:56px;font-size:18px}footer{padding-block:4px 48px;font-size:15px;color:var(--soft)}footer p{max-width:70ch;margin:0}
+</style>
+<style>
+#tabs{display:flex;padding-bottom:22px}
+#tabs a{flex:0 1 200px;text-align:center;padding:10px 14px;border:2px solid var(--cy);margin-right:-2px;text-decoration:none;font-weight:600}
+#tabs a[aria-current]{background:var(--cy);color:var(--deep)}
+[hidden]{display:none!important}
+#who{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.pl{border:3px solid var(--cy);padding:16px;display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 16px;align-items:center}
+.pl>div:first-child{height:104px;display:grid;place-items:center;border:1px dashed var(--line)}.pl img{max-width:92px;max-height:92px}
+.pl p{margin:2px 0 8px}.pl label{font-size:15px;color:var(--soft);display:block}
+.pl select,#add input,#add select,.row input{width:100%;height:44px;border:2px solid var(--cy);border-radius:0;background:var(--bg);padding:0 10px}
+.bar{grid-column:1/-1;height:14px;border:2px solid var(--cy);display:flex;margin-top:10px}.bar i{background:var(--dim)}.bar i+i{background:repeating-linear-gradient(45deg,var(--hot) 0 4px,transparent 4px 7px)}
+#trk h3{margin:28px 0 6px;font-size:25px}
+#trk>.in>p{max-width:68ch}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 10px;align-items:center;border-top:1.5px solid var(--line);padding:10px 0}
+.nm{grid-column:1/-1;font-weight:600;font-size:17px}.nm small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+.st,.btn{min-height:44px;border:2px solid var(--line);background:none;padding:6px 10px;cursor:pointer;font-size:15px;text-align:left}
+.st b{font-weight:600}.st[data-s=working]{border:2px dashed var(--hot);color:var(--hot)}.st[data-s=got]{background:var(--dim);border-color:var(--dim);color:var(--deep)}
+.st:disabled{cursor:default}.btn{border-color:var(--cy);text-align:center}
+.ed{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+#add{display:grid;gap:10px;margin-top:26px;border:3px solid var(--cy);padding:16px}#add h3{margin:0}
+#pinbox{display:grid;gap:10px;grid-template-columns:minmax(0,1fr) auto;border:3px solid var(--hot);padding:16px;max-width:460px}#pinbox label{grid-column:1/-1;font-weight:600}#pinbox input{height:44px;border:2px solid var(--cy);background:var(--bg);padding:0 10px}
+#msg{color:var(--hot);min-height:1.5em;margin:14px 0 0}
+@media(min-width:700px){.row{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr)}.nm{grid-column:auto}#add{grid-template-columns:2fr 1.4fr auto}#add h3{grid-column:1/-1}}
+</style>
+<section id="trk" hidden><div class="in"><div id="who"></div>
+<p id="msg" role="status">Loading saved tricks…</p>
+<p>Tap a name to move a trick along: not yet, working on it, got it.</p>
+<form id="pinbox" hidden><label for="pin">PIN to save changes</label><input id="pin" type="password" autocomplete="current-password" required><button class="btn">Unlock</button></form>
+<div id="groups"></div>
+<p><button class="btn" id="edit" type="button" aria-pressed="false">Edit trick names</button></p>
+<form id="add"><h3>Add a trick</h3><input id="newname" maxlength="60" placeholder="Trick name" aria-label="Trick name" required><select id="newgroup" aria-label="Section"></select><button class="btn">Add trick</button></form>
+<p style="height:30px"></p></div></section>
+<div id="col"><main class="in"><div id="tools">
+<input id="q" type="search" placeholder="Search model, color, material" aria-label="Search the collection">
+<select id="brand" aria-label="Brand"><option value="">All brands</option></select>
+<select id="play" aria-label="Response type"><option value="">All responses</option></select>
+<select id="sort" aria-label="Sort"><option value="">Order added</option><option value="name">Name</option><option value="g">Heaviest first</option><option value="w">Widest first</option><option value="d">Largest first</option></select></div>
+<div id="list"></div><p id="none" hidden>Nothing matches. Clear the search or pick another filter.</p></main>
+<footer class="in" id="foot"><p>All side views share one scale. Where the listing had no side photo, the view is a simplified outline drawn from the measurements.</p></footer></div>
+
+<script>
+{
+// Add a yo-yo: one record here, one cut-out img/<id>.webp, and img/<id>-side.webp when a side photo exists (side:1).
+// d = diameter mm, w = width mm, gap = mm, g = grams, src = where specs came from if not the listing.
+const Y=[
+{id:'v13',mode:"Responsive by default, swaps to unresponsive",setup:["Responsive, with the flat bearing and 8 mm axle fitted.", "Unscrew the two halves and take off the string. Slide the flat bearing off with the bearing tool, press on the KK bearing, and change the 8 mm axle for the 10 mm one. The wider bearing needs the longer axle.", "Responsive: a small tug. Unresponsive: it keeps spinning until you do a bind, a trick that feeds slack string into the gap so it grabs."],name:'V13 Deepspin',model:'V13',brand:'MAGICYOYO',color:'Black and lime',mat:'Aluminum, polycarbonate rings and cap',play:'Responsive or unresponsive',bear:'Flat, or KK for unresponsive',axle:'8 mm, or 10 mm with KK',d:56.2,w:48.9,g:68,side:1,note:'Came in a 2-pack with the K2.'},
+{id:'k2',mode:"Responsive by default, swaps to unresponsive",setup:["Responsive, with the flat bearing and 8 mm axle fitted.", "Unscrew the two halves and take off the string. Slide the flat bearing off with the bearing tool, press on the KK bearing, and change the 8 mm axle for the 10 mm one. The wider bearing needs the longer axle.", "Responsive: a small tug. Unresponsive: it keeps spinning until you do a bind, a trick that feeds slack string into the gap so it grabs."],name:'K2 Crystal',model:'K2(P)',brand:'MAGICYOYO',color:'Clear rainbow',mat:'Polycarbonate',play:'Responsive or unresponsive',bear:'Size C flat, or KK for unresponsive',axle:'8 mm, or 10 mm with KK',d:55.33,w:42.67,gap:4,g:64,side:1,src:['Gap and bearing size: ibspot','https://ibspot.com/products/magicyoyo-responsive-yoyo-for-kids-beginner-professional-unresponsive-yo-yo-for-advanced-players-perfect-for-basic-tricks-advanced-finger-spins-dual-purpose-yoyo-k2-with-bearing-pack']},
+{id:'n11-black',mode:"Unresponsive by default, swaps to responsive",setup:["It's sold as an unresponsive yo-yo, with the KK bearing and 12 mm axle. Give it a tug test: if yours comes back, the narrow bearing is already in.", "Unscrew the halves and take off the string. For responsive play, swap the KK bearing for the narrow C bearing and the 12 mm axle for the M4 × 10 mm one. Reverse it to go back.", "Responsive: a small tug. Unresponsive: it keeps spinning until you do a bind, a trick that feeds slack string into the gap so it grabs."],name:'N11 black and gold',model:'N11',brand:'MAGICYOYO',color:'Black and gold',mat:'Aluminum alloy',play:'Responsive or unresponsive',bear:'Narrow C, or KK for unresponsive',axle:'M4 × 10 mm, or 12 mm with KK',d:54,w:42,gap:4.62,g:66.5,got:'Dec 25, 2026',c:'#e8921c',note:'Came in a 2-pack with the red and gold N11.'},
+{id:'n11-red',mode:"Unresponsive by default, swaps to responsive",setup:["It's sold as an unresponsive yo-yo, with the KK bearing and 12 mm axle. Give it a tug test: if yours comes back, the narrow bearing is already in.", "Unscrew the halves and take off the string. For responsive play, swap the KK bearing for the narrow C bearing and the 12 mm axle for the M4 × 10 mm one. Reverse it to go back.", "Responsive: a small tug. Unresponsive: it keeps spinning until you do a bind, a trick that feeds slack string into the gap so it grabs."],name:'N11 red and gold',model:'N11',brand:'MAGICYOYO',color:'Red and gold',mat:'Aluminum alloy',play:'Responsive or unresponsive',bear:'Narrow C, or KK for unresponsive',axle:'M4 × 10 mm, or 12 mm with KK',d:54,w:42,gap:4.62,g:66.5,got:'Dec 25, 2026',side:1,note:'Came in a 2-pack with the black and gold N11.'},
+{id:'cheatcode-metal',mode:"Unresponsive as sold",setup:["Unresponsive, with a size C bearing and an 8 mm axle.","Nothing extra comes with it for switching. A narrow responsive size C bearing, bought separately, may make it tug back. Check the fit with the shop first.","Do a bind, a trick that feeds slack string into the gap so it grabs. A tug alone won't bring it back."],name:'Cheatcode, metal',model:'Cheatcode, Gen 2.0 fingerspin cap',brand:'Offset',color:'Silver, white cap',mat:'6061 aluminum, Delrin caps',bear:'Size C',axle:'8 mm',d:56,w:46,gap:4.5,g:67.1,c:'#c3c9d2',note:'Heather\u2019s main yo-yo. Designed by Brandon Vu and Jeffrey Pang, with caps angled to tip it into a finger spin.',src:['Specs: YoYoExpert','https://yoyoexpert.com/products/cheat-code-yoyo-by-brandon-vu-and-jeffrey-pang']},
+{id:'cheatcode',mode:"Responsive by default, swaps to unresponsive",setup:["Responsive from the box, says Offset.", "Unscrew the halves, take off the string, and swap in the unresponsive bearing from the kit. Its axle is listed as 10 mm, with no second axle mentioned.", "Responsive: a small tug. Unresponsive: it keeps spinning until you do a bind, a trick that feeds slack string into the gap so it grabs."],name:'Plastic Cheatcode',model:'Cheatcode, Gen 2.0 fingerspin cap',brand:'Offset',color:'White, blue lettering',mat:'Polycarbonate, aluminum bearing seat',play:'Responsive or unresponsive',bear:'Size C',axle:'10 mm',pads:'Slim pad, 19 mm',d:59.32,w:51.69,gap:4.5,g:69.97,got:'Dec 25, 2026',price:'29.99',c:'#e4e9f0',note:'Designed by Brandon Vu and Jeffrey Pang. Offset’s own page lists 59 × 53 mm and 70 g.',src:['Measurements: YoYoExpert','https://shop.yoyoexpert.com/products/plastic-cheatcode-yoyo-by-brandon-vu-and-jeffrey-pang']},
+{id:'brain',mode:"Responsive only",setup:["Responsive, with a clutch that makes it return by itself.", "No swap. The clutch lets go at high speed and grips the axle as the spin slows, so it can't be made unresponsive.", "Wait for it: it comes up when the spin slows. That caps how long it can sleep."],name:'Brain',model:'120 or 120A on current packs',brand:'Yomega',color:'Sapphire Blue',mat:'Plastic',play:'Auto-return',d:58.7,w:35.7,gap:2.5,g:59,year:'2009',c:'#4fa3a8',round:1,note:'A centrifugal clutch grips the axle as the spin slows and brings it back.',ask:'Specs are for the current Brain. Check the 2009 pack for its own model number.',src:['Measurements: Walmart','https://www.walmart.com/ip/784099141']},
+{id:'xp',mode:"Responsive only",setup:["Responsive, with the Smart Switch choosing auto-return or manual.", "The switch changes how it returns, not whether it's responsive. No unresponsive bearing is listed for it.", "Auto-return: it comes back as the spin slows. Manual: give it a small tug."],name:'Power Brain XP',model:'Power Brain XP',brand:'Yomega',color:'Purple',play:'Auto-return or manual',d:60.3,w:35.9,gap:2.5,g:69,got:'Nov 21, 2026',price:'16.99',side:1,note:'The Smart Switch picks auto-return or manual play. Came with 2 extra strings.'},
+{id:'arrow',mode:"Responsive by default, swaps to unresponsive",setup:["Responsive, with the slim bearing fitted and a 2.8 mm gap.", "Unscrew the halves, take off the string, and swap the slim bearing for the wider one that came with it. The gap opens to 4.3 mm.", "Responsive: a small tug. Unresponsive: it keeps spinning until you do a bind, a trick that feeds slack string into the gap so it grabs."],name:'Arrow Elite',model:'Arrow Elite',brand:'YoYoFactory',color:'Aqua, white cap',mat:'Polycarbonate, aluminum hub and spacer',play:'Responsive or unresponsive',bear:'Slim, or wide for unresponsive',d:58.5,w:42,gap:4.3,gapT:'2.8 mm slim, 4.3 mm wide bearing',g:64,c:'#23b5d6',src:['Measurements: YoYoFactory','https://yoyofactory.com/products/arrow-yoyo']}
+];
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),uniq=k=>[...new Set(Y.map(y=>y[k]))].sort();
+const alt=y=>E(y.brand+' '+y.name);
+$('sum').textContent=`${Y.length} yo-yos from ${uniq('brand').length} brands`;
+const drop=[180,285,145,245,105,210,310,165,265];
+$('hang').innerHTML=Y.map((y,i)=>`<a href="#${y.id}" style="--d:${drop[i%9]}px;--h:${['v13','k2','arrow','cheatcode'].includes(y.id)?122:140}px"><i></i><img src="img/${y.id}.webp" alt="${alt(y)}"></a>`).join('');
+for(const [k,f] of[['brand','brand'],['play','mode']])$(k).innerHTML+=uniq(f).map(v=>`<option>${E(v)}</option>`).join('');
+const side=y=>{
+ const cx=46,cy=48,r=y.d/2,o=y.w/2,t=cy-r,b=cy+r,L=cx-o,R=cx+o,g=(y.gap||4)/2,k=514/500,H=y.d*k,W=y.w*k;
+ const half=m=>{const X=v=>cx+m*v;return y.round
+  ?`M${X(g)} ${t+6}Q${X(g)} ${t} ${X(g+5)} ${t}Q${X(o-3)} ${t} ${X(o-1)} ${t+13}Q${X(o+1)} ${cy} ${X(o-1)} ${b-13}Q${X(o-3)} ${b} ${X(g+5)} ${b}Q${X(g)} ${b} ${X(g)} ${b-6}Z`
+  :`M${X(g)} ${cy-8}L${X(g+2)} ${cy-11}Q${X(o-9)} ${t+5} ${X(o-5)} ${t}H${X(o-1)}L${X(o)} ${t+2}V${b-2}L${X(o-1)} ${b}H${X(o-5)}Q${X(o-9)} ${b-5} ${X(g+2)} ${cy+11}L${X(g)} ${cy+8}Z`};
+ const body=y.side?`<image href="img/${y.id}-side.webp" x="${cx-W/2}" y="${cy-H/2}" width="${W}" height="${H}" preserveAspectRatio="none"/>`
+  :`<rect x="${cx-g-1}" y="${cy-5}" width="${g*2+2}" height="10" fill="#d5dbe6"/><path d="${half(-1)}${half(1)}" fill="${y.c}" stroke="var(--cy)" stroke-width=".9"/>`;
+ const ar=(x,Y,a)=>`<path d="M0 0L-3.6 1.3V-1.3Z" fill="var(--dim)" transform="translate(${x} ${Y})rotate(${a})"/>`,D=88;
+ return `<svg viewBox="0 0 100 100" role="img" aria-label="${alt(y)} side view: ${y.d} mm diameter, ${y.w} mm wide${y.gap?`, ${y.gap} mm gap`:''}"><g stroke="var(--hot)" stroke-width=".5" fill="none"><path d="M${L-7} ${cy}H${R+7}" stroke-dasharray="6 1.5 1.5 1.5"/></g>${body}<g stroke="var(--dim)" stroke-width=".55" fill="none"><path d="M${L} ${b+2}V91M${R} ${b+2}V91M${L} 89H${R}M${R+2} ${t}H${D+2}M${R+2} ${b}H${D+2}M${D} ${t}V${b}"/>${y.gap?`<path d="M${cx-g} ${cy-8}V9M${cx+g} ${cy-8}V9M${cx-g-9} 11H${cx-g}M${cx+g} 11H${cx+g+9}"/>`:''}</g>${ar(L,89,180)}${ar(R,89,0)}${ar(D,t,-90)}${ar(D,b,90)}${y.gap?ar(cx-g,11,0)+ar(cx+g,11,180)+`<text x="${cx}" y="6" text-anchor="middle">Gap ${y.gap}</text>`:''}<text x="${cx}" y="96" text-anchor="middle">Width ${y.w}</text><text transform="translate(${D+6} ${cy})rotate(-90)" text-anchor="middle">Diameter ${y.d}</text></svg>`};
+const rows=y=>[['Model',y.model],['Diameter',y.d+' mm'],['Width',y.w+' mm'],['Gap',y.gapT||(y.gap&&y.gap+' mm')],['Weight',y.g+' g'],['Body',y.mat],['Response',y.mode],['Return',y.mode=='Responsive only'&&y.play],['Bearing',y.bear],['Axle',y.axle],['Pads',y.pads],['Color',y.color],['Year',y.year],['Bought',y.got],['Listed at',y.price&&'$'+y.price]].filter(r=>r[1]).map(r=>`<div><dt>${r[0]}</dt><dd>${E(r[1])}</dd></div>`).join('');
+const draw=()=>{
+ const q=$('q').value.trim().toLowerCase(),b=$('brand').value,p=$('play').value,s=$('sort').value;
+ const L=Y.filter(y=>(!b||y.brand==b)&&(!p||y.mode==p)&&(!q||Object.values(y).join(' ').toLowerCase().includes(q)));
+ if(s)L.sort((a,c)=>s=='name'?a.name.localeCompare(c.name):(c[s]||0)-(a[s]||0));
+ $('list').innerHTML=L.map(y=>`<article id="${y.id}"><div class="pic"><img src="img/${y.id}.webp" alt="${alt(y)}"></div><div class="dim">${side(y)}</div><div class="spec"><h2>${E(y.name)}</h2><p class="by">${E(y.brand)}</p><dl>${rows(y)}</dl>${y.note?`<p class="note">${E(y.note)}</p>`:''}${y.ask?`<p class="note ask">${E(y.ask)}</p>`:''}${y.src?`<p class="note"><a href="${E(y.src[1])}">${E(y.src[0])}</a></p>`:''}</div><section class="setup"><h3>Response notes: ${E(y.mode[0].toLowerCase()+y.mode.slice(1))}</h3><div>${['How it comes',y.id=='brain'||y.id=='xp'?'Can it switch?':'How to switch','Getting it back up'].map((t,i)=>`<p><b>${t}</b>${E(y.setup[i])}</p>`).join('')}</div></section></article>`).join('');
+ $('none').hidden=L.length>0};
+for(const i of['q','brand','play','sort'])$(i).addEventListener('input',draw);
+$('hang').addEventListener('click',()=>{for(const i of['q','brand','play'])$(i).value='';draw()});
+draw();
+
+// Views: #tricks shows the tracker, anything else the blueprints.
+const view=()=>{const t=location.hash=='#tricks';$('trk').hidden=!t;$('col').hidden=t;$('wall').hidden=t;
+ $('tabs').children[0][t?'removeAttribute':'setAttribute']('aria-current','page');$('tabs').children[1][t?'setAttribute':'removeAttribute']('aria-current','page');
+ const el=!t&&location.hash.length>1&&$(location.hash.slice(1));if(el&&el.tagName=='ARTICLE')el.scrollIntoView()};
+addEventListener('hashchange',view);view();
+
+// Trick tracker. Saved by api.php: tricks/<id> {name,note,group,order,heather,jo}, players/<id> {main}.
+const P=[['heather','Heather'],['jo','Jo']],G=['First tricks','String tricks','Binds','Unresponsive tricks'],S=['','working','got'],W={'':'Not yet',working:'Working on it',got:'Got it'};
+// Talks to api.php. Same shape for every collection; checks for changes every 20 seconds while the page is open.
+const pinGet=()=>{try{return localStorage.getItem('yoyo-pin')||''}catch(e){return pinNow}};let pinNow='';
+const pinSet=v=>{pinNow=v;try{localStorage.setItem('yoyo-pin',v)}catch(e){}};
+const lock=on=>{$('pinbox').hidden=!on;if(on)$('pin').focus()};
+const store=()=>{const subs=[];let last='';
+ const push=d=>{const j=JSON.stringify(d);if(j==last)return;last=j;for(const [c,f] of subs)f({metadata:{},docs:Object.entries(d[c]||{}).map(([id,v])=>({id,data:()=>v}))})};
+ const load=async bad=>{try{const r=await fetch('api.php',{cache:'no-store'});if(!r.ok)throw 0;push(await r.json())}catch(e){if(!last)bad?.()}};
+ const send=async(op,path,data)=>{if(!(pinNow||pinGet()))throw new Error('pin');let r;try{r=await fetch('api.php',{method:'POST',headers:{'Content-Type':'application/json','X-Pin':encodeURIComponent(pinNow||pinGet())},body:JSON.stringify({op,path,data})})}catch(e){throw new Error("Can't reach the site. Check your connection and try again.")}
+  const j=await r.json().catch(()=>({}));if(r.status==401){pinSet('');throw new Error('pin')}if(!r.ok)throw new Error(j.error||"That didn't save. Try again in a moment.");push(j)};
+ let first=true;setInterval(()=>{if(!document.hidden)load()},20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+ return{doc:p=>({set:d=>send('set',p,d),update:d=>send('update',p,d),delete:()=>send('delete',p)}),collection:c=>({onSnapshot:(f,bad)=>{subs.push([c,f]);if(first){first=false;setTimeout(()=>load(bad))}}})}};
+$('pinbox').onsubmit=e=>{e.preventDefault();pinSet($('pin').value.trim());$('pin').value='';lock(false);say('PIN saved on this device. Tap the trick again.')};
+let db=null,T=[],main={},editing=false;const busy=new Set(),R=new Map();
+const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const st=v=>S.includes(v)?v:'';
+$('newgroup').innerHTML=G.map(g=>`<option>${g}</option>`).join('');
+$('who').innerHTML=P.map(([k,n])=>`<section class="pl"><div id="pic-${k}"></div><div><h2>${n}</h2><p id="n-${k}"></p><label for="main-${k}">Main yo-yo</label><select class="sv" id="main-${k}" disabled><option value="">Not picked</option>${Y.map(y=>`<option value="${y.id}">${E(y.name)}</option>`).join('')}</select></div><div class="bar" id="bar-${k}"><i></i><i></i></div></section>`).join('');
+$('groups').innerHTML=G.map((g,i)=>`<h3>${g}</h3><div id="g${i}"></div>`).join('');
+const say=m=>$('msg').textContent=m;
+const save=async(key,f)=>{if(busy.has(key))return;busy.add(key);try{await f();say('')}catch(e){if(e.message=='pin'){lock(true);say('Enter the PIN to save changes.')}else say(e.message||"That didn't save. Try again in a moment.")}finally{busy.delete(key);paint()}};
+const row=t=>{const el=mk('div','row'),nm=mk('div','nm'),tx=mk('span'),sm=mk('small');nm.append(tx,sm);el.append(nm);const b={};
+ for(const [k,n] of P){const x=b[k]=mk('button','st');x.type='button';x.append(mk('b','',n+': '),mk('span'));el.append(x);
+  x.onclick=()=>{const c=T.find(q=>q.id==t.id);if(c&&db)save(t.id,()=>db.doc('tricks/'+t.id).update({[k]:S[(S.indexOf(st(c[k]))+1)%3]}))}}
+ const ed=mk('div','ed'),i=mk('input'),d=mk('button','btn','Remove');i.maxLength=60;i.setAttribute('aria-label','Trick name');d.type='button';ed.append(i,d);el.append(ed);
+ i.onchange=()=>{const v=i.value.trim();if(v)save(t.id,()=>db.doc('tricks/'+t.id).update({name:v,note:''}))};
+ d.onclick=()=>{if(d.textContent=='Remove'){d.textContent='Tap again to remove';setTimeout(()=>d.textContent='Remove',4000)}else save(t.id,()=>db.doc('tricks/'+t.id).delete())};
+ return{el,tx,sm,b,ed,i}};
+const paint=()=>{
+ for(const [id,o] of R)if(!T.some(t=>t.id==id)){o.el.remove();R.delete(id)}
+ const L=[...T].sort((a,b)=>(+a.order||0)-(+b.order||0));
+ for(const t of L){let o=R.get(t.id);if(!o)R.set(t.id,o=row(t));
+  const box=$('g'+Math.max(0,G.indexOf(t.group)));if(o.el.parentNode!=box)box.append(o.el);
+  o.tx.textContent=t.name||'Untitled trick';o.sm.textContent=t.note||'';o.sm.hidden=!t.note;o.ed.hidden=!editing;
+  if(document.activeElement!=o.i)o.i.value=t.name||'';
+  for(const [k] of P){o.b[k].dataset.s=st(t[k]);o.b[k].lastChild.textContent=W[st(t[k])]}}
+ for(const [k] of P){const g=T.filter(t=>t[k]=='got').length,w=T.filter(t=>t[k]=='working').length,n=T.length||1;
+  $('n-'+k).textContent=db&&T.length?`${g} got, ${w} in progress`:'';
+  const c=$('bar-'+k).children;c[0].style.width=g/n*100+'%';c[1].style.width=w/n*100+'%';
+  const y=Y.find(y=>y.id==main[k]),pic=$('pic-'+k),want=y?`img/${y.id}.webp`:'';
+  if(pic.dataset.v!==want){pic.dataset.v=want;pic.replaceChildren();if(y){const m=mk('img');m.src=want;m.alt=y.name;pic.append(m)}}
+  if(document.activeElement!=$('main-'+k))$('main-'+k).value=y?y.id:''}};
+paint();
+$('edit').onclick=()=>{editing=!editing;$('edit').setAttribute('aria-pressed',editing);$('edit').textContent=editing?'Done editing':'Edit trick names';paint()};
+for(const [k] of P)$('main-'+k).onchange=e=>{const v=e.target.value;if(db)save('p'+k,()=>db.doc('players/'+k).set({main:v}))};
+$('add').onsubmit=e=>{e.preventDefault();const v=$('newname').value.trim();if(!v)return;if(!db)return say('Tricks are still loading. Try again in a moment.');
+ const id='t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+ save('add',async()=>{await db.doc('tricks/'+id).set({name:v,note:'',group:$('newgroup').value,order:Date.now(),heather:'',jo:''});$('newname').value=''})};
+(async()=>{const late=setTimeout(()=>{if(!T.length)say("Saved tricks haven't loaded. Reload the page to try again.")},10000);
+ db=store();
+ for(const [k] of P)$('main-'+k).disabled=false;
+ const bad=()=>{clearTimeout(late);say("Saved tricks couldn't load. Reopen the page to try again.")};
+ db.collection('tricks').onSnapshot(s=>{clearTimeout(late);T=s.docs.map(d=>({...d.data(),id:d.id}));if(T.length)say('');else if(!s.metadata?.fromCache)say('No tricks yet. Add the first one below.');paint()},bad);
+ db.collection('players').onSnapshot(s=>{main={};for(const d of s.docs)main[d.id]=d.data().main;paint()},bad);
+})();
+}
+</script>
+</body></html>

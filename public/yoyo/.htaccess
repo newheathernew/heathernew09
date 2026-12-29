@@ -1,0 +1,10 @@
+# Unlisted page for Heather and Jo: kept out of search, and behind a password.
+# The password file sits outside public_html (see config.php).
+AuthType Basic
+AuthName "Yo-yo"
+AuthUserFile /home/customer/www/heathernew.com/yoyo-private/.htpasswd
+Require valid-user
+
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>
