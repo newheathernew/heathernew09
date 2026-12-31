@@ -14,14 +14,13 @@
   position: fixed;
   inset: 0;
   z-index: 2147483000; /* above the site header and menu button */
-  background: rgb(4, 7, 18);
+  background: #05070c;
   cursor: crosshair;
   overscroll-behavior: contain;
   touch-action: none;
 }
 
 .hn-fw-show canvas {
-  mix-blend-mode: lighten;
   position: absolute;
   inset: 0;
   width: 100%;
@@ -33,15 +32,17 @@
   overflow: hidden;
 }
 
-.hn-fw-show canvas.hn-fw-show__text {
-  mix-blend-mode: normal;
-  pointer-events: none;
-}
-
-.hn-fw-show__close {
+.hn-fw-show__bar {
   position: absolute;
   top: 16px;
   right: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.hn-fw-show__bar button {
   padding: 12px 18px;
   border: 2px solid rgba(255, 255, 255, 0.7);
   border-radius: 999px;
@@ -57,12 +58,21 @@
   cursor: pointer;
 }
 
-.hn-fw-show__close:hover {
+.hn-fw-show__bar button:hover {
   background: #fff;
   color: #111;
 }
 
-.hn-fw-show__close:focus-visible {
+.hn-fw-show__bar button[hidden] {
+  display: none;
+}
+
+.hn-fw-show__bar button[aria-pressed='false'] {
+  border-style: dashed;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.hn-fw-show__bar button:focus-visible {
   outline: 3px solid #b2f81d;
   outline-offset: 3px;
 }
