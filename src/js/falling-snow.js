@@ -653,7 +653,10 @@ function buildToggle(on) {
 }
 
 function init() {
-  if (!SEASON_MONTHS.includes(new Date().getMonth())) return;
+  const today = new Date();
+  if (!SEASON_MONTHS.includes(today.getMonth())) return;
+  // New Year's Eve belongs to the confetti (new-year-confetti.js).
+  if (today.getMonth() === 11 && today.getDate() === 31) return;
   const on = savedOn();
   buildToggle(on);
   if (on) start();
