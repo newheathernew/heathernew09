@@ -653,7 +653,10 @@ function buildToggle(on) {
 }
 
 function init() {
-  if (!SEASON_MONTHS.includes(new Date().getMonth())) return;
+  // A page can keep its snow all year with <body data-snow="always">
+  // (the Christmas sweater field note does); everywhere else it's December only.
+  const always = document.body.dataset.snow === 'always';
+  if (!always && !SEASON_MONTHS.includes(new Date().getMonth())) return;
   const on = savedOn();
   buildToggle(on);
   if (on) start();
