@@ -105,6 +105,10 @@
 }
 
 .hn-fw-link {
+  /* The homepage intro box lets clicks fall through to the shapes behind it
+     (pointer-events: none); the link has to take them back. */
+  pointer-events: auto;
+  position: relative;
   padding: 0;
   border: 0;
   background: none;
