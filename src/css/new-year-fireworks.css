@@ -33,6 +33,11 @@
   overflow: hidden;
 }
 
+.hn-fw-show canvas.hn-fw-show__text {
+  mix-blend-mode: normal;
+  pointer-events: none;
+}
+
 .hn-fw-show__close {
   position: absolute;
   top: 16px;

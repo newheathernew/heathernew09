@@ -15,6 +15,7 @@
 // Self-contained on purpose: injected into every page by vite.config.ts, and
 // the homepage does not load global.css, so it brings its own styles.
 import '../css/new-year-fireworks.css';
+import TEXT from './new-year-text.js';
 
 function inSeason(d = new Date()) {
   if (new URLSearchParams(location.search).has('fireworks')) return true;
@@ -298,7 +299,128 @@ function burstShell(c) {
   show.flashes.push({ x: c.x, y: c.y, r: r * 1.1 });
 }
 
+// ---------------------------------------------------------------------------
+// The message: Heather's dot-matrix HAPPY NEW YEAR, then a bigger 2027, light
+// up like an LED sign about 5 s into the show (and every 40 s after). Dots pop
+// on column by column with a few sparks, hold, then HAPPY NEW YEAR bursts into
+// glitter and 2027 lights; 2027 finally falls away as gold willow sparks.
+// Auto fire pauses while the words are up; clicks still launch.
+// ---------------------------------------------------------------------------
+const MSG_FIRST = 5; // s after opening
+const MSG_EVERY = 40; // s between repeats
+const SWEEP = 0.03; // s per column
+const POP = 0.35; // s for a dot to pop on
+
+function layoutText(d, fill, maxH) {
+  // Size by the lit dots (plus one dot of margin), so phones get bigger text.
+  const cs = d.lit.map((l) => l[0]);
+  const rs = d.lit.map((l) => l[1]);
+  const c0 = Math.min(...cs) - 1, c1 = Math.max(...cs) + 1;
+  const r0 = Math.min(...rs) - 1, r1 = Math.max(...rs) + 1;
+  const pitch = Math.min((show.W * fill) / (c1 - c0 + 1), (show.H * maxH) / (r1 - r0 + 1));
+  const ox = show.W / 2 - ((c0 + c1) / 2) * pitch;
+  const oy = show.H * 0.42 - ((r0 + r1) / 2) * pitch;
+  const at = (c, r) => [ox + c * pitch, oy + r * pitch];
+  return { d, pitch, at, c0, c1, r0, r1 };
+}
+
+function startMessage(t) {
+  show.msg = {
+    t0: t,
+    hny: layoutText(TEXT.hny, 0.86, 0.6),
+    year: layoutText(TEXT.year, 0.95, 0.62),
+    popped: { hny: new Set(), year: new Set() },
+    burst: false,
+    fell: false,
+  };
+}
+
+// Phase times relative to t0: words on, swap, 2027 off, done.
+const HNY_HOLD = 49 * SWEEP + 2.6;
+const YEAR_ON = HNY_HOLD + 0.35;
+const YEAR_OFF = YEAR_ON + 49 * SWEEP + 3.2;
+const MSG_END = YEAR_OFF + 1.2;
+
+function drawWord(ctx, L, key, since, now) {
+  const { d, pitch, at } = L;
+  const popped = show.msg.popped[key];
+  // Faint board of grid dots, inside the lit area only.
+  ctx.fillStyle = `rgba(255,255,255,${0.1 * Math.min(1, since / 0.5)})`;
+  const gr = Math.max(0.8, pitch * 0.07);
+  for (let r = L.r0; r <= L.r1; r++)
+    for (let c = L.c0; c <= L.c1; c++) {
+      const [x, y] = at(c, r);
+      ctx.fillRect(x - gr, y - gr, gr * 2, gr * 2);
+    }
+  const R = pitch * 0.39;
+  for (const [c, r, ci] of d.lit) {
+    const local = since - (c - L.c0) * SWEEP;
+    if (local <= 0) continue;
+    const [x, y] = at(c, r);
+    const color = d.colors[ci];
+    const id = c * 100 + r;
+    if (!popped.has(id)) {
+      popped.add(id);
+      for (let k = 0; k < 2; k++) spark(x, y, color, rand(0, TAU), rand(40, 120), rand(0.25, 0.5));
+    }
+    const p = Math.min(1, local / POP);
+    const scale = p < 1 ? Math.sin(p * Math.PI * 0.75) * 1.35 / Math.sin(Math.PI * 0.75) : 1;
+    const twinkle = 0.85 + 0.15 * Math.sin(now * 3 + c * 0.45 + r);
+    ctx.globalAlpha = Math.min(1, p * 2) * twinkle;
+    ctx.shadowColor = color;
+    ctx.shadowBlur = R * 1.6;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(x, y, R * Math.min(scale, 1.35), 0, TAU);
+    ctx.fill();
+    // A light sheen on each dot, like a bulb.
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = 'rgba(255,255,255,0.35)';
+    ctx.beginPath();
+    ctx.arc(x - R * 0.28, y - R * 0.28, R * 0.32 * Math.min(scale, 1.35), 0, TAU);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+}
+
+function dissolve(L, mode) {
+  const { d, at, pitch } = L;
+  for (const [c, r, ci] of d.lit) {
+    const [x, y] = at(c, r);
+    if (mode === 'glitter') star(x, y, d.colors[ci], rand(0, TAU), rand(pitch * 1.5, pitch * 5), rand(0.8, 1.3), { drag: 2, gravity: 80, glitter: 0.12, glitterColor: '#ffffff' });
+    else star(x, y, GOLD, rand(Math.PI * 0.35, Math.PI * 0.65), rand(10, 60), rand(2, 3), { drag: 2.2, gravity: 90, glitter: 0.06, glitterColor: GOLD });
+  }
+}
+
+function tickMessage(now) {
+  const t = now / 1000;
+  const tctx = show.tctx;
+  tctx.clearRect(0, 0, show.W, show.H);
+  if (!show.msg) {
+    if (t >= show.nextMsg) startMessage(t);
+    else return;
+  }
+  const m = show.msg;
+  const since = t - m.t0;
+  if (since < HNY_HOLD) drawWord(tctx, m.hny, 'hny', since, t);
+  else if (!m.burst) {
+    m.burst = true;
+    dissolve(m.hny, 'glitter');
+  }
+  if (since >= YEAR_ON && since < YEAR_OFF) drawWord(tctx, m.year, 'year', since - YEAR_ON, t);
+  else if (since >= YEAR_OFF && !m.fell) {
+    m.fell = true;
+    dissolve(m.year, 'willow');
+  }
+  if (since >= MSG_END) {
+    show.msg = null;
+    show.nextMsg = t + MSG_EVERY;
+    show.nextAuto = now + 600;
+  }
+}
+
 function autoFire(now) {
+  if (show.msg || now / 1000 > show.nextMsg - 0.6) return; // quiet while the words are up
   if (now < show.nextAuto) return;
   const roll = Math.random();
   const spot = () => [rand(show.W * 0.15, show.W * 0.85), rand(show.H * 0.12, show.H * 0.5)];
@@ -321,6 +443,7 @@ function tickShow(now) {
   show.last = now;
   const { ctx, W, H } = show;
   autoFire(now);
+  tickMessage(now);
 
   // Fade what's there instead of clearing: that leaves the light trails.
   ctx.globalCompositeOperation = 'source-over';
@@ -447,15 +570,21 @@ function openShow(opener) {
   el.className = 'hn-fw-show';
   el.setAttribute('role', 'dialog');
   el.setAttribute('aria-modal', 'true');
-  el.setAttribute('aria-label', 'Fireworks show');
+  el.setAttribute('aria-label', 'Fireworks show: Happy New Year, 2027');
   el.innerHTML =
     '<canvas aria-hidden="true"></canvas>' +
+    '<canvas class="hn-fw-show__text" aria-hidden="true"></canvas>' +
     '<button type="button" class="hn-fw-show__close">Close</button>' +
     '<p class="hn-fw-show__hint">Click anywhere to launch one. Happy New Year!</p>';
   document.body.appendChild(el);
   document.documentElement.classList.add('hn-fw-locked');
   show.el = el;
   show.canvas = el.querySelector('canvas');
+  show.tcanvas = el.querySelector('.hn-fw-show__text');
+  show.tctx = show.tcanvas.getContext('2d');
+  fitCanvas(show.tcanvas, show.tctx);
+  show.msg = null;
+  show.nextMsg = performance.now() / 1000 + MSG_FIRST;
   show.ctx = show.canvas.getContext('2d');
   [show.W, show.H] = fitCanvas(show.canvas, show.ctx);
   show.stars = [];
@@ -486,7 +615,13 @@ function onShowKey(e) {
 }
 
 function resizeShow() {
-  if (show.el) [show.W, show.H] = fitCanvas(show.canvas, show.ctx);
+  if (!show.el) return;
+  [show.W, show.H] = fitCanvas(show.canvas, show.ctx);
+  fitCanvas(show.tcanvas, show.tctx);
+  if (show.msg) {
+    show.msg.hny = layoutText(TEXT.hny, 0.86, 0.6);
+    show.msg.year = layoutText(TEXT.year, 0.95, 0.62);
+  }
 }
 
 function closeShow() {
