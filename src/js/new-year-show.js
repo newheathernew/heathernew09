@@ -5,7 +5,8 @@
 // turned into data by scripts/build-new-year-data.py) light up peg by peg:
 // a rocket climbs a column of holes, then the burst lights outward from its
 // centre, holds and goes dark. HAPPY NEW YEAR! lights on the big held note
-// and 2027 on the last one, with the grand finale.
+// and 2027 on the last one, with the grand finale; 2027 then blinks like LED
+// lights and the show closes itself 5 s after the music ends.
 //
 // The music is synthesized live with Web Audio, and the picture runs off the
 // audio clock, so every burst lands on its beat. 80 BPM x 40 beats = 30 s.
@@ -16,6 +17,8 @@ import DATA from './new-year-data.js';
 
 const BEAT = 0.75; // s at 80 BPM
 const SHOW_BEATS = 40;
+const BLINK_FROM = 38; // beat: 2027 starts blinking like LED lights
+const LINGER = 5; // s after the music ends before the show closes itself
 const TAU = Math.PI * 2;
 const rand = (a, b) => a + Math.random() * (b - a);
 const pickOne = (arr) => arr[Math.floor(Math.random() * arr.length)];
@@ -142,7 +145,7 @@ for (const [name, d] of Object.entries(DATA.fireworks)) {
 // Peg sprites: a glowing translucent peg per colour, drawn once.
 // ---------------------------------------------------------------------------
 const SPRITE_R = 24;
-const SPRITE_PAD = 26;
+const SPRITE_PAD = 14;
 const sprites = new Map();
 function sprite(color, glow, square = false) {
   const key = color + glow + square;
@@ -153,8 +156,9 @@ function sprite(color, glow, square = false) {
   const g = c.getContext('2d');
   const mid = s / 2;
   if (glow) {
+    // A tight halo: enough to read as lit plastic, not a soft blur.
     g.shadowColor = color;
-    g.shadowBlur = SPRITE_R * 1.4;
+    g.shadowBlur = SPRITE_R * 0.55;
   }
   const grad = g.createRadialGradient(mid - SPRITE_R * 0.25, mid - SPRITE_R * 0.25, 0, mid, mid, SPRITE_R);
   grad.addColorStop(0, '#ffffff');
@@ -166,7 +170,6 @@ function sprite(color, glow, square = false) {
   if (square) g.roundRect(mid - SPRITE_R, mid - SPRITE_R, SPRITE_R * 2, SPRITE_R * 2, SPRITE_R * 0.12);
   else g.arc(mid, mid, SPRITE_R, 0, TAU);
   g.fill();
-  if (glow) g.fill(); // a second pass makes the glow read on the dark board
   sprites.set(key, c);
   return c;
 }
@@ -448,6 +451,9 @@ function drawText(ctx, key, on, off, t) {
     let alpha = Math.min(1, local / 0.08) * (0.88 + 0.12 * Math.sin(t * 3 + c * 0.45 + r));
     // Coming down: pegs go dark one by one, like pulling them out.
     if (gone > 0) alpha *= ((c * 7 + r * 13) % 17) / 17 > gone / BEAT ? 1 : 0;
+    // The ending: 2027 blinks on the beat like LED lights. Off pegs stay
+    // faintly visible, like an unlit bulb.
+    if (key === 'year' && b >= BLINK_FROM && b % 1 >= 0.5) alpha *= 0.12;
     const x = ox + c * pitch;
     const y = oy + r * pitch;
     drawPeg(ctx, x, y, pitch * 0.39 * pop, d.colors[ci], 1, alpha, !!square);
@@ -478,9 +484,12 @@ function frame() {
   for (const cue of S.pending) if (cue.shot && !cue.done && !drawShot(ctx, cue.shot, t)) cue.done = true;
   for (const [key, on, off] of TEXT_CUES) drawText(ctx, key, on, off, t);
   ctx.globalAlpha = 1;
-  if (S.running && t > SHOW_BEATS * BEAT) {
-    S.running = false;
-    S.el.querySelector('.hn-fw-show__again').hidden = false;
+  if (S.running && t > SHOW_BEATS * BEAT) S.running = false;
+  // Linger on the blinking 2027, then fade back to the page.
+  if (t > SHOW_BEATS * BEAT + LINGER && !S.leaving) {
+    S.leaving = true;
+    S.el.classList.add('is-leaving');
+    setTimeout(closeShow, 600);
   }
   S.raf = requestAnimationFrame(frame);
 }
@@ -501,7 +510,7 @@ function startRun() {
   S.pending = CUES.map(([beat, name, x, y, scale]) => ({ beat, name, x, y, scale }));
   S.shots = [];
   S.running = true;
-  S.el.querySelector('.hn-fw-show__again').hidden = true;
+  S.leaving = false;
 }
 
 function setSound(on) {
@@ -560,7 +569,6 @@ export function openShow(opener) {
   el.innerHTML =
     '<canvas aria-hidden="true"></canvas><canvas aria-hidden="true"></canvas>' +
     '<div class="hn-fw-show__bar">' +
-    '<button type="button" class="hn-fw-show__again" hidden>Play again</button>' +
     '<button type="button" class="hn-fw-show__sound" aria-pressed="true">Sound on</button>' +
     '<button type="button" class="hn-fw-show__close">Close</button></div>' +
     '<p class="hn-fw-show__hint">Click anywhere to add your own. Happy New Year!</p>';
@@ -576,10 +584,6 @@ export function openShow(opener) {
   setSound(sound);
   el.querySelector('.hn-fw-show__close').addEventListener('click', closeShow);
   el.querySelector('.hn-fw-show__sound').addEventListener('click', () => setSound(!S.sound));
-  el.querySelector('.hn-fw-show__again').addEventListener('click', () => {
-    startRun();
-    el.querySelector('.hn-fw-show__close').focus();
-  });
   S.canvas.addEventListener('pointerdown', (e) => {
     e.preventDefault(); // keep focus on the buttons, so Esc and Tab still work
     onClick(e);
