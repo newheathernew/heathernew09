@@ -63,10 +63,9 @@
           </p>
         </div>
         <div class="ds-page-hero__media">
-          <!-- PHOTO SLOT: hero, Heather wearing the sweater (swap this img) -->
           <img
-            src="/assets/snow-dodie/screen-snowdog.jpg"
-            alt="The sweater's screen: Dodie the Dalmatian turned into a snowdog with a carrot nose and a Santa hat"
+            src="/assets/snow-dodie/photo-with-dodie.jpg"
+            alt="Heather wearing the striped sweater, nose to nose with Dodie the Dalmatian, the gingerbread framed screen on her chest"
           />
         </div>
       </header>
@@ -100,15 +99,21 @@
               later. Instead, it got a new life.
             </p>
           </div>
-          <figure id="tile-sd-pixels-photo" class="ds-image-tile ds-span--half">
-            <!-- PHOTO SLOT: the Pushing Pixels sand prototype -->
-            <div class="sd-photo-slot">Photo: the Pushing Pixels prototype, pixels sliding as sand</div>
+          <figure id="tile-sd-pixels-photo" class="ds-image-tile sd-natural ds-span--half">
+            <img
+              src="/assets/snow-dodie/photo-display-wires.jpg"
+              alt="The touchscreen's red header board with a bundle of colored jumper wires"
+            />
+            <figcaption class="ds-image-tile__caption">Already on hand: the display and its jumpers</figcaption>
           </figure>
 
           <!-- THE LOOK -->
           <figure id="tile-sd-sweater-photo" class="ds-image-tile ds-span--half">
-            <!-- PHOTO SLOT: the sweater itself, before any tech -->
-            <div class="sd-photo-slot">Photo: the vintage gingerbread sweater</div>
+            <img
+              src="/assets/snow-dodie/photo-sweater-wired.jpg"
+              alt="The striped knit sweater laid flat on a bed, wires running down both sleeves"
+            />
+            <figcaption class="ds-image-tile__caption">The sweater, with the wiring laid in</figcaption>
           </figure>
           <div id="tile-sd-look" class="ds-tile ds-tone--yellow ds-span--half ds-tile--middle">
             <span class="ds-tile__meta">The look</span>
@@ -165,10 +170,10 @@
           <!-- ON THE SWEATER SCREEN -->
           <figure id="tile-sd-screen-dodie" class="ds-image-tile sd-screen ds-span--quarter">
             <img
-              src="/assets/snow-dodie/screen-dodie.jpg"
-              alt="Dodie sitting in the snow in a Santa hat and scarf, spots showing"
+              src="/assets/snow-dodie/photo-first-test.jpg"
+              alt="The bare red touchscreen resting on the knit, showing Dodie in the snow with her spots showing"
             />
-            <figcaption class="ds-image-tile__caption">Spots showing</figcaption>
+            <figcaption class="ds-image-tile__caption">First test on the knit: spots showing</figcaption>
           </figure>
           <figure id="tile-sd-screen-buried" class="ds-image-tile sd-screen ds-span--quarter">
             <img
@@ -209,7 +214,21 @@
               into the sleeve and tuned it again.
             </p>
           </div>
-          <div id="tile-sd-numbers" class="ds-tile ds-tone--white ds-span--half ds-tile--middle">
+<div id="tile-sd-handshake-video" class="ds-embed sd-video-tile ds-tone--dark-teal ds-span--half">
+            <video
+              class="sd-video"
+              src="/assets/snow-dodie/video-handshake-demo.mp4"
+              poster="/assets/snow-dodie/video-handshake-demo-poster.jpg"
+              aria-label="Heather shaking hands and high fiving while Dodie reacts on the sweater screen"
+              controls
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+            ></video>
+          </div>
+          <div id="tile-sd-numbers" class="ds-tile ds-tone--white ds-span--full ds-tile--middle">
             <div class="ds-stat-band">
               <div class="ds-stat">
                 <span class="ds-stat__number">50</span
@@ -227,10 +246,20 @@
           </div>
 
           <!-- SOUND -->
-          <figure id="tile-sd-speaker-photo" class="ds-image-tile ds-span--half">
-            <!-- PHOTO SLOT: the tiny speaker and amp, soldered -->
-            <div class="sd-photo-slot">Photo: the tiny 4 W speaker, soldered up</div>
-          </figure>
+<div id="tile-sd-tap-video" class="ds-embed sd-video-tile ds-tone--dark-teal ds-span--half">
+            <video
+              class="sd-video"
+              src="/assets/snow-dodie/video-tap-show.mp4"
+              poster="/assets/snow-dodie/video-tap-show-poster.jpg"
+              aria-label="Heather taps the screen, the Happy Holidays show plays with a barked tune, and she dances, with Dodie joining at the end"
+              controls
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+            ></video>
+          </div>
           <div id="tile-sd-sound" class="ds-tile ds-tone--lime ds-span--half ds-tile--middle">
             <span class="ds-tile__meta">Something was missing</span>
             <h3>A speaker up my sleeve</h3>
@@ -261,9 +290,12 @@
               the motion sensor to the right wrist, the speaker to the left.
             </p>
           </div>
-          <figure id="tile-sd-sewing-photo" class="ds-image-tile ds-span--half">
-            <!-- PHOTO SLOT: wires pinned and tacked inside the sweater -->
-            <div class="sd-photo-slot">Photo: wires pinned and tacked inside the sweater</div>
+          <figure id="tile-sd-sewing-photo" class="ds-image-tile sd-natural ds-span--half">
+            <img
+              src="/assets/snow-dodie/photo-tailor-tacking.jpg"
+              alt="Hand stitching the wiring into the sweater, which is laid out across a coffee table"
+            />
+            <figcaption class="ds-image-tile__caption">Tailor tacking the wires in</figcaption>
           </figure>
 
           <!-- THE FRAME -->
@@ -288,16 +320,26 @@
               in a "name tag" position.
             </p>
           </div>
-          <figure id="tile-sd-frame-cut" class="ds-image-tile sd-natural ds-span--half">
+          <figure id="tile-sd-frame-pins" class="ds-image-tile sd-natural ds-span--quarter">
+            <img
+              src="/assets/snow-dodie/photo-pins-through-knit.jpg"
+              alt="Close up of small metal pins worked between the stitches at the edge of the knit"
+            />
+            <figcaption class="ds-image-tile__caption">Through the fibers, not cut</figcaption>
+          </figure>
+          <figure id="tile-sd-frame-cut" class="ds-image-tile sd-natural ds-span--quarter">
             <img
               src="/assets/snow-dodie/frame-render-cut.jpg"
               alt="Cutaway render of the frame showing the screen holder, the knit gap and the back plate clips"
             />
             <figcaption class="ds-image-tile__caption">Cutaway: holder, knit, back plate</figcaption>
           </figure>
-          <figure id="tile-sd-frame-photo" class="ds-image-tile ds-span--half">
-            <!-- PHOTO SLOT: the printed frame on the sweater -->
-            <div class="sd-photo-slot">Photo: the printed frame on the sweater</div>
+          <figure id="tile-sd-frame-photo" class="ds-image-tile sd-natural ds-span--half">
+            <img
+              src="/assets/snow-dodie/photo-inside-back-plate.jpg"
+              alt="Inside the sweater: the printed back plate, wires held with safety pins, and the Raspberry Pi Zero at the bottom"
+            />
+            <figcaption class="ds-image-tile__caption">Inside: back plate, pinned wires, Pi Zero</figcaption>
           </figure>
 
           <!-- HAPPY HOLIDAYS -->
@@ -337,11 +379,37 @@
             />
             <figcaption class="ds-image-tile__caption">Crescent moon: muted</figcaption>
           </figure>
+          <div id="tile-sd-first-show" class="ds-tile ds-tone--yellow ds-span--half ds-tile--middle">
+            <span class="ds-tile__meta">Version one</span>
+            <h3>The first draft of the show</h3>
+            <p>
+              The first pass was a red and white marquee, then stacked rows of Happy Holidays that
+              blasted into snow. It worked, and then I restyled it mid-century to suit the gingerbread
+              frame: teal, mustard, aqua and coral, with a marquee box and chasing bulbs.
+            </p>
+          </div>
+          <div id="tile-sd-first-show-video" class="ds-embed sd-video-tile ds-tone--dark-teal ds-span--half">
+            <video
+              class="sd-video"
+              src="/assets/snow-dodie/video-first-show.mp4"
+              poster="/assets/snow-dodie/video-first-show-poster.jpg"
+              aria-label="The first version of the Happy Holidays show playing on the sweater, then Heather smiling"
+              controls
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+            ></video>
+          </div>
 
           <!-- PARTY REPORT -->
-          <figure id="tile-sd-party-photo" class="ds-image-tile ds-span--half">
-            <!-- PHOTO SLOT: at the party -->
-            <div class="sd-photo-slot">Photo: at the arcade office party</div>
+          <figure id="tile-sd-party-photo" class="ds-image-tile sd-natural ds-span--half">
+            <img
+              src="/assets/snow-dodie/photo-reindeer-games.jpg"
+              alt="Heather in the sweater on a red velvet throne at Reindeer Games, a Christmas pop-up bar, next to a Santa figure and a reindeer"
+            />
+            <figcaption class="ds-image-tile__caption">Out on the town at Reindeer Games</figcaption>
           </figure>
           <div id="tile-sd-party" class="ds-tile ds-tone--white ds-span--half ds-tile--middle">
             <span class="ds-tile__meta">Field test</span>

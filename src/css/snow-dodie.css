@@ -1,6 +1,6 @@
 /* Interactive Christmas Sweater (field note). Hero, breadcrumb, grid, tiles,
    stats, facts and credits are design system components (src/css/components);
-   this file holds the screen captures, the CodePen frame and the photo slots. */
+   this file holds the screen captures, the CodePen frame and the phone videos. */
 
 body#snow-dodie-page {
   background-color: var(--surface-page);
@@ -37,17 +37,15 @@ body#snow-dodie-page {
   }
 }
 
-/* Photo slots: swap each for a real <img> when Heather's photos are in.
-   Search the page for "PHOTO SLOT" to find them all. */
-.sd-photo-slot {
+/* Portrait phone videos: shown whole, centered on the tile color */
+.sd-video-tile {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 260px;
-  padding: var(--space-5);
-  border: 3px dashed currentColor;
-  border-radius: 4px;
-  font-weight: var(--font-weight-bold);
-  text-align: center;
-  opacity: 0.7;
+}
+.sd-video {
+  display: block;
+  width: 100%;
+  max-height: 760px;
+  object-fit: contain;
 }
