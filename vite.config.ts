@@ -177,14 +177,14 @@ function siteWideHead() {
           attrs: { type: 'module', src: '/src/js/falling-snow.js' },
           injectTo: 'body' as const,
         };
-        // New Year confetti; the script itself only runs Dec 31 to Jan 7.
-        const confetti = {
+        // New Year fireworks; the script itself only runs Dec 31 to Jan 7.
+        const fireworks = {
           tag: 'script',
-          attrs: { type: 'module', src: '/src/js/new-year-confetti.js' },
+          attrs: { type: 'module', src: '/src/js/new-year-fireworks.js' },
           injectTo: 'body' as const,
         };
         // The Google tag only ships in the built site, so local dev sends no hits.
-        if (!isBuild) return [notice, leaves, snow, confetti];
+        if (!isBuild) return [notice, leaves, snow, fireworks];
         const schema = SCHEMA_PAGES.includes(ctx.path)
           ? [
               {
@@ -206,7 +206,7 @@ function siteWideHead() {
           notice,
           leaves,
           snow,
-          confetti,
+          fireworks,
         ];
       },
     },

@@ -655,7 +655,7 @@ function buildToggle(on) {
 function init() {
   const today = new Date();
   if (!SEASON_MONTHS.includes(today.getMonth())) return;
-  // New Year's Eve belongs to the confetti (new-year-confetti.js).
+  // New Year's Eve belongs to the fireworks (new-year-fireworks.js).
   if (today.getMonth() === 11 && today.getDate() === 31) return;
   const on = savedOn();
   buildToggle(on);
