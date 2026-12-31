@@ -4,6 +4,9 @@
 
 body#snow-dodie-page {
   background-color: var(--surface-page);
+  /* caption pills in the sweater screen's cream and charcoal */
+  --ds-caption-bg: #faf6ec;
+  --ds-caption-ink: #1b1f26;
 }
 
 .sd-measure {
