@@ -1,0 +1,102 @@
+/* Interactive Christmas Sweater (field note). Hero, breadcrumb, grid, tiles,
+   stats, facts and credits are design system components (src/css/components);
+   this file holds the screen captures, the CodePen frame and the phone videos. */
+
+body#snow-dodie-page {
+  background-color: var(--surface-page);
+  /* caption pills in the sweater screen's cream and charcoal */
+  --ds-caption-bg: #faf6ec;
+  --ds-caption-ink: #1b1f26;
+}
+
+/* Hero: the Happy Holidays show, recorded from the sweater's code, in a
+   4:3 screen with the caption pills' charcoal border and hard shadow */
+.ds-page-hero__media.sd-hero__media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6) var(--space-5);
+  overflow: visible;
+}
+.sd-hero-screen {
+  width: min(100%, 420px);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 3px solid #1b1f26;
+  border-radius: 12px;
+  box-shadow: 10px 10px 0 #1b1f26;
+  background: #12262a;
+}
+.ds-page-hero__media .sd-hero-screen video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (min-width: 1024px) {
+  .ds-page-hero__media.sd-hero__media {
+    padding: var(--space-8) var(--space-7);
+  }
+  .sd-hero-screen {
+    width: min(100%, 600px);
+  }
+}
+
+.sd-measure {
+  max-width: 72ch;
+}
+
+/* Captures of the 320 x 240 sweater screen: keep their 4:3 shape */
+.ds-image-tile.sd-screen img {
+  aspect-ratio: 4 / 3;
+  height: auto;
+  object-fit: cover;
+}
+
+/* 3D renders: shown whole, centered on their own light gray, so a tall
+   neighbour in the row just adds more of the same background */
+.ds-image-tile.sd-render {
+  justify-content: center;
+  background-color: #f8f8f8;
+}
+.ds-image-tile.sd-render img {
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Two renders stacked in one quarter column, split by the grid's 1px rule */
+.sd-stack {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 1px;
+  background: var(--border-strong);
+}
+.sd-stack .ds-image-tile {
+  min-height: 200px;
+}
+
+/* The Spot the Dalmatian pen */
+.sd-pen {
+  display: block;
+  width: 100%;
+  height: 520px;
+  border: 0;
+  border-radius: 4px;
+}
+@media (max-width: 767px) {
+  .sd-pen {
+    height: 440px;
+  }
+}
+
+/* Portrait phone videos: shown whole, centered on the tile color */
+.sd-video-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sd-video {
+  display: block;
+  width: 100%;
+  max-height: 760px;
+  object-fit: contain;
+}

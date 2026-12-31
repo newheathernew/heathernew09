@@ -51,3 +51,28 @@
 .ds-image-tile__caption a {
   color: inherit;
 }
+
+/* Caption pill: a label on the corner of a Fill photo, so the photo stays
+   edge to edge and the caption keeps full contrast whatever is behind it.
+   A light pill with a dark border and a hard offset shadow (the paper-cut
+   speech bubble). Figma: Molecules / Caption pill (7060:12976), used in
+   Organisms / Image tile, Style=Fill caption (7060:12978).
+   Pages can retint it with --ds-caption-bg and --ds-caption-ink. */
+.ds-image-tile__pill {
+  position: absolute;
+  left: var(--space-4);
+  bottom: var(--space-4);
+  max-width: calc(100% - var(--space-6));
+  margin: 0;
+  padding: var(--space-1) var(--space-4);
+  border: 2px solid var(--ds-caption-ink, var(--text-dark));
+  border-radius: 999px;
+  background: var(--ds-caption-bg, var(--white));
+  box-shadow: 4px 4px 0 var(--ds-caption-ink, var(--text-dark));
+  color: var(--ds-caption-ink, var(--text-dark));
+  font-size: 0.875rem;
+  font-weight: var(--font-weight-extrabold);
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}

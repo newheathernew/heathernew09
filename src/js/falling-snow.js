@@ -653,10 +653,13 @@ function buildToggle(on) {
 }
 
 function init() {
+  // A page can keep its snow all year with <body data-snow="always">
+  // (the Christmas sweater field note does); everywhere else it's December only,
+  // and New Year's Eve belongs to the fireworks (new-year-fireworks.js).
+  const always = document.body.dataset.snow === 'always';
   const today = new Date();
-  if (!SEASON_MONTHS.includes(today.getMonth())) return;
-  // New Year's Eve belongs to the fireworks (new-year-fireworks.js).
-  if (today.getMonth() === 11 && today.getDate() === 31) return;
+  if (!always && !SEASON_MONTHS.includes(today.getMonth())) return;
+  if (!always && today.getMonth() === 11 && today.getDate() === 31) return;
   const on = savedOn();
   buildToggle(on);
   if (on) start();
