@@ -316,3 +316,25 @@ img.scully {
     display: none !important;
   }
 }
+
+/* Coming soon tile: the four project names as a row of chips that wraps.
+   Specific selectors, because tile lists come with their own indent and gaps. */
+.ds-tile .home-soon__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ds-tile .home-soon__list li {
+  margin: 0;
+  padding: 8px 14px;
+  border: 2px solid currentColor;
+  border-radius: 12px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.ds-tile .home-soon__list li::before {
+  content: none;
+}
