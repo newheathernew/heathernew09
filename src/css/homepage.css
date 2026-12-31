@@ -136,6 +136,13 @@ body {
   #tile-home-tree-intro {
     grid-area: 3 / 5 / 4 / 9;
   }
+  /* The attendee photo is 4:3; a wide crop keeps the row near the text's
+     height (the img's object-position picks the crop), and it stretches if
+     the text needs more room. */
+  #tile-home-tree-illustration {
+    aspect-ratio: 16 / 9;
+    align-self: stretch;
+  }
   /* While the full-width Coming soon tile sits on top, everything is one row
      lower. Removing that tile undoes this on its own. */
   .ds-grid:has(#tile-home-elanco-soon) #tile-home-tree-illustration {
