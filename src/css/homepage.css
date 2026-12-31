@@ -60,79 +60,25 @@ body {
   letter-spacing: -2px;
   color: var(--text-dark);
 }
-/* The tilted e in "new". Exploration: html[data-tilt] picks a version. */
+/* The tilted e in "new": tipped over, and it rights itself with a little
+   spring when you hover the word (or tap it on a phone). */
 .tilt-e {
   display: inline-block;
   transform-origin: 50% 64%; /* the middle of the e's bowl, so it turns in place */
-}
-html[data-tilt='1'] .tilt-e {
-  transform: rotate(-14deg);
-}
-html[data-tilt='2'] .tilt-e {
   transform: rotate(-14deg);
   transition: transform 0.5s cubic-bezier(0.3, 1.8, 0.5, 1);
 }
 /* The hero box passes the pointer through to the shapes behind it, so only
    the word "new" takes hover back (keeps the shapes clickable elsewhere). */
-html[data-tilt='2'] .hero-new {
+.hero-new {
   pointer-events: auto;
 }
-html[data-tilt='2'] .hero-new:hover .tilt-e {
+.hero-new:hover .tilt-e {
   transform: rotate(0deg);
-}
-html[data-tilt='3'] .tilt-e {
-  animation: tilt-knock 1.4s 0.9s cubic-bezier(0.3, 1.4, 0.5, 1) both;
-}
-@keyframes tilt-knock {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(-16deg);
-  }
-}
-html[data-tilt='4'] .tilt-e {
-  transform-origin: 70% 92%; /* rests on its bottom-right, against the w */
-  transform: rotate(12deg) translateX(-1px);
-}
-html[data-tilt='5'] .tilt-e {
-  transform: rotate(-12deg);
-  animation: tilt-wobble 6s ease-in-out 1.5s infinite;
-}
-@keyframes tilt-wobble {
-  0%,
-  80%,
-  100% {
-    transform: rotate(-12deg);
-  }
-  85% {
-    transform: rotate(-2deg);
-  }
-  90% {
-    transform: rotate(-16deg);
-  }
-  95% {
-    transform: rotate(-9deg);
-  }
-}
-/* 6 and 7: the wordmark's e has a crossbar that rises 22 degrees to the
-   right (heather-new-wordmark.svg), so turning the whole e by 22 degrees puts
-   the headline's crossbar at the same angle. */
-html[data-tilt='6'] .tilt-e,
-html[data-tilt='7'] .tilt-e {
-  transform: rotate(-22deg);
-}
-html[data-tilt='7'] .hero-new {
-  color: #606161; /* wordmark grey; 6:1 on the hero box */
 }
 @media (prefers-reduced-motion: reduce) {
   .tilt-e {
-    animation: none !important;
-    transition: none !important;
-  }
-  html[data-tilt='3'] .tilt-e,
-  html[data-tilt='5'] .tilt-e {
-    transform: rotate(-14deg);
+    transition: none;
   }
 }
 .hero-overlay p {

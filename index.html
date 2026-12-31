@@ -731,30 +731,5 @@
         }
       });
     </script>
-    <!-- TEMP: tilted e exploration. Remove before deploy. Open /?tilt to see the picker. -->
-    <script>
-      (() => {
-        if (!new URLSearchParams(location.search).has('tilt')) return;
-        const names = ['None', '1 Tipped', '2 Tipped, rights itself on hover', '3 Knocked over on load', '4 Leaning on the w', '5 Wobbles now and then', '6 Logo angle: 22°, like the wordmark crossbar', '7 Logo angle + "new" in logo grey'];
-        const box = document.createElement('div');
-        box.style.cssText = 'position:fixed;right:12px;bottom:12px;z-index:99999;display:flex;flex-direction:column;gap:6px;padding:10px;background:#111;border-radius:10px;font:600 13px system-ui';
-        names.forEach((n, i) => {
-          const b = document.createElement('button');
-          b.textContent = n;
-          b.style.cssText = 'text-align:left;padding:8px 10px;border:0;border-radius:6px;cursor:pointer';
-          b.onclick = () => {
-            document.documentElement.dataset.tilt = i;
-            const e = document.querySelector('.tilt-e');
-            e.style.animation = 'none';
-            void e.offsetWidth; // restart load animations
-            e.style.animation = '';
-            box.querySelectorAll('button').forEach((x, k) => (x.style.background = k === i ? '#b2f81d' : '#fff'));
-          };
-          box.appendChild(b);
-        });
-        document.body.appendChild(box);
-        box.querySelectorAll('button')[6].click();
-      })();
-    </script>
   </body>
 </html>
