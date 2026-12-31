@@ -63,11 +63,16 @@
           </p>
         </div>
         <div class="ds-page-hero__media sd-hero__media">
-          <div class="sd-cookie">
-          <img
-            src="/assets/snow-dodie/photo-with-dodie.jpg"
-            alt="Heather wearing the striped sweater, nose to nose with Dodie the Dalmatian, the gingerbread framed screen on her chest"
-          />
+          <div class="sd-hero-screen">
+            <video
+              src="/assets/snow-dodie/video-hero-show.mp4"
+              poster="/assets/snow-dodie/video-hero-show-poster.jpg"
+              aria-label="The sweater's screen: Dodie in the snow, then the Happy Holidays show, a marquee and bright outlined letters that burst into snow"
+              autoplay
+              muted
+              loop
+              playsinline
+            ></video>
           </div>
         </div>
       </header>
@@ -528,5 +533,14 @@
 
     <!-- Scripts -->
     <script type="module" src="../src/js/site-core.js"></script>
+    <script>
+      // Reduced motion: the hero holds still on its poster frame
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.querySelectorAll('video[autoplay]').forEach((v) => {
+          v.removeAttribute('autoplay');
+          v.pause();
+        });
+      }
+    </script>
   </body>
 </html>
