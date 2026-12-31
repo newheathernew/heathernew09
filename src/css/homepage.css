@@ -144,9 +144,14 @@ body {
   .ds-grid:has(#tile-home-elanco-soon) #tile-home-tree-intro {
     grid-area: 4 / 5 / 5 / 9;
   }
-  /* The photo keeps its proportions; the BUILT 26 text beside it stretches */
+  /* The photo sets the row height; the BUILT 26 text beside it stretches.
+     Cropped from the top, so the blurry trees go and the station stays. */
   #tile-home-built26-photo {
-    aspect-ratio: 8 / 9;
+    aspect-ratio: 5 / 4;
+    align-self: stretch; /* grows with the text when the text needs more room */
+  }
+  #tile-home-built26-photo img {
+    object-position: 50% 85%;
   }
 }
 
