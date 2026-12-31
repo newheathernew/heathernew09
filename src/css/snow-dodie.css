@@ -62,9 +62,14 @@ body#snow-dodie-page {
   object-fit: cover;
 }
 
-/* Renders and photos that keep their own height instead of cropping */
-.ds-image-tile.sd-natural img {
-  height: auto;
+/* 3D renders: shown whole, centered on their own light gray, so a tall
+   neighbour in the row just adds more of the same background */
+.ds-image-tile.sd-render {
+  justify-content: center;
+  background-color: #f8f8f8;
+}
+.ds-image-tile.sd-render img {
+  height: 100%;
   object-fit: contain;
 }
 
