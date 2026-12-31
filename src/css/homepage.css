@@ -136,9 +136,22 @@ body {
   #tile-home-tree-intro {
     grid-area: 3 / 5 / 4 / 9;
   }
-  /* The photo keeps its proportions; the BUILT 26 text beside it stretches */
+  /* While the full-width Coming soon tile sits on top, everything is one row
+     lower. Removing that tile undoes this on its own. */
+  .ds-grid:has(#tile-home-elanco-soon) #tile-home-tree-illustration {
+    grid-area: 4 / 1 / 5 / 5;
+  }
+  .ds-grid:has(#tile-home-elanco-soon) #tile-home-tree-intro {
+    grid-area: 4 / 5 / 5 / 9;
+  }
+  /* The photo sets the row height; the BUILT 26 text beside it stretches.
+     Cropped from the top, so the blurry trees go and the station stays. */
   #tile-home-built26-photo {
-    aspect-ratio: 8 / 9;
+    aspect-ratio: 5 / 4;
+    align-self: stretch; /* grows with the text when the text needs more room */
+  }
+  #tile-home-built26-photo img {
+    object-position: 50% 85%;
   }
 }
 
@@ -315,4 +328,29 @@ img.scully {
   .motion-control {
     display: none !important;
   }
+}
+
+/* Coming soon tile: the four project names as a row of chips that wraps.
+   Specific selectors, because tile lists come with their own indent and gaps. */
+.ds-tile .home-soon__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ds-tile .home-soon__list li {
+  margin: 0;
+  padding: 8px 14px;
+  border: 2px dashed currentColor; /* dashed + dimmed: a label, not a button */
+  border-radius: 12px;
+  color: color-mix(in srgb, currentColor 62%, transparent); /* 4.6:1 on lime */
+  font-weight: 700;
+  line-height: 1.25;
+  cursor: default;
+  user-select: none;
+}
+.ds-tile .home-soon__list li::before {
+  content: none;
 }
