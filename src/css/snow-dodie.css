@@ -63,6 +63,17 @@ body#snow-dodie-page {
   object-fit: contain;
 }
 
+/* Two renders stacked in one quarter column, split by the grid's 1px rule */
+.sd-stack {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 1px;
+  background: var(--border-strong);
+}
+.sd-stack .ds-image-tile {
+  min-height: 200px;
+}
+
 /* The Spot the Dalmatian pen */
 .sd-pen {
   display: block;
