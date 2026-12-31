@@ -1,5 +1,4 @@
-/* New Year fireworks: the full-screen show and the tab that opens it (same
-   spot and style as the snow's). */
+/* New Year fireworks: the full-screen show and the homepage link that opens it. */
 .hn-fw-show {
   position: fixed;
   inset: 0;
@@ -100,66 +99,36 @@
   }
 }
 
-.hn-fw-tab {
-  position: fixed;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 901;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 7px;
-  border: 2px solid #111;
-  border-left: 0;
-  border-radius: 0 10px 10px 0;
-  background: #111;
-  color: #fff;
-  font:
-    700 11px/1 system-ui,
-    -apple-system,
-    'Helvetica Neue',
-    sans-serif;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+/* The homepage link that opens the show: plain text link styling. */
+.hn-fw-cta {
+  margin-top: 0.75em;
+}
+
+.hn-fw-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
   cursor: pointer;
 }
 
-.hn-fw-tab svg {
-  width: 18px;
-  height: 18px;
+.hn-fw-link:hover {
+  text-decoration-thickness: 3px;
 }
 
-.hn-fw-tab__label {
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-}
-
-.hn-fw-tab:hover {
-  background: #fff;
-  color: #111;
-}
-
-.hn-fw-tab:focus-visible {
+.hn-fw-link:focus-visible {
   outline: 3px solid #b2f81d;
-  outline-offset: 2px;
-}
-
-/* Phones: tucked into the bottom-left corner, like the snow tab. */
-@media (max-width: 768px) {
-  .hn-fw-tab {
-    top: auto;
-    bottom: 0;
-    transform: none;
-    border-bottom: 0;
-    border-radius: 0 10px 0 0;
-  }
+  outline-offset: 3px;
 }
 
 @media print {
   .hn-fw-show,
-  .hn-fw-tab {
+  .hn-fw-cta {
     display: none;
   }
 }

@@ -1,5 +1,5 @@
 // The New Year fireworks show: a 30-second Lite-Brite show set to Auld Lang
-// Syne, loaded only when someone opens it from the Fireworks tab.
+// Syne, loaded only when someone opens it from the homepage link.
 //
 // Everything is pegs on a dark board. Heather's designs (src/assets/new-year,
 // turned into data by scripts/build-new-year-data.py) light up peg by peg:
