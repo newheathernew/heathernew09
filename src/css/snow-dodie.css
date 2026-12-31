@@ -1,0 +1,53 @@
+/* Interactive Christmas Sweater (field note). Hero, breadcrumb, grid, tiles,
+   stats, facts and credits are design system components (src/css/components);
+   this file holds the screen captures, the CodePen frame and the photo slots. */
+
+body#snow-dodie-page {
+  background-color: var(--surface-page);
+}
+
+.sd-measure {
+  max-width: 72ch;
+}
+
+/* Captures of the 320 x 240 sweater screen: keep their 4:3 shape */
+.ds-image-tile.sd-screen img {
+  aspect-ratio: 4 / 3;
+  height: auto;
+  object-fit: cover;
+}
+
+/* Renders and photos that keep their own height instead of cropping */
+.ds-image-tile.sd-natural img {
+  height: auto;
+  object-fit: contain;
+}
+
+/* The Spot the Dalmatian pen */
+.sd-pen {
+  display: block;
+  width: 100%;
+  height: 520px;
+  border: 0;
+  border-radius: 4px;
+}
+@media (max-width: 767px) {
+  .sd-pen {
+    height: 440px;
+  }
+}
+
+/* Photo slots: swap each for a real <img> when Heather's photos are in.
+   Search the page for "PHOTO SLOT" to find them all. */
+.sd-photo-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 260px;
+  padding: var(--space-5);
+  border: 3px dashed currentColor;
+  border-radius: 4px;
+  font-weight: var(--font-weight-bold);
+  text-align: center;
+  opacity: 0.7;
+}
