@@ -160,11 +160,20 @@ function sprite(color, glow, square = false) {
     g.shadowColor = color;
     g.shadowBlur = SPRITE_R * 0.55;
   }
-  const grad = g.createRadialGradient(mid - SPRITE_R * 0.25, mid - SPRITE_R * 0.25, 0, mid, mid, SPRITE_R);
-  grad.addColorStop(0, '#ffffff');
-  grad.addColorStop(0.35, mix(color, '#ffffff', 0.45));
-  grad.addColorStop(0.8, color);
-  grad.addColorStop(1, mix(color, '#000000', 0.25));
+  let grad;
+  if (square) {
+    // Square pegs: a soft corner-to-corner sheen, no round hotspot.
+    grad = g.createLinearGradient(mid - SPRITE_R, mid - SPRITE_R, mid + SPRITE_R, mid + SPRITE_R);
+    grad.addColorStop(0, mix(color, '#ffffff', 0.3));
+    grad.addColorStop(0.5, color);
+    grad.addColorStop(1, mix(color, '#000000', 0.15));
+  } else {
+    grad = g.createRadialGradient(mid - SPRITE_R * 0.25, mid - SPRITE_R * 0.25, 0, mid, mid, SPRITE_R);
+    grad.addColorStop(0, '#ffffff');
+    grad.addColorStop(0.35, mix(color, '#ffffff', 0.45));
+    grad.addColorStop(0.8, color);
+    grad.addColorStop(1, mix(color, '#000000', 0.25));
+  }
   g.fillStyle = grad;
   g.beginPath();
   if (square) g.roundRect(mid - SPRITE_R, mid - SPRITE_R, SPRITE_R * 2, SPRITE_R * 2, SPRITE_R * 0.12);
