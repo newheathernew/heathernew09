@@ -136,6 +136,14 @@ body {
   #tile-home-tree-intro {
     grid-area: 3 / 5 / 4 / 9;
   }
+  /* While the full-width Coming soon tile sits on top, everything is one row
+     lower. Removing that tile undoes this on its own. */
+  .ds-grid:has(#tile-home-elanco-soon) #tile-home-tree-illustration {
+    grid-area: 4 / 1 / 5 / 5;
+  }
+  .ds-grid:has(#tile-home-elanco-soon) #tile-home-tree-intro {
+    grid-area: 4 / 5 / 5 / 9;
+  }
   /* The photo keeps its proportions; the BUILT 26 text beside it stretches */
   #tile-home-built26-photo {
     aspect-ratio: 8 / 9;
@@ -330,10 +338,13 @@ img.scully {
 .ds-tile .home-soon__list li {
   margin: 0;
   padding: 8px 14px;
-  border: 2px solid currentColor;
+  border: 2px dashed currentColor; /* dashed + dimmed: a label, not a button */
   border-radius: 12px;
+  color: color-mix(in srgb, currentColor 62%, transparent); /* 4.6:1 on lime */
   font-weight: 700;
   line-height: 1.25;
+  cursor: default;
+  user-select: none;
 }
 .ds-tile .home-soon__list li::before {
   content: none;
